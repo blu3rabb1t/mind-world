@@ -327,16 +327,35 @@ const areas=[new T.Box3(V(-L,0,-L),V(L,0,L)),...comps.map(c=>c.box)];
  const k=new T.Color(['#ff5fb7','#5ce1ff','#b98cff','#ffd25c'][i%4]);col.push(k.r,k.g,k.b)}
  sp.setAttribute('position',new T.Float32BufferAttribute(pos,3));sp.setAttribute('color',new T.Float32BufferAttribute(col,3));scene.add(new T.Points(sp,new T.PointsMaterial({size:.16,vertexColors:true,transparent:true,opacity:.8})))}
 
-/* ===== The character ===== */
+/* ===== The character: chibi, fluffy mid-parted hair, grey hoodie, hands in pockets, tote bag ===== */
 const hero=new T.Group();hero.scale.setScalar(.85);scene.add(hero);hero.position.set(0,0,7.5);
-const hoodie=m('#ff6fb5'),pants=m('#3d3a6b'),skin=m('#f0c9a5'),shoe=m('#2b2440');
+const grey=m('#8e9096'),greyD=m('#7b7d83'),black=m('#1d1c22'),skin=m('#f2d3b8'),hair=m('#18161c'),creamB=m('#efe4cc');
 const torso=new T.Group();hero.add(torso);
-add(torso,new T.SphereGeometry(.62,20,16),hoodie,0,1.25,0).scale.set(1,1.1,.9);add(torso,new T.SphereGeometry(.78,24,18),skin,0,2.35,0);
-add(torso,new T.SphereGeometry(.83,24,18,0,Math.PI*2,0,Math.PI/2.1),m('#3b2f5c'),0,2.42,-.05);add(torso,new T.SphereGeometry(.18,12,10),lit('#5ce1ff'),0,3.24,-.05);
-for(const x of[-.26,.26]){add(torso,new T.SphereGeometry(.09,10,8),m('#1b1428'),x,2.3,.72);add(torso,new T.SphereGeometry(.13,10,8),m('#ff9cb8'),x*1.55,2.12,.6).scale.set(1,.6,.5)}
-add(torso,new T.SphereGeometry(.42,16,12),m('#5ce1ff'),0,1.35,-.55).scale.set(1,1.1,.7);
-const limb=(x,y,mat,r,end)=>{const p=new T.Group();p.position.set(x,y,0);add(p,new T.CylinderGeometry(r,r,.5,12),mat,0,-.25,0);add(p,new T.SphereGeometry(r*1.3,12,10),end,0,-.55,0);hero.add(p);return p};
-const legL=limb(-.25,.7,pants,.16,shoe),legR=limb(.25,.7,pants,.16,shoe),armL=limb(-.62,1.6,hoodie,.13,skin),armR=limb(.62,1.6,hoodie,.13,skin);
+add(torso,new T.CylinderGeometry(.5,.5,.12,20),m('#f4f2ee'),0,1.02,0);
+add(torso,new T.CylinderGeometry(.47,.56,.78,20),grey,0,1.48,0);add(torso,new T.CylinderGeometry(.57,.57,.12,20),greyD,0,1.12,0);
+add(torso,new T.SphereGeometry(.5,20,14,0,Math.PI*2,0,Math.PI/2),grey,0,1.84,0).scale.set(1.05,.55,.95);
+add(torso,new T.BoxGeometry(.56,.28,.06),greyD,0,1.32,.5);
+for(const x of[-.1,.1]){add(torso,new T.CylinderGeometry(.018,.018,.32,6),m('#d9dade'),x,1.74,.47);add(torso,new T.SphereGeometry(.035,8,6),m('#d9dade'),x,1.57,.47)}
+const hood=add(torso,new T.TorusGeometry(.3,.13,10,20),grey,0,1.97,-.18);hood.rotation.x=Math.PI/2.4;
+add(torso,new T.CylinderGeometry(.16,.18,.2,12),skin,0,2.02,0);
+add(torso,new T.SphereGeometry(.8,28,22),skin,0,2.66,0).scale.set(1,.95,.95);
+for(const x of[-.79,.79])add(torso,new T.SphereGeometry(.13,10,8),skin,x,2.6,-.02).scale.set(.6,1,1);
+add(torso,new T.SphereGeometry(.88,28,20,0,Math.PI*2,0,Math.PI/1.9),hair,0,2.72,-.04);
+add(torso,new T.SphereGeometry(.74,22,16),hair,0,2.52,-.32).scale.set(1.1,.85,.85);
+for(const s of[-1,1]){const b=add(torso,new T.SphereGeometry(.42,18,14),hair,s*.33,2.98,.48);b.scale.set(1.05,.55,.5);b.rotation.z=s*.45;
+ add(torso,new T.SphereGeometry(.3,16,12),hair,s*.68,2.66,.12).scale.set(.45,1,.8)}
+for(const x of[-.28,.28]){add(torso,new T.SphereGeometry(.135,14,12),m('#2a1d18',{roughness:.4}),x,2.55,.72).scale.set(.9,1.05,.45);add(torso,new T.SphereGeometry(.035,8,6),m('#ffffff'),x+.04,2.6,.78);
+ add(torso,new T.BoxGeometry(.2,.035,.03),hair,x,2.76,.74);add(torso,new T.SphereGeometry(.11,10,8),m('#f6b9a8'),x*1.45,2.36,.66).scale.set(1,.55,.4)}
+add(torso,new T.BoxGeometry(.12,.025,.03),m('#b3726b'),0,2.3,.77);
+const bag=new T.Group();bag.position.set(-.66,1.24,.05);bag.rotation.z=.08;torso.add(bag);
+add(bag,new T.BoxGeometry(.5,.58,.2),creamB).geometry.translate(0,0,0);add(bag,new T.BoxGeometry(.5,.06,.21),m('#e3d6ba'),0,.27,0);
+const strap=add(torso,new T.TorusGeometry(.4,.03,6,30,Math.PI),creamB,-.5,1.5,.02);strap.rotation.y=Math.PI/2;strap.rotation.z=.12;
+const limb=(x,y,parent,build)=>{const p=new T.Group();p.position.set(x,y,0);parent.add(p);build(p);return p};
+const leg=p=>{add(p,new T.CylinderGeometry(.2,.26,.86,14),black,0,-.43,0);const s=add(p,new T.SphereGeometry(.22,16,12),creamB,0,-.86,.08);s.scale.set(1,.55,1.45);
+ add(p,new T.BoxGeometry(.36,.06,.56),m('#fbfaf6'),0,-.93,.08)};
+const arm=p=>{add(p,new T.CylinderGeometry(.16,.14,.62,12),grey,0,-.31,0);add(p,new T.CylinderGeometry(.15,.15,.08,12),greyD,0,-.6,0)};
+const legL=limb(-.24,.95,hero,leg),legR=limb(.24,.95,hero,leg),armL=limb(-.52,1.82,torso,arm),armR=limb(.52,1.82,torso,arm);
+armL.rotation.set(-.55,0,-.32);armR.rotation.set(-.55,0,.32);
 
 /* ===== Input ===== */
 const keys={},cam={yaw:0,pitch:.86,dist:portrait()?42:40},joy={x:0,y:0};
@@ -438,7 +457,7 @@ function frame(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
   for(const b of boxes){const qx=clamp(x,b.min.x,b.max.x),qz=clamp(z,b.min.z,b.max.z),dx=x-qx,dz=z-qz,d=Math.hypot(dx,dz);
    if(d<R){if(d>1e-4){x=qx+dx/d*R;z=qz+dz/d*R}else{const e=[x-b.min.x,b.max.x-x,z-b.min.z,b.max.z-z],mn=Math.min(...e);if(mn===e[0])x=b.min.x-R;else if(mn===e[1])x=b.max.x+R;else if(mn===e[2])z=b.min.z-R;else z=b.max.z+R}}}
   hero.position.x=x;hero.position.z=z;const ta=Math.atan2(mx_,mz),da=((ta-heading+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;heading+=da*Math.min(1,dt*12);phase+=dt*sp*1.4}else phase*=.85;
- hero.rotation.y=heading;hero.visible=!(focus&&item);const sw=Math.sin(phase)*.7*(moving?1:0);legL.rotation.x=sw;legR.rotation.x=-sw;armL.rotation.x=-sw*.8;armR.rotation.x=sw*.8;
+ hero.rotation.y=heading;hero.visible=!(focus&&item);const sw=Math.sin(phase)*.7*(moving?1:0);legL.rotation.x=sw;legR.rotation.x=-sw;armL.rotation.x=-.55-sw*.12;armR.rotation.x=-.55+sw*.12;
  torso.position.y=moving?Math.abs(Math.sin(phase))*.12:Math.sin(t*2)*.03;
  setRoom(roomAt(hero.position.x,hero.position.z));
  let best=null,bd=3.4;for(const p of picks){const d=p.localToWorld(tmp.set(0,0,p.userData.front+1)).distanceTo(hero.position);if(d<bd){bd=d;best=p}}
