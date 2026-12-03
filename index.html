@@ -474,16 +474,16 @@ const fSkin=(x,y,z)=>{let d=SD.e(x,y,z,0,2.95,0,.53,.5,.47);d=SD.u(d,SD.e(x,y,z,
  const ax=Math.abs(x);d=SD.u(d,SD.e(ax,y,z,.48,2.79,-.03,.07,.12,.085),.04);return d};
 /* ---- head: hair, a thick bob with a middle part, bangs to the brows and grooved strand groups ---- */
 const fHair=(x,y,z)=>{const ax=Math.abs(x);let d=SD.e(x,y,z,0,2.97,-.04,.61,.6,.6);
- const top=2.9+.09*Math.exp(-(x*x)/.004)+.02*Math.sin(ax*30),win=SD.x(SD.x(ax-.4,y-top,.05),.12-z,.05);d=SD.x(d,-win,.03);
- const ph=Math.atan2(x,-z),bot=2.63-.13*SD.s(.4,2.6,Math.abs(ph))+.025*Math.sin(ph*13);d=SD.x(d,bot-y,.04);
+ const top=2.9+.09*Math.exp(-(x*x)/.004),win=SD.x(SD.x(ax-.4,y-top,.05),.12-z,.05);d=SD.x(d,-win,.06);
+ const ph=Math.atan2(x,-z),bot=2.63-.13*SD.s(.4,2.6,Math.abs(ph))+.008*Math.sin(ph*7);d=SD.x(d,bot-y,.07);
  d=SD.u(d,SD.e(ax,y,z,.25,3.05,.42,.28,.22,.14),.08);
- const dx=x,dz=z+.15,ang=Math.atan2(dx,dz)+x*1.8;d+=.0075*Math.sin(ang*21+Math.sin(ang*5)*1.5)*SD.s(3.45,3.2,y);
- d+=.03*Math.exp(-(x*x)/.0009)*SD.s(3.05,3.35,y)*(z>0?1:SD.s(-.4,0,z));return d};
+ const dx=x,dz=z+.15,ang=Math.atan2(dx,dz)+x*1.8;d+=.0028*Math.sin(ang*9+Math.sin(ang*3)*1.2)*SD.s(3.45,3.2,y);
+ d+=.018*Math.exp(-(x*x)/.0016)*SD.s(3.05,3.35,y)*(z>0?1:SD.s(-.4,0,z));return d};
 const headG=new T.Group();headG.position.y=HP.neck;torso.add(headG);
 {const gs=sculpt(fSkin,(x,y,z,c)=>c.copy(HC.skin).lerp(HC.skinS,SD.s(2.62,2.5,y)*.5),[-.62,2.3,-.6],[.62,3.5,.62],.02);gs.translate(0,-HP.neck,0);
  const s=new T.Mesh(gs,rimMat({roughness:.55,emissive:'#5a362a',emissiveIntensity:.5},'#ffc6d9',.3));s.castShadow=true;headG.add(s);
  const gh=sculpt(fHair,(x,y,z,c)=>c.copy(HC.hair),[-.7,2.4,-.72],[.7,3.66,.66],.019);gh.translate(0,-HP.neck,0);
- var hairM=new T.Mesh(gh,rimMat({roughness:.42,metalness:.05},'#b48cff',.55));hairM.castShadow=true;headG.add(hairM);
+ var hairM=new T.Mesh(gh,rimMat({roughness:.5},'#b48cff',.45));hairM.castShadow=true;headG.add(hairM);
  /* painted face: a decal cut from the skin mesh itself, so it sits exactly on the surface */
  const pa=gs.attributes.position,na=gs.attributes.normal,ix=gs.index.array,fp=[],fu=[],fi=[],map=new Map(),X0=-.42,W=.84,Y0=2.44,H=.56;
  const keep=v=>{const x=pa.getX(v),y=pa.getY(v)+HP.neck,z=pa.getZ(v);return z>.18&&Math.abs(x)<.42&&y>Y0&&y<Y0+H};
