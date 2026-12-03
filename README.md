@@ -21,10 +21,6 @@ Props: `desk`, `board`, `shelf`, `frame`, `records`, `guitar`, `drums`, `piano`,
 
 All art is generated in code: canvas textures for wood floors, plaster walls, fabric, rugs and poster art, a procedural night city below the apartment, and a soft bloom pass for the neon. Cozy decor (plants, lamps, shelves, art, beanbags, window sills) is added to every room by `cozyRoom()`. The bloom scripts load from jsDelivr; if they fail, the page renders without bloom.
 
-## The avatar
-
-The walking character is `chibi_character.glb`. It is embedded in `index.html` as base64 (inside `<script id="avatar-glb">`) and loaded with three.js's GLTFLoader, which is inlined so the page needs no extra requests. To swap the avatar, re-encode a new GLB with `base64 -w0 your.glb` and replace that script's contents. The animation code looks for nodes named `Body`, `Head`, `LeftArm`, `RightArm`, `LeftLeg`, `RightLeg`, `eye white`, `iris`, `pupil`, `glint`, `upper eyelid`, `brow` (with `-1` and `1` side suffixes) and `mouth`.
-
 ## Controls
 
-WASD or arrow keys to walk, Shift to run, drag to look, scroll or pinch to zoom. Click a glowing object (or walk up and press E) to zoom in on it. Esc closes the details. On phones there is an on-screen stick. The room buttons, door labels and floor plan walk you there automatically. Link straight to a room with `#school`, `#travel`, `#spotify`, `#instruments` or `#sports`.
+The site opens in the living room, shown on its own like a small diorama. Pick a room from the bar at the bottom, use the left and right arrow keys (or the number keys), or click the floor plan. Drag to look around, scroll or pinch to zoom. Click a glowing object to zoom in on it and open its details. Esc closes the details, and Esc again (or the house button) shows the whole house, where you click a room to open it. Link straight to a room with `#school`, `#travel`, `#spotify`, `#instruments`, `#sports`, or `#house` for the overview.
