@@ -1,6 +1,6 @@
 # Mind World
 
-A walkable 3D personal site. My head is a cozy little house at midnight: you start in the living room, and each door leads to one compartment of my mind: School, Travel, Spotify, Instruments and Sports, with more to come. Look around, walk up to anything with a glowing dot, and click it to see the details.
+An interactive 3D personal site. My head is a lived-in apartment at night: you start in the living room, and each door leads to one part of my mind: School, Travel, Spotify, Instruments, Volleyball, Rock climbing, Kitchen, Bedroom, and Photo & art. Look around and click anything with a glowing dot to see the details.
 
 Built with [Three.js](https://threejs.org/) (r128 from cdnjs). No build step: open `index.html` or serve the folder.
 
@@ -23,4 +23,4 @@ All art is generated in code, in a stylised high-end rendering look: filmic (ACE
 
 ## Controls
 
-The site opens in the living room, shown on its own like a small diorama. Pick a room from the bar at the bottom, use the left and right arrow keys (or the number keys), or click the floor plan. Drag to look around, scroll or pinch to zoom. Click a glowing object to zoom in on it and open its details. Esc closes the details, and Esc again (or the house button) shows the whole house, where you click a room to open it. Link straight to a room with `#school`, `#travel`, `#spotify`, `#instruments`, `#sports`, or `#house` for the overview.
+The site opens in the living room, shown on its own like a small diorama. Pick a room from the bar at the bottom, use the left and right arrow keys (or the number keys), or click the floor plan. Drag to look around, scroll or pinch to zoom. Click a glowing object to zoom in on it and open its details. Esc closes the details, and Esc again (or the house button) shows the whole house, where you click a room to open it. Link straight to a room with `#school`, `#travel`, `#spotify`, `#instruments`, `#volleyball`, `#climbing`, `#kitchen`, `#bedroom`, `#art`, or `#house` for the overview.
