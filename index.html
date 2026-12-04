@@ -327,7 +327,7 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .at-del button{height:34px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--ink2);font:500 13px var(--ui);transition:background .2s,color .2s}
 .at-del button:hover{background:rgba(255,120,100,.12);color:#ffb4a6}
 .at-del .yes{background:rgba(255,120,100,.16);color:#ffc4b8}
-.at-save{font-size:12px;color:#7d756c;margin:14px 0 0}
+.at-sync{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 22px 14px;border-top:1px solid var(--hair);font-size:12.5px;color:#9a9188}.at-sync:empty{display:none}.at-sync p{margin:0;display:flex;align-items:center;gap:7px;flex:1 1 auto}.at-sync p.bad{color:#e59a8a}.at-sync i{width:7px;height:7px;border-radius:50%;background:#7d756c}.at-sync i.ok{background:#8fbf8a}.at-sync i.ld{background:var(--a,#d9a066);animation:atPulse 1s ease-in-out infinite alternate}@keyframes atPulse{to{opacity:.3}}.at-sync button{font:inherit;color:#e9e2d8;background:rgba(255,240,225,.07);border:0;border-radius:999px;padding:5px 11px;cursor:pointer}.at-sync button:hover{background:rgba(255,240,225,.13)}.at-sync form{display:flex;gap:6px;width:100%}.at-sync input{flex:1;min-width:0;font:inherit;color:#e9e2d8;background:rgba(255,240,225,.06);border:1px solid var(--hair);border-radius:999px;padding:5px 12px}@media (prefers-reduced-motion:reduce){.at-sync i.ld{animation:none}}
 
 /* chrome on the map */
 .at-close{position:absolute;top:20px;right:20px;display:flex;align-items:center;gap:10px;height:42px;padding:0 8px 0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--hair),0 10px 30px rgba(0,0,0,.4);color:var(--ink);font:500 13px var(--ui);opacity:0;transform:translateY(-8px);transition:opacity .4s var(--out),transform .5s var(--out),background .2s}
@@ -573,7 +573,7 @@ const root=document.createElement('div');root.className='atlas';root.id='atlas';
 root.innerHTML=`<div class="at-map" id="atMap"><svg aria-hidden="true"><g id="atG"><path class="at-sphere" id="atSphere"/><g class="at-grat" id="atGrat"></g><g class="at-land" id="atLand"></g><g class="at-arcs" id="atArcs"></g></g></svg><div class="at-pins" id="atPins"></div><div class="at-tip" id="atTip"></div></div>
 <aside class="at-panel"><div class="at-head"><h2 id="atTitle">Atlas</h2><p>Where I have been, and where I am going next.</p><div class="at-facts" id="atFacts"></div></div>
 <div class="at-tabs" role="tablist" aria-label="Atlas sections"><span class="ind" aria-hidden="true"></span><button role="tab" data-tab="visited">Visited</button><button role="tab" data-tab="wish">Wishlist</button><button role="tab" data-tab="trips">Trips</button></div>
-<div class="at-body" id="atBody" role="tabpanel"></div></aside>
+<div class="at-body" id="atBody" role="tabpanel"></div><div class="at-sync" id="atSync" role="status"></div></aside>
 <button class="at-close" id="atClose"><span>Back to the house</span><kbd>Esc</kbd>${ic('x')}</button>
 <div class="at-zoom"><button class="ib" data-z="in" aria-label="Zoom in">${ic('plus')}</button><button class="ib" data-z="out" aria-label="Zoom out">${ic('minus')}</button><button class="ib" data-z="fit" aria-label="Show everything">${ic('fit')}</button></div>
 <div class="at-legend" aria-hidden="true"><span><i></i>Visited</span><span><i class="r"></i>Wishlist</span><span><i class="l"></i>Trip route</span></div>
@@ -595,10 +595,49 @@ const countryAt=(lon,lat)=>{const [x,y]=proj(lon,lat);let pt;try{pt=new DOMPoint
 const KEY='mind-atlas-v1';let store=null;try{localStorage.setItem('__a','1');localStorage.removeItem('__a');store=localStorage}catch(e){}
 let S=null,tab='visited',sel=null,trip=null,confirmDel=false,popEl=null,seedRef=null;
 const uid=()=>Math.random().toString(36).slice(2,9);
-const save=()=>{if(store)try{store.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* Shared copy: the kitchen helper keeps one atlas for every visitor. Saving to it needs the site passphrase
+   (the same one the photo album and kitchen search use). Local storage keeps edits that have not reached it yet. */
+const DIRTY='mind-atlas-dirty',PASS='mind-kitchen-pass';let helper='',shared,syncT=0,syncing=false,syncErr='',unlocking=false;
+const getPass=()=>{try{return localStorage.getItem(PASS)||''}catch(e){return ''}},isDirty=()=>{try{return !!(store&&store.getItem(DIRTY))}catch(e){return false}};
+const setDirty=v=>{if(store)try{v?store.setItem(DIRTY,'1'):store.removeItem(DIRTY)}catch(e){}};
+const valid=a=>a&&Array.isArray(a.visited)&&Array.isArray(a.trips);
+const save=()=>{if(store)try{store.setItem(KEY,JSON.stringify(S))}catch(e){}setDirty(1);syncErr='';clearTimeout(syncT);if(helper&&getPass())syncT=setTimeout(push,900);syncUI()};
+async function push(){const pass=getPass();if(!helper||!pass||!S||syncing)return;syncing=true;syncUI();
+ try{const r=await fetch(helper+'/atlas',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+pass},body:JSON.stringify({atlas:S})}),j=await r.json().catch(()=>({}));
+  if(r.status===401)try{localStorage.removeItem(PASS)}catch(e){}
+  if(!r.ok)throw new Error(j.error||'Could not save. Try again.');shared=j.atlas||S;setDirty(0);syncErr=''}
+ catch(e){syncErr=e.message||'Could not save. Try again.'}
+ syncing=false;syncUI()}
+/* Pick which copy to show: the shared one, unless this browser has edits that have not reached it yet. */
+function adopt(){if(shared===undefined)return;
+ if(!valid(shared)){let has=!!S;try{has=has||!!(store&&store.getItem(KEY))}catch(e){}if(has)setDirty(1)}
+ if(valid(shared)&&!isDirty()){S=JSON.parse(JSON.stringify(shared));S.wish=S.wish||[];if(store)try{store.setItem(KEY,JSON.stringify(S))}catch(e){}if(isOpen){trip=null;sel=null;render(true)}}
+ else if(isDirty()&&getPass()){if(!S)seed({});push()}
+ syncUI()}
+function syncUI(){const el=$('#atSync');if(!el)return;
+ if(!helper){el.innerHTML=store?'':'<p>Changes last until you leave this page.</p>';return}
+ const pass=getPass(),dirty=isDirty();let h;
+ if(syncing)h='<p><i class="ld"></i>Saving for everyone</p>';
+ else if(syncErr)h=`<p class="bad">${esc(syncErr)}</p>`+(pass?'<button data-sync="retry">Try again</button>':'<button data-sync="unlock">Unlock to save</button>');
+ else if(unlocking)h='<form data-sync="form"><input type="password" name="p" autocomplete="current-password" placeholder="Passphrase" aria-label="Site passphrase"><button>Unlock</button><button type="button" data-sync="cancel">Cancel</button></form>';
+ else if(dirty)h=pass?'<p><i class="ld"></i>Saving for everyone</p>':'<p>Your changes are only on this device.</p><button data-sync="unlock">Save for everyone</button>'+(valid(shared)?'<button data-sync="reset">Show the saved version</button>':'');
+ else h=pass?'<p><i class="ok"></i>Saved for everyone</p><button data-sync="lock">Lock</button>':'<p>Everyone sees this atlas.</p><button data-sync="unlock">Unlock to edit</button>';
+ el.innerHTML=h;if(unlocking){const i=el.querySelector('input');i&&i.focus({preventScroll:true})}}
+root.addEventListener('click',e=>{const b=e.target.closest('[data-sync]');if(!b||b.tagName==='FORM')return;const a=b.dataset.sync;
+ if(a==='unlock'){unlocking=true;syncErr='';syncUI()}else if(a==='cancel'){unlocking=false;syncUI()}else if(a==='retry'){syncErr='';push()}
+ else if(a==='lock'){try{localStorage.removeItem(PASS)}catch(e){}syncUI()}
+ else if(a==='reset'){setDirty(0);adopt()}});
+root.addEventListener('submit',async e=>{const f=e.target.closest('[data-sync="form"]');if(!f)return;e.preventDefault();const p=f.p.value.trim();if(!p)return;
+ f.querySelectorAll('input,button').forEach(x=>x.disabled=true);
+ try{const r=await fetch(helper+'/check',{method:'POST',headers:{Authorization:'Bearer '+p}}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"That passphrase didn't work.");
+  try{localStorage.setItem(PASS,p)}catch(e){}unlocking=false;syncErr='';if(isDirty()||!valid(shared))push();else syncUI()}
+ catch(err){unlocking=false;syncErr=err.message;syncUI()}});
+(async()=>{try{const h=await(await fetch('data/kitchen-helper.json',{cache:'no-store'})).json();if(!h||!/^https?:\/\//.test(h.url||''))return;helper=h.url.replace(/\/$/,'');
+ const r=await fetch(helper+'/atlas',{cache:'no-store'});if(!r.ok){helper='';return}const j=await r.json();shared=valid(j.atlas)?j.atlas:null;adopt()}catch(e){helper=''}})();
 const city=n=>{n=String(n).toLowerCase();return CITIES.find(c=>c[0].toLowerCase()===n)||CITIES.find(c=>c[1].toLowerCase()===n)};
 const fromCity=(c,extra)=>({id:uid(),name:c[0],country:c[1],lat:c[2],lon:c[3],...extra});
 function seed(sd){
+ if(valid(shared)&&!isDirty()){S=JSON.parse(JSON.stringify(shared));S.wish=S.wish||[];return}
  if(store)try{const s=JSON.parse(store.getItem(KEY));if(s&&Array.isArray(s.visited)&&Array.isArray(s.trips)){S=s;S.wish=S.wish||[];return}}catch(e){}
  const visited=(sd.places||[]).map(p=>{const c=city(p.name);return{id:uid(),name:p.name,country:c?c[1]:'',lat:+p.lat,lon:+p.lon,note:p.note||''}});
  const wish=(sd.wish||[]).map(([n,why])=>{const c=city(n);return c?fromCity(c,{name:c[1]===n?c[0]:n,note:why||''}):null}).filter(Boolean);
@@ -658,8 +697,8 @@ function placeRows(list,kind){return list.length?`<ul class="at-list">${list.map
  <span class="at-acts">${kind==='wish'?`<button class="ib" data-plan="${p.id}" aria-label="Plan a trip to ${esc(p.name)}" title="Plan a trip">${ic('plane')}</button>`:''}<button class="ib" data-rm="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">${ic('x')}</button></span>
  ${sel===p.id&&p.note?`<p class="at-note">${esc(p.note)}</p>`:''}</li>`).join('')}</ul>`
  :`<p class="at-empty">${kind==='wish'?'Nothing on the wishlist yet. Search for a city, or click anywhere on the map.':'No places yet. Search for a city, or click anywhere on the map.'}</p>`}
-function render(refit){facts();
- if(tab!=='trips'){const list=tab==='visited'?S.visited:S.wish;body.innerHTML=searchBox(tab==='visited'?'Add a place I have been':'Add a place I want to go',tab)+placeRows(list,tab)+(store?'':'<p class="at-save">Changes last until you leave this page.</p>')}
+function render(refit){facts();syncUI();
+ if(tab!=='trips'){const list=tab==='visited'?S.visited:S.wish;body.innerHTML=searchBox(tab==='visited'?'Add a place I have been':'Add a place I want to go',tab)+placeRows(list,tab)}
  else{const T=trip&&S.trips.find(t=>t.id===trip);
   if(!T){body.innerHTML=`<button class="at-new" data-new style="--i:1">${ic('plus')}New trip</button><div style="height:14px"></div>`+S.trips.map((t,i)=>`<button class="at-trip" data-trip="${t.id}" style="--i:${i+2}"><strong>${esc(t.name||'Untitled trip')}</strong><span class="route">${t.stops.length?t.stops.map(s=>esc(s.name)).join(' → '):'No stops yet'}</span><span>${t.start?fdate(t.start)+(t.end?' – '+fdate(t.end):''):'Dates to be decided'} · ${fmt(Math.round(tripKm(t)))} km</span></button>`).join('')+(S.trips.length?'':'<p class="at-empty">No trips planned yet.</p>')}
   else{const d=days(T);body.innerHTML=`<button class="at-ghost" data-back>${ic('back')}All trips</button><input class="at-tname" data-f="name" value="${esc(T.name)}" aria-label="Trip name" placeholder="Name this trip">

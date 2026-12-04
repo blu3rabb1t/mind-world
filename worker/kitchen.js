@@ -9,6 +9,8 @@
 //   POST /photo  (form data)      add a photo: col (travel, photo or art), year, place, caption, big, thumb (already shrunk in the browser)
 //   POST /photo-remove {id}       remove a photo
 //   POST /wall {col, ids}         choose which photos (col photo) or art (col art) hang in the room's frames, in order
+//   GET  /atlas                   public: the travel atlas (places visited, wishlist, trips)
+//   POST /atlas {atlas}           replace the travel atlas
 // Passphrase goes in the Authorization header as "Bearer <passphrase>".
 import { DurableObject } from 'cloudflare:workers';
 import { findRecipe, findSpots, addRecipe, addSpots, str } from '../scripts/kitchen-core.mjs';
@@ -21,6 +23,7 @@ export class KitchenStore extends DurableObject {
     const json = (b, status = 200) => Response.json(b, { status });
     let data = (await st.get('data')) || { recipes: [], spots: [] };
     if (url.pathname === '/kitchen') return json(data);
+    if (url.pathname === '/atlas' && req.method === 'GET') return json({ atlas: (await st.get('atlas')) || null });
     if (url.pathname === '/photos') return json({ photos: (await st.get('photos')) || [], wall: (await st.get('wall')) || {} });
     const pm = /^\/photo\/([a-z0-9]{6,20})(-t)?$/.exec(url.pathname);
     if (pm) { const b = await st.get((pm[2] ? 'pt:' : 'pb:') + pm[1]); if (!b) return json({ error: 'Not found.' }, 404);
@@ -64,6 +67,20 @@ export class KitchenStore extends DurableObject {
       const ids = [...new Set(body.ids.filter(x => typeof x === 'string' && /^[a-z0-9]{6,20}$/.test(x)))].slice(0, 40);
       const wall = { ...((await st.get('wall')) || {}), [col]: ids }; await st.put('wall', wall); return json({ wall });
     }
+    if (url.pathname === '/atlas') {
+      const a = body.atlas;
+      if (!a || !Array.isArray(a.visited) || !Array.isArray(a.trips)) return json({ error: 'Nothing to save.' }, 400);
+      if (JSON.stringify(a).length > 400_000) return json({ error: 'The atlas is too large to save.' }, 413);
+      const txt = (v, n) => (typeof v === 'string' ? v : '').slice(0, n);
+      const num = (v, m) => { v = +v; return Number.isFinite(v) && Math.abs(v) <= m ? Math.round(v * 1e4) / 1e4 : 0; };
+      const place = p => ({ id: str(p?.id, 20), name: str(p?.name, 80), country: str(p?.country || p?._c, 80), lat: num(p?.lat, 90), lon: num(p?.lon, 180), note: txt(p?.note, 400) });
+      const places = (l, n) => (Array.isArray(l) ? l : []).filter(p => p && p.name).slice(0, n).map(place);
+      const atlas = { visited: places(a.visited, 500), wish: places(a.wish, 300),
+        trips: a.trips.filter(t => t && typeof t === 'object').slice(0, 60).map(t => ({ id: str(t.id, 20), name: str(t.name, 100),
+          start: /^\d{4}-\d\d-\d\d$/.test(t.start) ? t.start : '', end: /^\d{4}-\d\d-\d\d$/.test(t.end) ? t.end : '', note: txt(t.note, 2000), stops: places(t.stops, 60) })),
+        updated: new Date().toISOString() };
+      await st.put('atlas', atlas); return json({ atlas });
+    }
     if (url.pathname === '/photo-remove') {
       const id = str(body.id, 20), list = ((await st.get('photos')) || []).filter(p => p.id !== id);
       await st.delete(['pb:' + id, 'pt:' + id]); await st.put('photos', list); return json({ photos: list });
@@ -99,8 +116,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const path = new URL(req.url).pathname;
     let res;
-    if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
-    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove', '/wall'].includes(path)) {
+    if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path === '/atlas' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
+    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove', '/wall', '/atlas'].includes(path)) {
       if (allowed.length && !allowed.includes(origin)) res = Response.json({ error: 'Not allowed from this site.' }, { status: 403 });
       else res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
     } else res = Response.json({ error: 'Not found.' }, { status: 404 });
