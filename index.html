@@ -412,6 +412,21 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 @media(max-width:760px){.calpop{padding:0;place-items:end stretch}.cal-card{border-radius:20px 20px 0 0;max-height:88vh;padding:20px 16px 24px;transform:translateY(8%)}
  .cal-head h2{font-size:34px}.cal-body{grid-template-columns:1fr;gap:18px}.cal-agenda{border:0;padding:0;height:auto;overflow:visible}.cal-d{aspect-ratio:1;padding:6px;border-radius:9px;font-size:13px}.cal-wd span{padding-left:6px}.cal-today{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){.cal-card,.calpop.open .cal-card{transform:none;filter:none}.cal-agenda li{animation:none}}
+
+/* to-do list */
+.todo-add{display:flex;gap:8px;margin:0 0 14px}.todo-add input{flex:1;height:44px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,240,225,.06);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ink);font:400 14.5px var(--ui);outline:none;transition:box-shadow .2s}
+.todo-add input:focus{box-shadow:inset 0 0 0 1.5px var(--c)}.todo-add input::placeholder{color:#7d756c}.todo-add .btn{height:44px;min-height:0;padding:0 16px}
+.todo{list-style:none;margin:0;padding:0}.todo li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--hair)}.todo li:last-child{border:0}
+.todo label{flex:1;display:flex;align-items:center;gap:12px;min-height:50px;cursor:pointer}
+.todo input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px #6e665d;display:grid;place-items:center;cursor:pointer;transition:background .2s var(--out),box-shadow .2s var(--out),transform .16s var(--out)}
+.todo input[type=checkbox]:active{transform:scale(.9)}
+.todo input[type=checkbox]::after{content:"";width:10px;height:6px;border:solid var(--on);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg) scale(.4);opacity:0;transition:transform .2s var(--out),opacity .15s}
+.todo input[type=checkbox]:checked{background:var(--c);box-shadow:none}.todo input[type=checkbox]:checked::after{opacity:1;transform:translateY(-1px) rotate(-45deg) scale(1)}
+.todo span{font-size:15px;transition:color .25s;text-decoration:line-through;text-decoration-color:transparent;text-decoration-thickness:1.5px;transition:color .25s,text-decoration-color .25s}
+.todo li.done span{color:#8a8177;text-decoration-color:#8a8177}
+.todo .ib{width:34px;height:34px;border:0;border-radius:8px;background:none;color:#8a8177;display:grid;place-items:center;opacity:0;transition:opacity .2s,background .2s,color .2s}.todo .ib svg{width:15px;height:15px}
+.todo li:hover .ib,.todo .ib:focus-visible{opacity:1}.todo .ib:hover{background:rgba(255,240,225,.08);color:var(--ink)}@media (pointer:coarse){.todo .ib{opacity:1}}
+.todo-empty{color:var(--muted);padding:12px 0;font-size:14px}.todo-n{margin:12px 0 0;font:500 12px var(--mono);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -730,7 +745,7 @@ return{open,close,get isOpen(){return isOpen}};
 const MIND={
  home:{id:'living',name:'Living room',color:'#d9b38c',blurb:'The hub. Every door leads to a part of me.',widgets:[
   {type:'note',title:'Welcome in',prop:'tv',text:'Hi, I’m Shonn. This house is my head: every room holds one part of me. Pick a room from the bar below, look around, and click anything with a glowing dot.'},
-  {type:'tags',title:'On my mind lately',prop:'neon',items:['Finals week','A new playlist','Pickup games','Building this site']},
+  {type:'todo',title:'On my mind',prop:'neon',items:['Study for finals week','Make a new playlist','Get to pickup games','Finish building this site']},
   {type:'resume',title:'My resume',prop:'workstation',name:'Shonn',role:'Student and builder',summary:'A short summary about you goes here: what you study, what you build, and what you are looking for next.',
    experience:[['Role title','Company or team','2025 – now'],['Role title','Company or team','2024']],education:[['Your school, your major','Expected 2027']],skills:['Skill one','Skill two','Skill three','Skill four','Skill five']},
   {type:'calendar',title:'Calendar',prop:'calendar',events:[[5,'Study group'],[12,'Calculus final'],[18,'Design showcase'],[21,'Volleyball tournament'],[27,'Trip planning']]}]},
@@ -943,7 +958,7 @@ function vibeExtras(g,c,hw,hd){const id=c.id;
  if(id==='bedroom'){for(let i=0;i<14;i++){const u=i/13;add(g,new T.SphereGeometry(.06,8,6),fairy,-hw+.3+.05,WH-.6-Math.sin(u*Math.PI*3)**2*.35,-2.6+u*5.2).castShadow=false}}
  if(id==='art'){add(g,RB(.08,.08,6),blackM,-hw+1.2,WH-.3,-1.8);for(let k=0;k<4;k++){const sp=add(g,new T.ConeGeometry(.12,.3,14,1,true),blackM,-hw+1.0,WH-.55,-4+k*1.5);sp.rotation.z=-1.1;add(g,new T.SphereGeometry(.06,8,6),warm,-hw+.88,WH-.62,-4+k*1.5).castShadow=false}const sl=new T.SpotLight(0xfff2e0,.6,10,.6,.6,2);sl.position.set(-hw+1.2,WH-.4,-1.8);sl.target.position.set(-hw,2.8,-1.8);g.add(sl,sl.target)}}
 
-function wall(g,x1,z1,x2,z2,col,neon,y0=0,h=WH,isSolid=true){const w=Math.abs(x2-x1)||.4,d=Math.abs(z2-z1)||.4;
+let wallN=0;function wall(g,x1,z1,x2,z2,col,neon,y0=0,h=WH,isSolid=true){const w=Math.abs(x2-x1)||.4,d=Math.abs(z2-z1)||.4;h+=(wallN++%7)*.007;/* tiny height steps so overlapping wall tops never share a plane (no flicker where walls meet) */
  const mat=new T.MeshStandardMaterial({color:col,map:(VB&&VB.wallMap)||TX.wall,roughness:.92,transparent:true}),nm=new T.MeshStandardMaterial({color:(VB&&VB.trim)||'#24211e',roughness:.5,transparent:true});
  const o=add(g,uvs(new T.BoxGeometry(w+(x1===x2?0:.4),h,d+(z1===z2?0:.4)),Math.max(w,d)/3,h/3),mat,(x1+x2)/2,y0+h/2,(z1+z2)/2);
  const tr=new T.Mesh(new T.BoxGeometry(w+(x1===x2?.08:.4),.14,d+(z1===z2?.08:.4)),nm);tr.position.y=h/2+.04;o.add(tr);if(y0===0&&h>.9){const bb=new T.Mesh(new T.BoxGeometry(w+(x1===x2?.08:.4),.42,d+(z1===z2?.08:.4)),nm);bb.position.y=-h/2+.21;o.add(bb)}
@@ -1244,7 +1259,7 @@ Object.assign(P,{
   add(g,RB(.8,.5,.5),m('#2b2a28',{map:TX.fabric}),.9,.25,.6).rotation.y=-.3;add(g,new T.CylinderGeometry(.12,.12,.2,16),m('#1f1e1d'),.6,.6,.45).rotation.z=Math.PI/2;return[2.4,4.2]}});
 
 const defaultSlots=(w,d)=>{const sx=w/2-.25;return[{x:-sx,z:-d/4+.3,r:Math.PI/2},{x:sx,z:-d/4+.3,r:-Math.PI/2},{x:-sx,z:d/4,r:Math.PI/2},{x:sx,z:d/4,r:-Math.PI/2},{x:0,z:-d/2+1,r:0}]};
-const HOME_SLOTS=[{x:0,z:-11.75,r:0},{x:-11.75,z:0,r:Math.PI/2},{x:11.75,z:-7,r:-Math.PI/2},{x:11.75,z:7,r:-Math.PI/2}];
+const HOME_SLOTS=[{x:0,z:-11.75,r:0},{x:10,z:-11.75,r:0},{x:-11.75,z:0,r:Math.PI/2},{x:-10,z:-11.75,r:0}];/* TV, on my mind, desk, calendar: all on walls between doorways */
 function placeProps(g,c,slots){c.widgets.forEach((w,i)=>{const s=slots[i%slots.length],pg=new T.Group();
  const [fy,d,ch]=(P[w.prop]||P.frame)(pg,c,w);const bb=new T.Box3().setFromObject(pg);pg.position.set(s.x,0,s.z);pg.rotation.y=s.r;g.add(pg);
  pg.userData=Object.assign(pg.userData,{c,wi:i,label:w.title||'',fy,d,ch:ch||1.6,front:bb.max.z});solid.push(pg);picks.push(pg);
@@ -1299,10 +1314,10 @@ cushion(lc,0,-5.8,'#6e5d4c');cushion(lc,-1.1,-6,'#8e8a82');
  ['#3b2a20','#6e7f63','#c6b48a','#2c2f3a'].forEach((c,k)=>{add(b,new T.CylinderGeometry(.07,.08,.44,14),m(c,{roughness:.15,metalness:.2}),-.5+k*.3,1.39,(k%2)*.15);add(b,new T.CylinderGeometry(.025,.025,.12,8),m(c),-.5+k*.3,1.66,(k%2)*.15)});
  for(let k=0;k<3;k++)add(b,new T.CylinderGeometry(.06,.05,.14,12),glassC,-.3+k*.25,.44,.1);}
 blob(hg,-10.8,10.8,0,1.2);blob(hg,10.8,10.8,0,1.1);blob(hg,-10.8,-10.8);blob(hg,6.2,2.6,0,.8);
-{const n=hg;art(n,-10,3.4,-11.78,0,0,1.3,1.7);art(n,10,3.6,-11.78,0,3,1.1,1.4);shelfDeco(n,10,2.2,-11.8,0);
+{const n=hg;
  const e=new T.Group();e.rotation.y=-Math.PI/2;n.add(e);shelfDeco(e,0,4.6,-11.8,0);art(e,-1.1,2.9,-11.78,0,4,.8,1);art(e,1.1,2.9,-11.78,0,2,.8,1);
  const w=new T.Group();w.rotation.y=Math.PI/2;n.add(w);art(w,-10,3.4,-11.78,0,5,1.1,1.5);art(w,10,3.4,-11.78,0,1,1.1,1.5);
- lamp(n,-10.8,6.5);tube(n,11.7,11.4);blob(n,10.6,4,0,.9);bookStack(n,-10.6,8.6)}
+ lamp(n,10.8,9.6);tube(n,11.7,11.4);blob(n,10.6,1.6,0,.9);bookStack(n,-10.6,9.6)}
 const pl=new T.PointLight(0xffd8b0,.8,34);pl.position.set(0,7,2);scene.add(pl);
 placeProps(hg,home,HOME_SLOTS);
 /* compartment rooms */
@@ -1428,9 +1443,23 @@ $('#dBody').addEventListener('click',e=>{const ab=e.target.closest('button[data-
   for(const x of $('#dBody').querySelectorAll('[data-alb]'))x.setAttribute('aria-pressed',String(x===ab));
   pl.innerHTML=(a.id?`<iframe title="Play ${esc(a.name)}" src="https://open.spotify.com/embed/${w.kind==='playlist'?'playlist':'album'}/${esc(a.id)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`:'')+(a.url?`<a class="splink" href="${esc(a.url)}" target="_blank" rel="noopener">Open ${esc(a.name)} in Spotify</a>`:`<p class="spnote">${esc(a.name)} by ${esc(a.artist)}</p>`);return}
  const b=e.target.closest('button[data-w],button[data-pl]');if(!b)return;if(b.dataset.pl!==undefined)openItem(item,+b.dataset.pl);else openItem(picks[+b.dataset.w])});
+/* to-do list: saved in this browser */
+const TODO_KEY='mind-todo-v1';let todoMem=null;
+function todoGet(w){if(todoMem)return todoMem;try{const v=JSON.parse(localStorage.getItem(TODO_KEY));if(Array.isArray(v))return todoMem=v.filter(t=>t&&typeof t.t==='string').map(t=>({t:t.t.slice(0,80),d:!!t.d}))}catch(e){}return todoMem=w.items.map(t=>({t,d:false}))}
+function todoSave(){try{localStorage.setItem(TODO_KEY,JSON.stringify(todoMem))}catch(e){}}
+function todoRedraw(focus){const sec=$('#dBody .w');if(!sec||!item)return;const w=item.userData.c.widgets[item.userData.wi];if(w.type!=='todo')return;sec.innerHTML=W.todo(w);if(focus)sec.querySelector('.todo-add input').focus()}
+$('#dBody').addEventListener('change',e=>{const i=e.target.dataset.td;if(i===undefined||!todoMem)return;todoMem[+i].d=e.target.checked;todoSave();e.target.closest('li').classList.toggle('done',e.target.checked);
+ const n=todoMem.filter(t=>t.d).length;$('#dBody .todo-n').textContent=`${n} of ${todoMem.length} done`});
+$('#dBody').addEventListener('click',e=>{const b=e.target.closest('button[data-tr]');if(!b||!todoMem)return;const li=b.closest('li');todoMem.splice(+b.dataset.tr,1);todoSave();
+ if(li.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)li.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(8px)'}],{duration:160,easing:'cubic-bezier(.23,1,.32,1)'}).onfinish=()=>todoRedraw();else todoRedraw()});
+$('#dBody').addEventListener('submit',e=>{if(!e.target.matches('[data-todo]'))return;e.preventDefault();const inp=e.target.querySelector('input'),t=inp.value.trim();if(!t||!todoMem)return;todoMem.push({t:t.slice(0,80),d:false});todoSave();todoRedraw(true);
+ const last=$('#dBody .todo li:last-child');if(last&&last.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)last.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})});
 $('#dClose').onclick=()=>closeItem();let route=[];
 
 const W={
+ todo:w=>{const L=todoGet(w),n=L.filter(t=>t.d).length;return`<form class="todo-add" data-todo><input type="text" maxlength="80" placeholder="Add something to the list" aria-label="New to-do"><button class="btn">Add</button></form>
+  <ul class="todo">${L.map((t,i)=>`<li class="${t.d?'done':''}"><label><input type="checkbox" data-td="${i}"${t.d?' checked':''}><span>${esc(t.t)}</span></label><button class="ib" data-tr="${i}" aria-label="Remove ${esc(t.t)}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></li>`).join('')||'<li class="todo-empty">All clear. Nothing on my mind.</li>'}</ul>
+  <p class="todo-n">${L.length?`${n} of ${L.length} done`:''}</p>`},
  stats:w=>`<div class="stats">${w.items.map(([k,v])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>`,
  list:w=>`<ul class="list">${w.items.map(([a,b])=>`<li><span>${esc(a)}</span>${b?`<em>${esc(b)}</em>`:''}</li>`).join('')}</ul>`,
  progress:w=>w.items.map(([k,v])=>{const p=clamp(+v||0,0,100);return `<div class="pr"><div class="prl"><span>${esc(k)}</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join(''),
@@ -1487,7 +1516,7 @@ function frame(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(
  const vt=item?1:0;vo+=(vt-vo)*Math.min(1,dt*6);if(vo>.002){const ph=innerWidth<=600;camera.setViewOffset(innerWidth,innerHeight,ph?0:vo*215,ph?vo*innerHeight*.28:0,innerWidth,innerHeight)}else camera.clearViewOffset();
  const tg=lookT,dl=camera.position.distanceTo(tg);ray.set(camera.position,v.copy(tg).sub(camera.position).normalize());
  for(const w of walls){const hp=view!==null&&ray.ray.intersectBox(w.box,new T.Vector3()),hide=hp&&hp.distanceTo(camera.position)<dl-.3;
-  const a=hide?.1:1;w.a+=(a-w.a)*Math.min(1,dt*8);for(const mt of w.mats){mt.opacity=w.a;mt.depthWrite=w.a>.95}}
+  const a=hide?.1:1;w.a+=(a-w.a)*Math.min(1,dt*8);for(const mt of w.mats){mt.opacity=w.a;mt.depthWrite=w.a>.95;mt.transparent=w.a<.995}}
  comps.forEach((c,i)=>{v.copy(c.labelAt).project(camera);const el=labEls[i];
   if(view!==null||!started||v.z>1||Math.abs(v.x)>1.1||Math.abs(v.y)>1.1){el.style.display='none'}else{el.style.display='';el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`}});
  if(mapDirty++%10===0)drawMap();if(composer)composer.render();else renderer.render(scene,camera);requestAnimationFrame(frame)}
