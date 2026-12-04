@@ -1,0 +1,16 @@
+# Private kitchen search helper. Deployed by .github/workflows/kitchen-helper.yml.
+name = "mind-kitchen"
+main = "kitchen.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://blu3rabb1t.github.io"
+DAILY_LIMIT = "25"
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "KitchenStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["KitchenStore"]

@@ -1,0 +1,68 @@
+name: Deploy kitchen search helper
+
+# Puts the private kitchen search helper on Cloudflare Workers (free plan) and tells the site where it is.
+# Needs these repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, KITCHEN_PASSPHRASE,
+# and GEMINI_API_KEY and/or GOOGLE_MAPS_API_KEY. Run it again after changing any of them.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: kitchen
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Check the secrets are there
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KITCHEN_PASSPHRASE: ${{ secrets.KITCHEN_PASSPHRASE }}
+        run: |
+          for s in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID KITCHEN_PASSPHRASE; do
+            [ -n "${!s}" ] || { echo "::error::Add the repository secret $s first."; exit 1; }
+          done
+          [ ${#KITCHEN_PASSPHRASE} -ge 12 ] || { echo "::error::Make KITCHEN_PASSPHRASE at least 12 characters."; exit 1; }
+      - name: Deploy the helper
+        id: deploy
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          [ -n "$url" ] || { echo "::error::No workers.dev address. In the Cloudflare dashboard, open Workers & Pages once to pick your workers.dev subdomain, then run this again."; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Give the helper its keys
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KITCHEN_PASSPHRASE: ${{ secrets.KITCHEN_PASSPHRASE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: |
+          f="$RUNNER_TEMP/secrets.json"
+          node -e 'const k=["KITCHEN_PASSPHRASE","GEMINI_API_KEY","GOOGLE_MAPS_API_KEY"];const o={};for(const n of k)if(process.env[n])o[n]=process.env[n];require("fs").writeFileSync(process.argv[1],JSON.stringify(o))' "$f"
+          npx --yes wrangler@4 secret bulk "$f"
+          rm -f "$f"
+      - name: Tell the site where the helper is
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          mkdir -p data
+          printf '{"url":"%s"}\n' "$URL" > data/kitchen-helper.json
+          git config user.name "kitchen-helper"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/kitchen-helper.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Kitchen: point the site at the search helper"
+          git pull --rebase
+          git push

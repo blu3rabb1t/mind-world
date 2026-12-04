@@ -71,3 +71,14 @@ Setup:
 4. Go to **Actions > Kitchen search > Run workflow**, type a recipe idea, a food-spot search, or both, and run it. This also works from the GitHub mobile app.
 
 The newest 30 recipes and 12 food-spot searches are kept. Treat both keys like passwords; if one leaks, delete it and make a new one.
+
+### Search from the site (private search box)
+
+You can also search straight from the kitchen. A small helper on Cloudflare Workers (free plan) holds the Google keys, and the search box only works after you type your passphrase once on your device. Everyone else just sees the results. The helper allows 25 searches a day (change `DAILY_LIMIT` in `worker/wrangler.toml`) and locks out a day of wrong passphrases after 20 tries.
+
+1. Make a free [Cloudflare](https://dash.cloudflare.com/sign-up) account. Open **Workers & Pages** once so Cloudflare sets up your `workers.dev` address.
+2. Copy your **Account ID** from the Workers & Pages overview, and create an API token under **My Profile > API Tokens > Create Token** with the **Edit Cloudflare Workers** template.
+3. Add these repository secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, and `KITCHEN_PASSPHRASE` (at least 12 characters, something you don't use anywhere else). `GEMINI_API_KEY` and `GOOGLE_MAPS_API_KEY` from above are reused.
+4. Go to **Actions > Deploy kitchen search helper > Run workflow**. It deploys the helper, hands it the keys, and tells the site where it lives. Run it again whenever you change one of these secrets.
+5. On the site, open **Recipes I make** or **Favourite food spots**, tap **Search Google**, and enter your passphrase. **Lock search** forgets it on that device, and **Remove** deletes a result you don't want.
+
