@@ -1581,11 +1581,6 @@ for(const r of ROOMS){const isH=r===home,g=isH?hg:r.g,w=isH?2*L:r.w,d=isH?2*L:r.
  const tint=k=>'#'+new T.Color(k).lerp(new T.Color(r.color),.14).getHexString();
  add(p,new T.BoxGeometry(w+.8,1.1,d+.8),m(tint('#efe7de'),{roughness:.85}),0,-.95,0).castShadow=false;
  add(p,new T.BoxGeometry(w+1.8,1,d+1.8),m(tint('#ddd3c8'),{roughness:.9}),0,-1.9,0).castShadow=false;
- const ax=w/2+2.6,az=d/2+2.6,pd=add(p,new T.CylinderGeometry(1,1,.3,64),m('#'+new T.Color('#4f7fbf').lerp(new T.Color(r.color),.1).getHexString(),{roughness:.85}),0,-2.45,0);pd.scale.set(ax,1,az);pd.castShadow=false;
- const grass=m('#8dbb76',{roughness:.7}),grass2=m('#a9cf8c',{roughness:.7}),peb=m('#f1ece2',{roughness:.8}),moss=m('#b8d49a',{roughness:.9});
- for(let k=0;k<22;k++){const a=k/22*Math.PI*2+(k%3)*.07,f=.72+((k*7)%5)*.04,x=Math.cos(a)*(w/2+.9+(ax-w/2-.9)*f*.9),z=Math.sin(a)*(d/2+.9+(az-d/2-.9)*f*.9);
-  if(k%2){for(let j=0;j<3;j++){const b=add(p,new T.ConeGeometry(.16,.7+j*.25,6),j%2?grass2:grass,x+(j-1)*.18,-2.0+(.35+j*.12),z+((j*5)%3-1)*.1);b.scale.set(1,1,.45);b.rotation.set(((j*3)%3-1)*.15,a,(j-1)*.2);b.castShadow=false}}
-  else{const st=add(p,new T.SphereGeometry(.45,18,12),peb,x,-2.25,z);st.scale.set(1+(k%4)*.25,.45,.8);st.rotation.y=a;const ms=add(p,new T.SphereGeometry(.3,14,10),moss,x+.1,-2.08,z);ms.scale.set(1.1,.3,.7);ms.castShadow=false}}
  plinths.push(p)}
 realify();
 const bgCache={},bgFor=r=>bgCache[r.color]||(bgCache[r.color]=(()=>{const c=new T.Color('#4a4452').lerp(new T.Color(r.color),.18),e=new T.Color('#1c1a20').lerp(new T.Color(r.color),.05);
