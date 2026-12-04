@@ -24,3 +24,21 @@ All art is generated in code, in a stylised high-end rendering look: filmic (ACE
 ## Controls
 
 The site opens on the whole-house view; click a room to step inside, where it is shown on its own like a small diorama. Each room has its own look: herringbone and botanical prints in School, terracotta in Travel, slatted wood in Spotify, acoustic foam and concrete in Instruments, a bright court in Volleyball, brick in Rock climbing, terrazzo in the Kitchen, carpet and fairy lights in the Bedroom, and a white gallery in Photo & art. Pick a room from the bar at the bottom, use the left and right arrow keys (or the number keys), or click the floor plan. Drag to look around, scroll or pinch to zoom. Click a glowing object to zoom in on it and open its details. Esc closes the details, and Esc again (or the house button) shows the whole house, where you click a room to open it. Link straight to a room with `#school`, `#travel`, `#spotify`, `#instruments`, `#volleyball`, `#climbing`, `#kitchen`, `#bedroom`, `#art`, or `#house` for the overview.
+
+## Connect Spotify
+
+The Spotify room shows your top artists, top genres and saved albums, and plays any album right in the page. A GitHub Action refreshes `data/spotify.json` once a day; the site reads it when it is served from GitHub Pages. (The Claude-hosted copy can't reach Spotify, so it keeps the sample content.)
+
+One-time setup, about 10 minutes:
+
+1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), log in, and create an app. Spotify requires the app owner to have Premium.
+   - Redirect URI: `http://127.0.0.1:8888/callback`
+   - API: Web API
+2. Copy the app's Client ID and Client secret.
+3. On your computer, in this repo, run:
+   `SPOTIFY_CLIENT_ID=your_id SPOTIFY_CLIENT_SECRET=your_secret node scripts/spotify-auth.mjs`
+   Open the link it prints, log in, and copy the refresh token it shows.
+4. In GitHub: Settings → Secrets and variables → Actions → New repository secret. Add `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` and `SPOTIFY_REFRESH_TOKEN`.
+5. Actions → "Update Spotify data" → Run workflow. After that it runs daily.
+
+Visitors hear 30-second previews unless they're logged in to Spotify in their browser, in which case albums play in full.
