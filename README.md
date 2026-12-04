@@ -42,3 +42,14 @@ One-time setup, about 10 minutes:
 5. Actions → "Update Spotify data" → Run workflow. After that it runs daily.
 
 Visitors hear 30-second previews unless they're logged in to Spotify in their browser, in which case albums play in full.
+
+## Connect Google Calendar
+
+The calendar in the living room opens a month view filled from your Google Calendar. Your calendar is never loaded by visitors: a GitHub Action reads it every 3 hours through its secret address and publishes only event names and times to `data/calendar.json` (never places, notes or guests). Events marked "Free" in Google are skipped.
+
+1. In Google Calendar on a computer, open **Settings**, pick your calendar under **Settings for my calendars**, then **Integrate calendar**.
+2. Copy **Secret address in iCal format**. Treat it like a password: anyone with it can read that whole calendar.
+3. In this repository on GitHub, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `GCAL_ICS_URL` and paste the address.
+4. Go to **Actions > Update calendar > Run workflow**.
+
+Optional repository variables (same page, **Variables** tab): `GCAL_MODE` set to `busy` hides event names and shows only busy times; `GCAL_TZ` changes the time zone (default `America/Chicago`). If the secret address ever leaks, use **Reset** next to it in Google Calendar and update the secret.

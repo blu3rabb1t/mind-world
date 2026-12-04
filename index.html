@@ -373,6 +373,45 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .more button,.at-trip,.at-new,.btn,.ib,.x,.arr,.bar .dock button{-webkit-user-select:none;user-select:none}
 #load{color:#cfc6bb}
 .joy{border-color:rgba(255,240,225,.25);background:rgba(20,18,16,.5);backdrop-filter:blur(10px)}.joy b{background:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+/* ===== Calendar pop-out ===== */
+.calpop{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:24px;visibility:hidden;transition:visibility 0s .22s}
+.calpop.open{visibility:visible;transition:none}
+.cal-back{position:absolute;inset:0;background:rgba(8,7,6,.5);backdrop-filter:blur(8px);opacity:0;transition:opacity .22s var(--out)}
+.calpop.open .cal-back{opacity:1;transition-duration:.35s}
+.cal-card{position:relative;width:min(920px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#161412;border-radius:20px;box-shadow:0 0 0 1px var(--hair),0 40px 100px rgba(0,0,0,.6);padding:26px 28px 28px;
+ opacity:0;transform:scale(.94);filter:blur(4px);transition:opacity .2s var(--out),transform .2s var(--out),filter .2s var(--out)}
+.calpop.open .cal-card{opacity:1;transform:none;filter:none;transition-duration:.34s,.42s,.34s}
+.cal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.cal-head h2{font:400 46px/1 var(--display);letter-spacing:-.015em}.cal-head h2 em{font-style:italic;color:var(--muted)}
+.cal-src{margin:8px 0 0;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}.cal-src::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.cal-nav{display:flex;align-items:center;gap:4px}
+.cal-today{height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,240,225,.07);color:var(--ink);font:500 13px var(--ui);transition:background .2s,transform .16s var(--out)}
+.cal-today:hover{background:rgba(255,240,225,.12)}.cal-today:active{transform:scale(.97)}
+.calpop .ib{width:36px;height:36px;border:0;border-radius:999px;background:none;color:#cfc6bb;display:grid;place-items:center;transition:background .2s,color .2s,transform .16s var(--out)}
+.calpop .ib:hover{background:rgba(255,240,225,.08);color:var(--ink)}.calpop .ib:active{transform:scale(.94)}.calpop .ib svg{width:17px;height:17px}
+.cal-x{margin-left:8px}
+.cal-body{display:grid;grid-template-columns:1fr 290px;gap:28px}
+.cal-wd,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-wd span{font:500 11.5px var(--ui);color:#8f867c;padding:0 0 8px 10px}
+.cal-d{position:relative;aspect-ratio:1.15;border:0;border-radius:12px;background:rgba(255,240,225,.03);color:var(--ink);text-align:left;padding:9px 10px;display:flex;flex-direction:column;justify-content:space-between;font:500 14px var(--ui);font-variant-numeric:tabular-nums;transition:background .2s,box-shadow .2s,transform .16s var(--out)}
+.cal-d:hover{background:rgba(255,240,225,.07)}.cal-d:active{transform:scale(.96)}
+.cal-d.out{color:#5f5953;background:transparent}
+.cal-d.now span{display:inline-grid;place-items:center;width:26px;height:26px;margin:-4px 0 0 -5px;border-radius:50%;background:var(--c);color:#1a1410;font-weight:600}
+.cal-d.on{box-shadow:inset 0 0 0 1.5px var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.cal-d i{display:flex;gap:3px;align-items:center;min-height:6px}
+.cal-d b{width:6px;height:6px;border-radius:50%;background:var(--c)}.cal-d b.a{width:14px;border-radius:3px}
+.cal-d small{font:500 10.5px var(--mono);color:var(--muted)}
+.cal-agenda{border-left:1px solid var(--hair);padding-left:24px;min-width:0;height:0;min-height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,240,225,.15) transparent}
+.cal-agenda h3{font:400 26px/1.1 var(--display);margin:0 0 14px}
+.cal-agenda ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cal-agenda li{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:rgba(255,240,225,.035);animation:fadeUp .35s var(--out) both;animation-delay:calc(var(--i)*35ms)}
+.cal-agenda time{font:500 11.5px var(--mono);color:var(--c)}
+.cal-agenda strong{font-weight:500;font-size:14.5px;overflow-wrap:anywhere}.cal-agenda strong.busy{color:#cfc6bb}
+.cal-agenda span{font:400 12.5px var(--mono);color:var(--muted)}
+.cal-agenda .cal-empty{background:none;color:var(--muted);font-size:14px;padding:6px 0}
+@media(max-width:760px){.calpop{padding:0;place-items:end stretch}.cal-card{border-radius:20px 20px 0 0;max-height:88vh;padding:20px 16px 24px;transform:translateY(8%)}
+ .cal-head h2{font-size:34px}.cal-body{grid-template-columns:1fr;gap:18px}.cal-agenda{border:0;padding:0;height:auto;overflow:visible}.cal-d{aspect-ratio:1;padding:6px;border-radius:9px;font-size:13px}.cal-wd span{padding-left:6px}.cal-today{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.cal-card,.calpop.open .cal-card{transform:none;filter:none}.cal-agenda li{animation:none}}
 </style>
 </head>
 <body>
@@ -622,6 +661,64 @@ function open(o={}){if(isOpen)return;if(!S||o.seed!==seedRef){seedRef=o.seed;if(
 function close(){if(!isOpen)return;isOpen=false;covering=false;clearTimeout(coverT);closePop();closeOpts();root.classList.remove('open');root.setAttribute('aria-hidden','true');tipEl.classList.remove('on');
  const cb=onClose;onClose=null;cb&&cb();if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 return{open,close,get isOpen(){return isOpen},get covering(){return covering}};
+})();
+
+</script>
+<script>
+/* ===== Calendar pop-out: month grid + agenda. Reads data/calendar.json (written by the calendar sync). ===== */
+window.CalPop=(()=>{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=d=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const root=document.createElement('div');root.className='calpop';root.setAttribute('aria-hidden','true');
+root.innerHTML=`<div class="cal-back"></div><section class="cal-card" role="dialog" aria-modal="true" aria-labelledby="calT">
+ <header class="cal-head"><div><h2 id="calT"></h2><p class="cal-src" id="calSrc"></p></div>
+ <div class="cal-nav"><button class="ib" data-m="-1" aria-label="Previous month">${ic('<path d="M12.5 4.5 7 10l5.5 5.5"/>')}</button><button class="cal-today" data-m="0">Today</button><button class="ib" data-m="1" aria-label="Next month">${ic('<path d="M7.5 4.5 13 10l-5.5 5.5"/>')}</button><button class="ib cal-x" aria-label="Close calendar">${ic('<path d="M5 5l10 10M15 5 5 15"/>')}</button></div></header>
+ <div class="cal-body"><div class="cal-month"><div class="cal-wd" aria-hidden="true">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span>${d}</span>`).join('')}</div><div class="cal-grid" id="calGrid" role="grid"></div></div>
+ <aside class="cal-agenda"><h3 id="calAH"></h3><ol id="calList"></ol></aside></div></section>`;
+document.body.appendChild(root);
+const card=root.querySelector('.cal-card'),grid=root.querySelector('#calGrid'),list=root.querySelector('#calList');
+let data=null,sample=[],live=false,mode='busy',view=null,sel=null,isOpen=false,lastFocus=null,onClose=null,loaded=null;
+const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [d,t]=s.split('T'),[y,m,dd]=d.split('-').map(Number),[h,mi]=(t||'0:0').split(':').map(Number);return new Date(y,m-1,dd,h,mi)};
+const tfmt=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(':00','');
+function load(){if(loaded)return loaded;return loaded=fetch('data/calendar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(d&&Array.isArray(d.events)){mode=d.mode==='titles'?'titles':'busy';data=d.events.filter(e=>e&&typeof e.start==='string'&&/^\d{4}-\d{2}-\d{2}/.test(e.start)).map(e=>({s:parse(e.start),e:parse(e.end||e.start),all:!!e.allDay,t:mode==='titles'&&typeof e.title==='string'?e.title:''}));mode=d.mode==='titles'?'titles':'busy';
+  data.forEach(e=>{if(mode!=='titles')e.t=''});live=true;root.dataset.updated=d.updated||''}}).catch(()=>{})}
+function events(){return live?data:sample}
+function onDay(d){const k=key(d);return events().filter(e=>{const a=key(e.s),b=key(e.e);return a<=k&&k<=b})}
+function ago(iso){const m=(Date.now()-new Date(iso))/6e4;if(!(m>=0))return'';if(m<60)return'just now';const h=m/60;if(h<24)return`${Math.round(h)} ${Math.round(h)===1?'hour':'hours'} ago`;const d=Math.round(h/24);return`${d} ${d===1?'day':'days'} ago`}
+function render(dir=0){const y=view.getFullYear(),mo=view.getMonth(),first=new Date(y,mo,1),start=new Date(y,mo,1-first.getDay()),today=key(new Date());
+ root.querySelector('#calT').innerHTML=`${first.toLocaleString('en-US',{month:'long'})} <em>${y}</em>`;
+ root.querySelector('#calSrc').textContent=live?`From my Google Calendar${mode==='busy'?', busy times only':''}${root.dataset.updated?` · updated ${ago(root.dataset.updated)}`:''}`:'Sample events for now. My real calendar shows here once it is connected.';
+ let h='';for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=key(d),ev=onDay(d),out=d.getMonth()!==mo;
+  if(i===35&&out&&d.getDay()===0&&new Date(y,mo+1,0).getDate()+first.getDay()<=35)break;
+  h+=`<button role="gridcell" class="cal-d${out?' out':''}${k===today?' now':''}${sel===k?' on':''}" data-k="${k}" aria-label="${d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}, ${ev.length?ev.length+(ev.length===1?' event':' events'):'free'}"${sel===k||(!sel&&k===today)?'':' tabindex="-1"'}><span>${d.getDate()}</span><i>${ev.slice(0,3).map(e=>`<b class="${e.all?'a':''}"></b>`).join('')}${ev.length>3?`<small>+${ev.length-3}</small>`:''}</i></button>`}
+ grid.innerHTML=h;
+ if(dir&&!matchMedia('(prefers-reduced-motion:reduce)').matches)grid.animate([{opacity:0,transform:`translateX(${dir*14}px)`,filter:'blur(3px)'},{opacity:1,transform:'none',filter:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'});
+ agenda()}
+function agenda(){let items,title;
+ if(sel){const d=parse(sel);items=onDay(d);title=d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}
+ else{const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());items=events().filter(e=>e.e>=t0).slice(0,8);title='Coming up'}
+ root.querySelector('#calAH').textContent=title;
+ list.innerHTML=items.length?items.map((e,i)=>{const same=key(e.s)===key(e.e);const when=e.all?(same?'All day':`${e.s.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${e.e.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`):`${tfmt(e.s)} – ${tfmt(e.e)}`;
+  return`<li style="--i:${i}">${sel?'':`<time>${e.s.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</time>`}<strong class="${e.t?'':'busy'}">${esc(e.t||'Busy')}</strong><span>${when}</span></li>`}).join('')
+ :`<li class="cal-empty">${sel?'Nothing planned. A free day.':'Nothing coming up.'}</li>`}
+root.addEventListener('click',e=>{if(e.target.classList.contains('cal-back'))return close();const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('cal-x'))return close();
+ if(b.dataset.m!==undefined){const m=+b.dataset.m;if(m===0){view=new Date();view.setDate(1);sel=null;render(0)}else{view=new Date(view.getFullYear(),view.getMonth()+m,1);render(m)}return}
+ if(b.dataset.k){sel=sel===b.dataset.k?null:b.dataset.k;grid.querySelectorAll('.cal-d').forEach(x=>{x.classList.toggle('on',x.dataset.k===sel)});agenda();if(list.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)list.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'})}});
+grid.addEventListener('keydown',e=>{const mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!mv)return;e.preventDefault();const cells=[...grid.querySelectorAll('.cal-d')],i=cells.indexOf(document.activeElement),n=cells[i+mv];if(n){cells.forEach(c=>c.tabIndex=-1);n.tabIndex=0;n.focus()}});
+addEventListener('keydown',e=>{if(!isOpen)return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();close()}
+ else if(e.key==='Tab'){const f=[...card.querySelectorAll('button')].filter(x=>x.offsetParent&&x.tabIndex!==-1),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
+async function open(o={}){if(isOpen)return;isOpen=true;lastFocus=document.activeElement;onClose=o.onClose;
+ const now=new Date();sample=(o.sample||[]).map(([d,t])=>{const s=new Date(now.getFullYear(),now.getMonth(),+d,18);return{s,e:new Date(+s+36e5),all:false,t:String(t)}});
+ if(o.color)root.style.setProperty('--c',o.color);card.style.transformOrigin=`${o.x??innerWidth/2}px ${o.y??innerHeight/2}px`;
+ const r=card.getBoundingClientRect();
+ await load();view=new Date(now.getFullYear(),now.getMonth(),1);sel=null;render(0);
+ const cr=card.getBoundingClientRect();card.style.transformOrigin=`${(o.x??innerWidth/2)-cr.left}px ${(o.y??innerHeight/2)-cr.top}px`;
+ root.setAttribute('aria-hidden','false');requestAnimationFrame(()=>{root.classList.add('open');(grid.querySelector('[tabindex="0"]')||grid.querySelector('.now')||root.querySelector('.cal-today')).focus({preventScroll:true})})}
+function close(){if(!isOpen)return;isOpen=false;root.classList.remove('open');root.setAttribute('aria-hidden','true');const cb=onClose;onClose=null;cb&&cb();if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+return{open,close,get isOpen(){return isOpen}};
 })();
 
 </script>
@@ -1291,7 +1388,7 @@ function enter(r,instant){if(r===view)return;closeItem();view=r;const iso=r!==nu
  document.body.classList.toggle('overview',!iso);host.setAttribute('aria-label',r?`${r.name}. Drag to look around, click objects to see details.`:'The whole house. Click a room to open it.');
  try{history.replaceState(null,'',r===null?'#house':r===home?location.pathname+location.search:'#'+r.id)}catch(e){}}
 const step=d=>{const i=view?ROOMS.indexOf(view):0;enter(ROOMS[(i+d+ROOMS.length)%ROOMS.length])};
-addEventListener('keydown',e=>{if(!started||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||(window.Atlas&&Atlas.isOpen))return;
+addEventListener('keydown',e=>{if(!started||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||(window.Atlas&&Atlas.isOpen)||(window.CalPop&&CalPop.isOpen))return;
  if(e.code==='Escape'){if(item)closeItem();else if(view!==null)enter(null);return}
  if(item)return;if(e.code==='ArrowRight'||e.code==='KeyD'){step(1);e.preventDefault()}if(e.code==='ArrowLeft'||e.code==='KeyA'){step(-1);e.preventDefault()}
  const n=+e.key;if(n>=1&&n<=ROOMS.length)enter(ROOMS[n-1]);if(e.key==='0')enter(null)});
@@ -1355,7 +1452,7 @@ const W={
 function openAtlas(o,c,w,pi){const pl=c.widgets.find(x=>x.type==='places'),bl=c.widgets.find(x=>x.prop==='worldmap'),q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=1.6;q.project(camera);
  prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();
  Atlas.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,tab:w.prop==='worldmap'?'wish':w.prop==='suitcase'?'trips':'visited',place:pi!=null&&pl&&pl.places[pi]?pl.places[pi].name:null,seed:{places:pl?pl.places:[],wish:bl?bl.items:[]},onClose:()=>host.focus()})}
-function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
+function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
  if(o.userData.globe&&place!=null){const p=w.places[place],ph=(p.lon+180)*Math.PI/180;o.userData.spinTo=Math.PI/2-ph}
  drawer.style.setProperty('--c',c.color);$('#dTitle').textContent=w.title||'';$('#dBlurb').textContent=c.name;
  const others=picks.filter(p=>p.userData.c===c&&p!==o);
