@@ -1,0 +1,93 @@
+{
+ "updated": "2026-12-04T17:46:42.911Z",
+ "recipes": [],
+ "spots": [
+  {
+   "id": "mx99znmm",
+   "asked": "sushi near downtown austin",
+   "made": "2026-12-04T17:46:42.910Z",
+   "places": [
+    {
+     "id": "ChIJtxx1fZO1RIYRR1Gn6q4Rwe8",
+     "name": "SUSHI ROKU AUSTIN",
+     "kind": "Restaurant",
+     "address": "405 Colorado St Ste 100, Austin, TX 78701, USA",
+     "rating": 4.8,
+     "reviews": 1235,
+     "price": "$$$",
+     "url": "https://maps.google.com/?cid=17276109088528748871&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "id": "ChIJzx_PiR21RIYRTOytfAVNFcs",
+     "name": "Uchibā Austin",
+     "kind": "Sushi Restaurant",
+     "address": "601 W 2nd St, Austin, TX 78701, USA",
+     "rating": 4.5,
+     "reviews": 708,
+     "price": "$$$$",
+     "url": "https://maps.google.com/?cid=14633687250172243020&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "id": "ChIJoW_YQQm1RIYRje-5l3dxmz0",
+     "name": "Maiko Sushi Lounge",
+     "kind": "Sushi Restaurant",
+     "address": "207 San Jacinto Blvd Ste 202, Austin, TX 78701, USA",
+     "rating": 4.3,
+     "reviews": 1196,
+     "price": "$$",
+     "url": "https://maps.google.com/?cid=4439266616164347789&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "id": "ChIJk5k9kQi1RIYRO2s3u2CYNBs",
+     "name": "BarChi Sushi",
+     "kind": "Sushi Restaurant",
+     "address": "206 Colorado St, Austin, TX 78701, USA",
+     "rating": 4.4,
+     "reviews": 1155,
+     "price": "$$",
+     "url": "https://maps.google.com/?cid=1960359279038262075&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "id": "ChIJz7WqZx-1RIYRg92N62_QVKk",
+     "name": "Soto",
+     "kind": "Japanese Restaurant",
+     "address": "1100 S Lamar Blvd Ste 2115, Austin, TX 78704, USA",
+     "rating": 4.7,
+     "reviews": 3725,
+     "price": "$$$$",
+     "url": "https://maps.google.com/?cid=12201606469565406595&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "id": "ChIJq6qbYPu0RIYRmv2-0Wf0NmE",
+     "name": "Neighborhood Sushi - Austin",
+     "kind": "Sushi Restaurant",
+     "address": "1417 S 1st St, Austin, TX 78704, USA",
+     "rating": 4.5,
+     "reviews": 766,
+     "price": "$$$$",
+     "url": "https://maps.google.com/?cid=7005054997159148954&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "id": "ChIJy_qQgHW1RIYR63XnjHU5X2g",
+     "name": "SUSHI JUNAI 1",
+     "kind": "Sushi Restaurant",
+     "address": "1612 Lavaca St, Austin, TX 78701, USA",
+     "rating": 4.2,
+     "reviews": 1325,
+     "price": "$$",
+     "url": "https://maps.google.com/?cid=7520793079769953771&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "id": "ChIJZ6z4jbe1RIYR5mH_PDKq6HI",
+     "name": "Machi Sushi All You Can Eat (Austin)",
+     "kind": "Restaurant",
+     "address": "2200 S I-35 Frontage Rd, Austin, TX 78704, USA",
+     "rating": 4.6,
+     "reviews": 2021,
+     "price": "$$",
+     "url": "https://maps.google.com/?cid=8280055047669113318&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
+   ]
+  }
+ ]
+}
