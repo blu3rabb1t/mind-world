@@ -913,7 +913,9 @@ let spLive=false;async function loadSpotify(){try{const r=await fetch('data/spot
  for(const w of sp.widgets){if(w.type==='now'&&d.topTracks&&d.topTracks[0]){const t=d.topTracks[0];w.track=str(t.name);w.artist=str(t.artist);w.id=sid(t.id);w.url=url(t.url)}
   if(w.type==='albums'&&Array.isArray(d.albums)&&d.albums.length){w.items=d.albums.slice(0,12).map(a=>({name:str(a.name),artist:str(a.artist),id:sid(a.id),url:url(a.url),image:url(a.image)}));w.live=spLive=true}
   if(w.type==='artists'&&Array.isArray(d.topArtists)&&d.topArtists.length)w.items=d.topArtists.slice(0,10).map(a=>({name:str(a.name),genre:str(a.genre),url:url(a.url),image:url(a.image)}));
-  if(w.type==='tags'&&Array.isArray(d.genres)&&d.genres.length)w.items=d.genres.slice(0,8).map(str)}}catch(e){}}
+  if(w.type==='tags'&&w.prop==='poster'){if(Array.isArray(d.genres)&&d.genres.length)w.items=d.genres.slice(0,8).map(str);
+   else if(Array.isArray(d.topTracks)&&d.topTracks.length){w.type='list';w.title='Top tracks';w.items=d.topTracks.slice(0,10).map(t=>[str(t.name),str(t.artist)])}}}
+  for(const o of picks)if(o.userData.c===sp)o.userData.label=sp.widgets[o.userData.wi].title||o.userData.label}catch(e){}}
 loadSpotify();
 fromHash();$('#load').remove();frame();
 })();
