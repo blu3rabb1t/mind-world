@@ -466,6 +466,13 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .kp-spots{display:grid;gap:22px}.kp-spots .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.kp-spots .spots li{border-radius:14px;background:rgba(255,240,225,.035);padding:14px;border:0}
 .kp-spots h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:400 22px/1.1 var(--display);color:var(--ink)}
 .al-years{margin:0 0 20px}
+.al-up{display:grid;grid-template-columns:auto 90px minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin:0 0 6px}
+.al-up input:not([type=file]){min-width:0;height:44px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,240,225,.06);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ink);font:400 14.5px var(--ui);outline:none}
+.al-up input:focus{box-shadow:inset 0 0 0 1.5px var(--c)}.al-up input::placeholder{color:#7d756c}.al-up .btn{height:44px;min-height:0;padding:0 18px}.al-up :disabled{opacity:.55}
+.al-file{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink);font:500 13.5px var(--ui);cursor:pointer;overflow:hidden}
+.al-file input{position:absolute;inset:0;opacity:0;cursor:pointer}.al-file:focus-within{box-shadow:inset 0 0 0 1.5px var(--c)}
+.al-rm{justify-self:center;margin:0}
+@media(max-width:760px){.al-up{grid-template-columns:1fr 90px}.al-up input[name=place],.al-up input[name=caption]{grid-column:1/-1;font-size:16px}.al-up input{font-size:16px}.al-up .btn{grid-column:1/-1}}
 .al-year{margin:0 0 26px}.al-year h3{font:400 40px/1 var(--display);margin:0 0 14px;color:var(--ink)}
 .al-year h4{display:flex;align-items:baseline;gap:10px;font:600 14px var(--ui);margin:16px 0 10px}.al-year h4 small{font:400 12px var(--mono);color:var(--muted)}
 .al-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
@@ -1708,20 +1715,45 @@ const KV={
   if(!G)return ksBar('spots')+W.list(w)+'<p class="kp-note">Sample spots. Real places from Google Maps appear here when I search.</p>';
   return ksBar('spots')+`<div class="kp-spots">${G.map(g=>`<section><h4>${esc(g.asked)}${g._live&&kpass?`<button class="ks-x" data-kx="spots" data-id="${esc(g.id)}">Remove</button>`:''}</h4><ul class="spots">${g.places.map(p=>`<li><div><strong>${esc(p.name)}</strong><span>${[p.kind,p.price].filter(Boolean).map(esc).join(' · ')}</span><small>${esc(p.address)}</small></div>
    <div class="sp-r">${p.rating!=null?`<b>${(+p.rating).toFixed(1)}</b><em>${p.reviews!=null?`${(+p.reviews).toLocaleString('en-US')} reviews`:''}</em>`:''}${/^https:\/\/(maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)/.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Map</a>`:''}</div></li>`).join('')}</ul></section>`).join('')}</div>`}}};
-let album=null,aYear='all',aIdx=null;
+let album=null,aLive=[],aYear='all',aIdx=null,aBusy=false,aMsg='';
 fetch('data/photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.photos))album=d.photos.filter(p=>p&&/^album\/[\w\/-]+\.webp$/.test(p.src)&&/^album\/[\w\/-]+\.webp$/.test(p.thumb)&&/^\d{4}$/.test(p.year)&&p.place)}).catch(()=>{});
 const ALBUM_SAMPLE=[['2026','Tokyo, Japan','Late-night ramen','#c96f4a','#3a1f2b'],['2026','Tokyo, Japan','Shibuya crossing','#4f78b8','#1d2440'],['2026','Kyoto, Japan','Temple morning','#7fae6e','#24361f'],['2025','Las Vegas, NV','The Strip','#d9a05b','#3b2416'],['2025','Las Vegas, NV','Desert drive','#e2b07a','#6b3d2a'],['2024','Houston, TX','Chinatown boba run','#c98aa8','#3b2333']].map(([year,place,caption,a,b],i)=>({id:'s'+i,year,place,caption,a,b}));
-const aList=()=>{const L=album&&album.length?album:ALBUM_SAMPLE;return aYear==='all'?L:L.filter(p=>p.year===aYear)};
+const aSetLive=L=>{aLive=(Array.isArray(L)?L:[]).filter(p=>p&&/^[a-z0-9]{6,20}$/.test(p.id)&&/^\d{4}$/.test(p.year)&&p.place).map(p=>({...p,src:helper+'/photo/'+p.id,thumb:helper+'/photo/'+p.id+'-t',_live:true}))};
+const aAll=()=>{const L=[...(album||[]),...aLive];return L.length?L.sort((a,b)=>b.year.localeCompare(a.year)||a.place.localeCompare(b.place)||String(a.added||'').localeCompare(String(b.added||''))):null};
+const aList=()=>{const L=aAll()||ALBUM_SAMPLE;return aYear==='all'?L:L.filter(p=>p.year===aYear)};
 const aImg=(p,big)=>p.src?`<img src="${esc(big?p.src:p.thumb)}" alt="${esc(p.caption||p.place)}" loading="lazy" decoding="async"${p.w&&p.h?` width="${+p.w}" height="${+p.h}"`:''}>`:`<i class="al-fake" style="--a:${p.a};--b:${p.b}" role="img" aria-label="${esc(p.caption)}"></i>`;
-KV.album={title:'Photo <em>album</em>',sub:'My trips, by year and place',body:()=>{const all=album&&album.length?album:ALBUM_SAMPLE,years=[...new Set(all.map(p=>p.year))].sort((a,b)=>b.localeCompare(a)),L=aList();
+function aUpload(){if(!helper)return'';const msg=`<p class="ks-msg" role="status">${esc(aMsg)}</p>`;
+ if(!kpass)return kOpen?ksBar('photo'):`<div class="kp-tools"><button class="ks-open" data-kopen>Add photos <span>just for me</span></button></div>`;
+ const places=[...new Set((aAll()||[]).map(p=>p.place))];
+ return`<form class="al-up" data-aup><label class="al-file"><input type="file" name="f" accept="image/*" multiple required${aBusy?' disabled':''}><span>Choose photos</span></label>
+  <input name="year" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" value="${new Date().getFullYear()}" aria-label="Year" required${aBusy?' disabled':''}>
+  <input name="place" list="alPlaces" maxlength="80" placeholder="Place, like Tokyo, Japan" aria-label="Place" required${aBusy?' disabled':''}><datalist id="alPlaces">${places.map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+  <input name="caption" maxlength="80" placeholder="Caption (optional)" aria-label="Caption"${aBusy?' disabled':''}>
+  <button class="btn"${aBusy?' disabled':''}>${aBusy?'Adding':'Add'}</button></form><div class="kp-tools">${msg}<button class="ks-lock" data-klock>Lock</button></div>`}
+const shrink=(bmp,max,q)=>new Promise(res=>{const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ c.toBlob(b=>b&&b.type==='image/webp'?res({b,w:c.width,h:c.height}):c.toBlob(j=>res({b:j,w:c.width,h:c.height}),'image/jpeg',q),'image/webp',q)});
+KV.album={title:'Photo <em>album</em>',sub:'My trips, by year and place',body:()=>{const all=aAll()||ALBUM_SAMPLE,years=[...new Set(all.map(p=>p.year))].sort((a,b)=>b.localeCompare(a)),L=aList();
  if(aIdx!=null&&L[aIdx]){const p=L[aIdx];return`<div class="al-view"><button class="kp-back" data-aback><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>All photos</button>
   <figure>${aImg(p,true)}<figcaption><strong>${esc(p.caption||p.place)}</strong><span>${esc(p.caption?p.place+' · '+p.year:p.year)}</span></figcaption></figure>
-  <div class="al-nav"><button class="ib" data-astep="-1" aria-label="Previous photo"${aIdx?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><span>${aIdx+1} of ${L.length}</span><button class="ib" data-astep="1" aria-label="Next photo"${aIdx<L.length-1?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button></div></div>`}
- let h=`<div class="rc-pick al-years" role="group" aria-label="Show a year">${['all',...years].map(y=>`<button data-ayear="${y}" class="${aYear===y?'on':''}" aria-pressed="${aYear===y}">${y==='all'?'All years':y}</button>`).join('')}</div>`,i=0;
+  ${p._live&&kpass?`<button class="ks-x al-rm" data-arm="${esc(p.id)}">Remove this photo</button>`:''}<div class="al-nav"><button class="ib" data-astep="-1" aria-label="Previous photo"${aIdx?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><span>${aIdx+1} of ${L.length}</span><button class="ib" data-astep="1" aria-label="Next photo"${aIdx<L.length-1?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button></div></div>`}
+ let h=aUpload()+`<div class="rc-pick al-years" role="group" aria-label="Show a year">${['all',...years].map(y=>`<button data-ayear="${y}" class="${aYear===y?'on':''}" aria-pressed="${aYear===y}">${y==='all'?'All years':y}</button>`).join('')}</div>`,i=0;
  for(const y of years){const Y=L.filter(p=>p.year===y);if(!Y.length)continue;h+=`<section class="al-year"><h3>${y}</h3>`;
   for(const pl of [...new Set(Y.map(p=>p.place))].sort()){const P=Y.filter(p=>p.place===pl);h+=`<h4>${esc(pl)}<small>${P.length} ${P.length===1?'photo':'photos'}</small></h4><div class="al-grid">${P.map(p=>`<button class="al-ph" data-aidx="${L.indexOf(p)}" style="--i:${Math.min(i++,14)}" aria-label="${esc((p.caption||'Photo')+', '+p.place+', '+p.year)}">${aImg(p)}${p.caption?`<span>${esc(p.caption)}</span>`:''}</button>`).join('')}</div>`}
   h+=`</section>`}
- return h+(album&&album.length?'':'<p class="kp-note">Sample photos for now. My own travel photos appear here once I add them.</p>')}};
+ return h+(aAll()?'':'<p class="kp-note">Sample photos for now. My own travel photos appear here once I add them.</p>')}};
+document.addEventListener('change',e=>{const i=e.target.closest('.al-file input');if(i)i.nextElementSibling.textContent=i.files.length?`${i.files.length} ${i.files.length===1?'photo':'photos'} chosen`:'Choose photos'});
+document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-aup]')||!helper||!kpass)return;e.preventDefault();if(aBusy)return;
+ const files=[...f.f.files],year=f.year.value.trim(),place=f.place.value.trim(),caption=f.caption.value.trim();if(!files.length||!/^(19|20)\d\d$/.test(year)||!place)return;
+ aBusy=true;let done=0,fail=[];
+ for(const file of files){aMsg=`Adding ${done+fail.length+1} of ${files.length}. Location and camera data are removed on this device first.`;KPop.render();
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}),big=await shrink(bmp,1800,.82),th=await shrink(bmp,520,.74);bmp.close&&bmp.close();
+   const fd=new FormData();fd.append('year',year);fd.append('place',place);fd.append('caption',caption);fd.append('w',big.w);fd.append('h',big.h);fd.append('big',big.b,'p');fd.append('thumb',th.b,'t');
+   const r=await fetch(helper+'/photo',{method:'POST',headers:{Authorization:'Bearer '+kpass},body:fd}),j=await r.json().catch(()=>({}));
+   if(r.status===401){kpass='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}}if(!r.ok)throw new Error(j.error||'Upload failed');aSetLive(j.photos);done++}
+  catch(err){fail.push(`${file.name}: ${err.message==='The source image could not be decoded.'||/decode/i.test(err.message)?"couldn't read this photo":err.message}`);if(!kpass)break}}
+ aBusy=false;aYear='all';aMsg=`${done} ${done===1?'photo':'photos'} added.${fail.length?' '+fail.slice(0,2).join(' · '):''}`;KPop.render()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-arm]');if(!b||!helper||!kpass||aBusy)return;aBusy=true;b.disabled=true;
+ try{const r=await fetch(helper+'/photo-remove',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+kpass},body:JSON.stringify({id:b.dataset.arm})}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Could not remove it');aSetLive(j.photos);aIdx=null;aMsg='Photo removed.'}catch(err){aMsg=err.message}aBusy=false;KPop.render()});
 const KPop=(()=>{const root=document.createElement('div');root.className='calpop kpop';root.setAttribute('aria-hidden','true');
  root.innerHTML=`<div class="cal-back"></div><section class="cal-card" role="dialog" aria-modal="true" aria-labelledby="kpT"><header class="cal-head"><div><h2 id="kpT"></h2><p class="cal-src" id="kpS"></p></div><div class="cal-nav"><button class="ib cal-x" data-kclose aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></header><div class="kp-body" id="kpB"></div></section>`;
  document.body.appendChild(root);const card=root.querySelector('.cal-card'),body=root.querySelector('#kpB');let cur=null,room=null,last=null;
@@ -1745,7 +1777,7 @@ const KPop=(()=>{const root=document.createElement('div');root.className='calpop
  return api})();
 async function kCall(path,body){const r=await fetch(helper+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+kpass},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(r.status===401){kpass='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}}if(!r.ok&&!(j.recipes&&j.errors))throw new Error(j.error||(j.errors&&j.errors[0])||'The helper did not answer. Try again.');return j}
 fetch('data/kitchen.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{kStatic=kClean(d,false);kMerge()}).catch(()=>{});
-fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
+fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();fetch(helper+'/photos').then(r=>r.ok?r.json():null).then(d=>{if(d){aSetLive(d.photos);kRedraw()}}).catch(()=>{});return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-ks],[data-ku]')||!helper)return;e.preventDefault();if(kBusy)return;
  if(f.matches('[data-ku]')){const p=f.querySelector('input').value;if(!p)return;kpass=p;kBusy=true;kMsg='';kRedraw();
   try{await kCall('/check');try{localStorage.setItem('mind-kitchen-pass',kpass)}catch{}kMsg='';kOpen=false}catch(err){kpass='';kMsg=err.message}kBusy=false;kRedraw(kpass?'[data-ks] input':'[data-ku] input');return}

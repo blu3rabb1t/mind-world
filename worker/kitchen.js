@@ -4,6 +4,10 @@
 //   POST /check                   is the passphrase right?
 //   POST /search {recipe, spots}  search Google and save what was found
 //   POST /remove {kind, id}       remove a recipe ("recipe") or a spots search ("spots")
+//   GET  /photos                  public: travel album photos added from the site
+//   GET  /photo/<id> , /photo/<id>-t   public: a photo and its thumbnail
+//   POST /photo  (form data)      add a photo: year, place, caption, big, thumb (already shrunk in the browser)
+//   POST /photo-remove {id}       remove a photo
 // Passphrase goes in the Authorization header as "Bearer <passphrase>".
 import { DurableObject } from 'cloudflare:workers';
 import { findRecipe, findSpots, addRecipe, addSpots, str } from '../scripts/kitchen-core.mjs';
@@ -16,6 +20,10 @@ export class KitchenStore extends DurableObject {
     const json = (b, status = 200) => Response.json(b, { status });
     let data = (await st.get('data')) || { recipes: [], spots: [] };
     if (url.pathname === '/kitchen') return json(data);
+    if (url.pathname === '/photos') return json({ photos: (await st.get('photos')) || [] });
+    const pm = /^\/photo\/([a-z0-9]{6,20})(-t)?$/.exec(url.pathname);
+    if (pm) { const b = await st.get((pm[2] ? 'pt:' : 'pb:') + pm[1]); if (!b) return json({ error: 'Not found.' }, 404);
+      return new Response(b.data, { headers: { 'Content-Type': b.type, 'Cache-Control': 'public, max-age=31536000, immutable' } }); }
 
     // Passphrase check, with a daily cap on wrong guesses.
     const failKey = 'fail:' + today(), fails = (await st.get(failKey)) || 0;
@@ -26,7 +34,32 @@ export class KitchenStore extends DurableObject {
     if (!ok) { await st.put(failKey, fails + 1); return json({ error: "That passphrase didn't work." }, 401); }
     if (url.pathname === '/check') return json({ ok: true });
 
+    if (url.pathname === '/photo') {
+      const f = await req.formData().catch(() => null), year = str(f?.get('year'), 4), place = str(f?.get('place'), 80), caption = str(f?.get('caption'), 80);
+      const big = f?.get('big'), thumb = f?.get('thumb');
+      if (!/^(19|20)\d\d$/.test(year) || !place) return json({ error: 'Add a year and a place.' }, 400);
+      if (!(big instanceof File || big instanceof Blob) || !(thumb instanceof File || thumb instanceof Blob)) return json({ error: 'No photo came through.' }, 400);
+      if (big.size > 1_900_000 || thumb.size > 300_000) return json({ error: 'That photo is too large.' }, 413);
+      const kind = async b => { const h = new Uint8Array(await b.slice(0, 12).arrayBuffer());
+        if (h[0] === 0xff && h[1] === 0xd8) return 'image/jpeg'; if (String.fromCharCode(...h.slice(8, 12)) === 'WEBP') return 'image/webp'; return ''; };
+      const tb = await kind(big), tt = await kind(thumb);
+      if (!tb || !tt) return json({ error: 'Only JPEG or WebP photos.' }, 415);
+      const list = (await st.get('photos')) || [];
+      if (list.length >= 600) return json({ error: 'The album is full (600 photos). Remove some first.' }, 409);
+      const upKey = 'up:' + today(), ups = (await st.get(upKey)) || 0;
+      if (ups >= 100) return json({ error: "That's 100 photos for today. More tomorrow." }, 429);
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), w = Math.min(4000, Math.max(1, +f.get('w') || 0)), h = Math.min(4000, Math.max(1, +f.get('h') || 0));
+      await st.put('pb:' + id, { type: tb, data: await big.arrayBuffer() });
+      await st.put('pt:' + id, { type: tt, data: await thumb.arrayBuffer() });
+      list.push({ id, year, place, caption, w, h, added: new Date().toISOString() });
+      await st.put('photos', list); await st.put(upKey, ups + 1);
+      return json({ photos: list });
+    }
     const body = await req.json().catch(() => ({}));
+    if (url.pathname === '/photo-remove') {
+      const id = str(body.id, 20), list = ((await st.get('photos')) || []).filter(p => p.id !== id);
+      await st.delete(['pb:' + id, 'pt:' + id]); await st.put('photos', list); return json({ photos: list });
+    }
     if (url.pathname === '/remove') {
       const id = str(body.id, 40);
       if (body.kind === 'recipe') data = { ...data, recipes: data.recipes.filter(r => r.id !== id) };
@@ -58,14 +91,14 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const path = new URL(req.url).pathname;
     let res;
-    if (req.method === 'GET' && path === '/kitchen') res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
-    else if (req.method === 'POST' && ['/check', '/search', '/remove'].includes(path)) {
+    if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
+    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove'].includes(path)) {
       if (allowed.length && !allowed.includes(origin)) res = Response.json({ error: 'Not allowed from this site.' }, { status: 403 });
       else res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
     } else res = Response.json({ error: 'Not found.' }, { status: 404 });
     const out = new Response(res.body, res);
     for (const [k, v] of Object.entries(cors)) out.headers.set(k, v);
-    out.headers.set('Cache-Control', 'no-store');
+    if (!path.startsWith('/photo/')) out.headers.set('Cache-Control', 'no-store');
     return out;
   }
 };

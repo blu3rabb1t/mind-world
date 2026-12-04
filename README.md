@@ -87,6 +87,10 @@ You can also search straight from the kitchen. A small helper on Cloudflare Work
 
 The photo album in the Travel room shows trips sorted by year and place.
 
+**From the site (easiest):** once the kitchen search helper is set up (see above), open the album, tap **Add photos** and enter your passphrase. Pick photos, type the year and place, and tap **Add**. Each photo is shrunk and re-saved on your own device first, so location and camera data never leave it. The photos are kept by the helper on Cloudflare, and **Remove this photo** in the photo viewer deletes one. The helper takes up to 100 photos a day and 600 in all.
+
+**Through GitHub:**
+
 1. Before uploading, turn off location on the photos. On iPhone: in the share sheet tap **Options** and switch off **Location**. The album strips location data from what it publishes, but the file you upload stays in the repository's history.
 2. In this repository on GitHub, open the `photos-inbox` folder, then **Add file > Upload files**. Type a path such as `2025/Tokyo, Japan/` in front of the file names so they land in a year and place folder.
 3. Commit. The **Travel album** action shrinks each photo, strips all its metadata, moves it into `album/` and lists it in `data/photos.json`. It shows up in the album a minute or two later.
