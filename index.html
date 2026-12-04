@@ -1100,6 +1100,55 @@ function gappedWall(g,z,a,b,doors,col,neon,win){if(win&&!doors.length)return win
 function floor(g,w,d,tint){const fs=(VB&&VB.fs)||1,f=add(g,uvs(new T.BoxGeometry(w,.4,d),w/5*fs,d/5*fs),new T.MeshStandardMaterial({color:tint||'#ffffff',map:(VB&&VB.floorMap)||TX.wood,roughness:(VB&&VB.fr)||.72}),0,-.2,0);f.castShadow=false}
 function fairyLights(g,x1,x2,z,y){const n=Math.round(Math.abs(x2-x1)*1.3);for(let i=0;i<n;i++){const u=i/(n-1);add(g,new T.SphereGeometry(.09,8,6),fairy,x1+u*(x2-x1),y-Math.sin(u*Math.PI*5)**2*.3,z).castShadow=false}}
 /* ===== Props: every clickable thing. Local frame: wall behind at z=0, front faces +z, floor y=0. Returns [focus height, view distance]. ===== */
+/* Coral turntable, rebuilt in code from a reference picture (img2threejs spec: object-sculpt-spec.json).
+   Units: plinth width = 1. Front faces +Z, Y up. Returns a Group; named parts sit in g.userData.parts. */
+function buildTurntable(T){
+ const g=new T.Group(),parts={},M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5},o||{}));
+ const coral=M('#e58a6e',{roughness:.45}),coralD=M('#c9705a',{roughness:.5}),black=M('#1e1c1c',{roughness:.5}),vinyl=M('#141414',{roughness:.35}),
+  alu=M('#c9cdd2',{metalness:.9,roughness:.35}),chrome=M('#dadde2',{metalness:1,roughness:.15}),
+  acrylic=M('#ffffff',{roughness:.05,transparent:true,opacity:.18,depthWrite:false,side:T.DoubleSide});
+ const RB=(w,h,d,r)=>T.RoundedBoxGeometry&&r?new T.RoundedBoxGeometry(w,h,d,3,r):new T.BoxGeometry(w,h,d);
+ /* a cylinder with softly rounded rims (lathe profile) */
+ const rcyl=(r,h,b,seg=40)=>{const p=[new T.Vector2(0,-h/2)],arc=(cx,cy,a0)=>{for(let k=0;k<=5;k++){const a=a0+k/5*Math.PI/2;p.push(new T.Vector2(cx+Math.cos(a)*b,cy+Math.sin(a)*b))}};
+  arc(r-b,-h/2+b,-Math.PI/2);arc(r-b,h/2-b,0);p.push(new T.Vector2(0,h/2));return new T.LatheGeometry(p,seg)};
+ const put=(par,geo,mat,x,y,z,name)=>{const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);if(name){o.name=name;parts[name]=o}return o};
+ /* body: feet, plinth, seam, deck */
+ const feet=new T.Group();feet.name='feet';parts.feet=feet;g.add(feet);for(const x of[-.4,.4])for(const z of[-.36,.36])put(feet,new T.CylinderGeometry(.045,.045,.04,20),black,x,.02,z);
+ put(g,RB(.98,.23,.9,.045),coral,0,.155,0,'plinth');
+ put(g,new T.BoxGeometry(.97,.006,.89),coralD,0,.272,.006);
+ put(g,RB(1,.045,.92,.02),coral,0,.2975,0,'deck');
+ /* platter: aluminium rim, vinyl with groove rings, coral label, spindle */
+ const pl=new T.Group();pl.position.set(-.08,.32,.03);pl.name='platter';parts.platter=pl;g.add(pl);
+ put(pl,rcyl(.35,.022,.006),alu,0,.011,0);put(pl,rcyl(.335,.016,.004),vinyl,0,.03,0,'vinyl');
+ for(const r of[.2,.25,.3]){const t=put(pl,new T.TorusGeometry(r,.0018,4,64),M('#2a2a2a',{roughness:.3}),0,.0385,0);t.rotation.x=Math.PI/2;t.castShadow=false}
+ put(pl,new T.CylinderGeometry(.12,.12,.018,40),coral,0,.031,0,'label');put(pl,new T.CylinderGeometry(.03,.03,.004,20),black,0,.041,0);
+ put(pl,new T.CylinderGeometry(.012,.012,.035,12),chrome,0,.05,0);put(pl,new T.CylinderGeometry(.02,.02,.01,6),chrome,0,.045,0);
+ /* rear: black block on the left, coral hinge bar on the right */
+ put(g,RB(.3,.08,.13,.02),black,-.25,.36,-.37,'rearBlock');
+ put(g,RB(.5,.09,.1,.025),coral,.2,.365,-.41,'hinge');const pin=put(g,new T.CylinderGeometry(.012,.012,.06,10),chrome,.47,.37,-.41);pin.rotation.z=Math.PI/2;
+ /* tonearm: black pivot block, chrome tube, black headshell and rest */
+ const ta=new T.Group();ta.name='tonearm';parts.tonearm=ta;g.add(ta);
+ put(ta,RB(.15,.07,.19,.018),black,.4,.355,-.13);put(ta,new T.CylinderGeometry(.035,.035,.03,20),chrome,.4,.4,-.16);
+ const arm=new T.CatmullRomCurve3([new T.Vector3(.4,.41,-.16),new T.Vector3(.32,.405,0),new T.Vector3(.21,.395,.14),new T.Vector3(.13,.388,.2)]);put(ta,new T.TubeGeometry(arm,32,.011,10,false),chrome,0,0,0);
+ put(ta,new T.CylinderGeometry(.018,.018,.06,12),black,.43,.41,-.22).rotation.x=Math.PI/2;
+ const hs=put(ta,RB(.11,.035,.05,.01),black,.09,.38,.215);hs.rotation.y=.55;put(ta,RB(.07,.045,.06,.012),black,.43,.355,.04);
+ /* switch on the front-left of the deck */
+ put(g,RB(.13,.008,.07,.003),M('#2c2a2a',{roughness:.6}),-.38,.323,.35);put(g,RB(.08,.025,.04,.008),black,-.38,.333,.35,'switch');
+ /* front: glowing clock, the big volume knob, and a slot to its right */
+ const cv=document.createElement('canvas');cv.width=256;cv.height=96;const x=cv.getContext('2d');x.font='800 76px "Geist Mono",ui-monospace,monospace';x.textAlign='center';x.textBaseline='middle';
+ x.shadowColor='#ff6a35';x.shadowBlur=22;x.fillStyle='#ffffff';x.fillText('12:15',128,50);x.shadowBlur=4;x.fillText('12:15',128,50);
+ const ct=new T.CanvasTexture(cv);if(T.sRGBEncoding)ct.encoding=T.sRGBEncoding;
+ put(g,new T.PlaneGeometry(.26,.098),new T.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false,toneMapped:false}),-.31,.145,.4515,'clock').castShadow=false;
+ const kb=put(g,rcyl(.1,.07,.016),coral,-.02,.14,.47,'knob');kb.rotation.x=Math.PI/2;
+ put(g,new T.BoxGeometry(.36,.018,.008),black,.29,.12,.452,'slot').castShadow=false;
+ /* dust cover: a clear open box hinged at the rear, black rim on its open edge, tipped open */
+ const lid=new T.Group();lid.position.set(0,.36,-.44);lid.name='lid';parts.lid=lid;g.add(lid);
+ const W=.98,D=.9,H=.17,t=.008;
+ put(lid,new T.BoxGeometry(W,t,D),acrylic,0,H,D/2);for(const s of[-1,1])put(lid,new T.BoxGeometry(t,H,D),acrylic,s*W/2,H/2,D/2);put(lid,new T.BoxGeometry(W,H,t),acrylic,0,H/2,D);put(lid,new T.BoxGeometry(W,H,t),acrylic,0,H/2,0);
+ for(const[w,d,px,pz]of[[W,.014,0,D],[W,.014,0,0],[.014,D,-W/2,D/2],[.014,D,W/2,D/2]])put(lid,RB(w,.014,d,.005),black,px,0,pz);
+ lid.rotation.x=-1.12;lid.traverse(o=>{if(o.isMesh&&o.material===acrylic){o.castShadow=false;o.renderOrder=2}});
+ g.userData.parts=parts;return g}
+
 const P={
  desk(g,c){add(g,new T.BoxGeometry(3.2,.14,1.4),wood,0,1.5,.8);for(const x of[-1.45,1.45])for(const z of[.2,1.4])add(g,new T.BoxGeometry(.12,1.5,.12),wood2,x,.75,z);
   add(g,new T.BoxGeometry(1.2,.06,.8),m('#e9e4f0'),-.3,1.6,.85);add(g,new T.BoxGeometry(1.2,.8,.05),lit(c.color),-.3,2,.43).rotation.x=-.15;
@@ -1113,9 +1162,10 @@ const P={
   [.15,1.3,2.45].forEach((y,r)=>{let x=-1.15;for(let i=0;x<1.0;i++){const bw=.16+((i*7+r*3)%5)*.03,bh=.7+((i*3+r)%4)*.08;add(g,new T.BoxGeometry(bw,bh,.55),m(cols[(i+r*2)%7]),x+bw/2,y+bh/2+.05,.42);x+=bw+.03}});return[1.9,5]},
  frame(g,c){[[-1.1,3.4,1.2,1.4],[.5,3.7,1,.8],[.5,2.7,1,.9],[1.5,3.2,.6,.8]].forEach(([x,y,w,h],i)=>{add(g,new T.BoxGeometry(w,h,.08),wood,x,y,.04);add(g,new T.BoxGeometry(w-.16,h-.16,.04),m([c.color,'#fff4e0','#8fb0f0','#f6b65e'][i]),x,y,.1)});
   add(g,new T.BoxGeometry(2.4,1.1,.9),cream,0,.55,.45);add(g,new T.SphereGeometry(.35,16,12),m('#8fb0f0'),-.6,1.5,.45);add(g,new T.CylinderGeometry(.05,.15,.15,10),wood,-.6,1.17,.45);return[2.9,4.8]},
- records(g,c){add(g,new T.BoxGeometry(2.6,1.2,1),wood,0,.6,.5);add(g,new T.BoxGeometry(1.3,.16,1),ink,-.4,1.28,.5);
-  const v=add(g,new T.CylinderGeometry(.42,.42,.03,32),m('#1f1c27',{roughness:.3}),-.45,1.38,.5);add(v,new T.CylinderGeometry(.14,.14,.04,16),lit(c.color));anims.push((t,dt)=>{v.rotation.y+=dt*2});
-  for(let i=0;i<6;i++)add(g,new T.BoxGeometry(.8,.8,.04),m([c.color,'#f6b65e','#f6b8c8','#9fd48a','#fff4e0','#c9b6f2'][i]),.75,1.6,.2+i*.12);return[1.5,3.6]},
+ records(g,c){add(g,new T.BoxGeometry(2.6,1.2,1.2),wood,0,.6,.6);
+  /* the coral turntable: clear lid, glowing clock, volume knob; its record spins */
+  const tt=buildTurntable(T);tt.scale.setScalar(1.15);tt.position.set(-.45,1.2,.7);g.add(tt);const pl=tt.userData.parts.platter;anims.push((t,dt)=>{pl.rotation.y+=dt*2});
+  for(let i=0;i<6;i++)add(g,new T.BoxGeometry(.8,.8,.04),m([c.color,'#f6b65e','#f6b8c8','#9fd48a','#fff4e0','#c9b6f2'][i]),.75,1.6,.2+i*.12);return[1.6,3.8]},
  guitar(g,c){const gt=new T.Group();gt.position.set(-.5,0,.5);gt.rotation.z=.08;g.add(gt);
   add(gt,new T.SphereGeometry(.6,18,14),m(c.color),0,.95,0).scale.set(1,1,.35);add(gt,new T.SphereGeometry(.45,18,14),m(c.color),0,1.6,0).scale.set(1,1,.35);
   add(gt,new T.CylinderGeometry(.14,.14,.05,16),m('#2b2430'),0,1.25,.2).rotation.x=Math.PI/2;add(gt,new T.BoxGeometry(.16,1.6,.08),wood2,0,2.6,.05);add(gt,new T.BoxGeometry(.26,.4,.1),m('#5a4a45'),0,3.5,.05);
