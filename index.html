@@ -465,6 +465,19 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .kp-link{border:0;background:none;color:var(--c);font:500 13px var(--ui);padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kp-spots{display:grid;gap:22px}.kp-spots .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.kp-spots .spots li{border-radius:14px;background:rgba(255,240,225,.035);padding:14px;border:0}
 .kp-spots h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:400 22px/1.1 var(--display);color:var(--ink)}
+.al-years{margin:0 0 20px}
+.al-year{margin:0 0 26px}.al-year h3{font:400 40px/1 var(--display);margin:0 0 14px;color:var(--ink)}
+.al-year h4{display:flex;align-items:baseline;gap:10px;font:600 14px var(--ui);margin:16px 0 10px}.al-year h4 small{font:400 12px var(--mono);color:var(--muted)}
+.al-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.al-ph{position:relative;aspect-ratio:4/3;border:0;padding:0;border-radius:12px;overflow:hidden;background:rgba(255,240,225,.05);cursor:zoom-in;animation:fadeUp .4s var(--out) both;animation-delay:calc(var(--i)*30ms);transition:transform .16s var(--out)}
+.al-ph:active{transform:scale(.98)}.al-ph img,.al-ph .al-fake{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--out)}
+.al-ph span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font:500 12.5px var(--ui);text-align:left;opacity:.95}
+.al-fake{background:radial-gradient(120% 90% at 20% 15%,var(--a),var(--b));position:relative}.al-fake::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,color-mix(in srgb,var(--b) 80%,#000))}
+.al-view figure{margin:0;display:grid;gap:12px}.al-view img,.al-view .al-fake{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;margin:0 auto;object-fit:contain;border-radius:14px;background:#0d0c0b;animation:fadeUp .35s var(--out) both}.al-view .al-fake{aspect-ratio:3/2;width:100%}
+.al-view figcaption strong{display:block;font:400 28px/1.1 var(--display)}.al-view figcaption span{font:400 12.5px var(--mono);color:var(--muted)}
+.al-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;font:400 12.5px var(--mono);color:var(--muted)}.al-nav .ib:disabled{opacity:.3}
+@media (hover:hover) and (pointer:fine){.al-ph:hover img,.al-ph:hover .al-fake{transform:scale(1.04)}}
+@media(max-width:760px){.al-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.al-year h3{font-size:32px}}
 @media(max-width:760px){.kp-cols{grid-template-columns:1fr;gap:22px}.kp-rec{grid-template-columns:1fr;gap:18px}.kp-search input{font-size:16px}.kpop .cal-head h2{font-size:36px}}
 @media (prefers-reduced-motion:reduce){.bl a,.kp-card,.kp-rec{animation:none}}
 
@@ -823,7 +836,8 @@ const MIND={
  {id:'travel',name:'Travel',color:'#e7a575',side:'N',at:6,w:12,depth:14,center:true,blurb:'Places I have been and places I am going.',widgets:[
   {type:'places',title:'Places I have been',prop:'globe',places:[{name:'Tokyo',lat:35.7,lon:139.7,note:'A sample pin. Swap in your own trips and what you loved there.'},{name:'Paris',lat:48.9,lon:2.35,note:'A sample pin. Add a memory from this place.'},{name:'New York',lat:40.7,lon:-74,note:'A sample pin. Add a memory from this place.'},{name:'Mexico City',lat:19.4,lon:-99.1,note:'A sample pin. Add a memory from this place.'},{name:'Cape Town',lat:-33.9,lon:18.4,note:'A sample pin. Add a memory from this place.'}]},
   {type:'list',title:'Bucket list',prop:'worldmap',items:[['Iceland','Northern lights'],['Peru','Machu Picchu'],['South Korea','Food tour']]},
-  {type:'timeline',title:'Trips',prop:'suitcase',items:[['2026','Trip name'],['2025','Trip name'],['2024','Trip name']]}]},
+  {type:'timeline',title:'Trips',prop:'suitcase',items:[['2026','Trip name'],['2025','Trip name'],['2024','Trip name']]},
+  {type:'album',title:'Photo album',prop:'album'}]},
  {id:'spotify',name:'Spotify',color:'#8dc78e',side:'W',at:-6,w:12,depth:14,slots:[{x:-5.75,z:-3.2,r:Math.PI/2},{x:5.75,z:-3.2,r:-Math.PI/2},{x:-5.75,z:3.5,r:Math.PI/2},{x:5.75,z:3.5,r:-Math.PI/2},{x:0,z:-.5,r:0}],blurb:'What I am listening to right now.',widgets:[
   {type:'now',title:'On repeat',prop:'records',track:'Placeholder Track',artist:'Favourite Artist'},
   {type:'albums',title:'My albums',prop:'covers',items:[{name:'Album one',artist:'Artist one'},{name:'Album two',artist:'Artist two'},{name:'Album three',artist:'Artist three'},{name:'Album four',artist:'Artist four'},{name:'Album five',artist:'Artist five'},{name:'Album six',artist:'Artist six'}]},
@@ -1020,6 +1034,35 @@ function vibeExtras(g,c,hw,hd){const id=c.id;
   function k2(x){return x>0?terra:ceramic}
   fairyLights(g,-hw+.6,hw-.6,-hd+.45,WH-.35);
   blob(g,4.8,.4,0,1.15);blob(g,-2.4,6.1,0,1);blob(g,1.9,-6.1,0,.7);}
+ if(id==='travel'){/* a wanderer's den: postcards on a line, paper lanterns, a suitcase tower, a compass rug */
+  const cmp=cvs(512,512,(x,w,h)=>{const c=w/2;x.fillStyle='#e9dcc4';x.beginPath();x.arc(c,c,c,0,7);x.fill();x.strokeStyle='#8a5a3a';x.lineWidth=10;x.beginPath();x.arc(c,c,c-14,0,7);x.stroke();x.lineWidth=3;x.beginPath();x.arc(c,c,c-40,0,7);x.stroke();
+   for(let k=0;k<8;k++){const a=k*Math.PI/4,L=k%2?c*.42:c*.78;x.fillStyle=k%2?'#c98a5a':'#7d4c38';x.beginPath();x.moveTo(c+Math.cos(a)*L,c+Math.sin(a)*L);x.lineTo(c+Math.cos(a+.22)*c*.14,c+Math.sin(a+.22)*c*.14);x.lineTo(c+Math.cos(a-.22)*c*.14,c+Math.sin(a-.22)*c*.14);x.fill()}
+   for(let k=0;k<72;k++){const a=k*Math.PI/36,r1=c-40,r2=c-(k%9?52:64);x.strokeStyle='#8a5a3a';x.lineWidth=k%9?2:4;x.beginPath();x.moveTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);x.lineTo(c+Math.cos(a)*r2,c+Math.sin(a)*r2);x.stroke()}
+   x.fillStyle='#e9dcc4';x.beginPath();x.arc(c,c,18,0,7);x.fill();noise(x,w,h,10)});
+  const cr=add(g,new T.CylinderGeometry(2.1,2.1,.02,64),new T.MeshStandardMaterial({map:cmp,roughness:1}),0,.05,.6);cr.castShadow=false;
+  /* postcards and polaroids pegged along a line on the back wall */
+  const pc=['#e7a575','#8eb8f6','#8dc78e','#ee9ba5','#cab569','#d98b6a','#7fa7d9','#e2c49a','#abc077','#c98aa8','#5cc8d4'];
+  for(let k=0;k<11;k++){const u=k/10,x=-4.6+u*9.2,y=4.75-Math.sin(u*Math.PI)*.35,z=-hd+.3,card=new T.Group();card.position.set(x,y,z);card.rotation.z=((k*37)%9-4)*.03;g.add(card);
+   const pol=k%3===1,w=pol?.42:.56,h=pol?.5:.38;add(card,RB(w,h,.01),m('#f6f1e8'),0,-h/2-.04,0);add(card,RB(w-.08,pol?h-.16:h-.08,.012),m(pc[k],{roughness:.6}),0,pol?-h/2:-h/2-.04,0).castShadow=false;add(card,RB(.04,.1,.03),oak,0,-.02,.01)}
+  const ln=add(g,new T.CylinderGeometry(.006,.006,9.4,4),m('#b59b77'),0,4.62,-hd+.3);ln.rotation.z=Math.PI/2;ln.castShadow=false;
+  /* paper lanterns */
+  const lc=['#e7a575','#f2d6a2','#d98b6a','#f2d6a2'];[[-3.2,-2.4,1.3],[3.4,-1.2,1.6],[-1.4,3.6,1.5],[2.4,4.2,1.2]].forEach(([x,z,l],k)=>{const lg=new T.Group();lg.position.set(x,WH-l,z);g.add(lg);add(lg,new T.CylinderGeometry(.006,.006,l,4),blackM,0,l/2,0).castShadow=false;
+   const b=add(lg,new T.SphereGeometry(.34,20,14),m(lc[k],{emissive:lc[k],emissiveIntensity:.55,roughness:.9}),0,-.3,0);b.scale.set(1,1.15,1);b.castShadow=false;for(const y of[-.66,.06])add(lg,new T.CylinderGeometry(.12,.12,.05,14),blackM,0,y,0).castShadow=false;
+   for(let r=0;r<4;r++)add(lg,new T.TorusGeometry(.33*Math.cos((r-1.5)*.42),.006,4,24),m('#8a5a3a'),0,-.3+Math.sin((r-1.5)*.42)*.38,0).rotation.x=Math.PI/2});
+  const lt=new T.PointLight(0xffb070,.55,11,2);lt.position.set(0,WH-2,1);g.add(lt);
+  /* vintage suitcase tower with stickers */
+  const st=new T.Group();st.position.set(-3.2,0,hd-1);st.rotation.y=.15;g.add(st);solid.push(st);let yy=0;
+  [[1.3,.45,.8,'#7a4a2e'],[1.1,.4,.7,'#2f5a5a'],[.95,.36,.6,'#b4583e'],[.7,.3,.45,'#d9b36a']].forEach(([w,h,d,col],k)=>{const sc=add(st,RB(w,h,d),m(col,{roughness:.55}),((k*13)%5-2)*.04,yy+h/2,0);sc.rotation.y=((k*7)%5-2)*.06;
+   for(const sx of[-1,1])add(sc,RB(.04,h+.01,d+.01),m('#3a2a20'),sx*w*.3,0,0);add(sc,RB(.22,.04,.05),m('#3a2a20'),0,h/2+.02,0);
+   for(let j=0;j<2;j++){const sk=add(sc,new T.CircleGeometry(.07+j*.02,16),m(pc[(k*3+j)%pc.length],{roughness:.7}),-w*.15+j*w*.32,(j-.5)*h*.3,d/2+.006);sk.castShadow=false}yy+=h});
+  /* brass telescope on a tripod by the window */
+  const ts=new T.Group();ts.position.set(3.4,0,-hd+1.4);ts.rotation.y=-.6;g.add(ts);solid.push(ts);for(let k=0;k<3;k++){const lg=add(ts,new T.CylinderGeometry(.02,.025,1.6,6),walnut,Math.cos(k*2.1)*.25,.75,Math.sin(k*2.1)*.25);lg.rotation.set(Math.sin(k*2.1)*.32,0,-Math.cos(k*2.1)*.32)}
+  const tb=add(ts,new T.CylinderGeometry(.06,.09,1.1,16),brass,0,1.6,0);tb.rotation.x=1.15;add(tb,new T.CylinderGeometry(.095,.095,.06,16),walnut,0,.5,0);
+  /* boarding passes, a film camera and a passport on the side table */
+  for(let k=0;k<3;k++){const bp=add(g,RB(.36,.008,.14),m(k===1?'#e7a575':'#f6f1e8'),-hw+3.55+(k-1)*.05,1.02+k*.008,-hd+1.4+(k-1)*.06);bp.rotation.y=(k-1)*.4;bp.castShadow=false}
+  add(g,RB(.18,.012,.26),m('#2f3f5a'),-hw+3.3,1.03,-hd+1.65).rotation.y=.3;
+  /* plants and a map tube */
+  blob(g,-5.1,2.1,0,1.1);blob(g,1.6,hd-.9,0,.8);add(g,new T.CylinderGeometry(.08,.08,1.2,12),m('#8a5a3a'),-hw+.5,.6,-1.2).rotation.z=.18}
  if(id==='instruments'){bulbs(g,[[-2,-2,1.8],[0,1,2.2],[2,-1,1.6],[-1,3,2]]);const amp=new T.PointLight(0xffb070,.4,10,2);amp.position.set(0,3.6,0);g.add(amp)}
  if(id==='volleyball'){const sb=add(g,new T.CylinderGeometry(.3,.3,3.2,20),m('#e8dcc4',{roughness:.3}),-hw+.5,1.6,hd-1.6);sb.scale.set(1,1,.16);sb.rotation.set(0,Math.PI/2,.18);add(g,RB(.06,3.0,.04),m('#5f7f96'),-hw+.47,1.6,hd-1.6).rotation.z=.18;
   add(g,RB(1.4,.03,.7),fab('#d9883f'),-2.6,.04,3.2).rotation.y=.3}
@@ -1096,6 +1139,13 @@ const P={
     g.userData.globe=spin;anims.push((t,dt)=>{const st=g.userData.spinTo;if(st!=null){const d=((st-spin.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;spin.rotation.y+=d*Math.min(1,dt*4);if(Math.abs(d)<.002)g.userData.spinTo=null}else if(item!==g)spin.rotation.y+=dt*.15});return[3.4,3.8,3.4]},
  worldmap(g,c){const tex=worldTex();add(g,new T.BoxGeometry(3.9,2.1,.08),wood,0,3.3,.04);add(g,new T.PlaneGeometry(3.6,1.8),new T.MeshStandardMaterial({map:tex,emissive:'#ffffff',emissiveMap:tex,emissiveIntensity:.5}),0,3.3,.09);
   add(g,new T.BoxGeometry(2.4,.9,.7),wood2,0,.45,.35);add(g,new T.BoxGeometry(.6,.5,.04),m('#cab569'),-.6,1.15,.3);return[3.2,4.8]},
+ album(g,c){add(g,RB(2.2,.9,.7),walnut,0,.45,.35);add(g,RB(2.3,.06,.76),oak,0,.93,.38);
+  const bk=new T.Group();bk.position.set(-.2,.97,.42);bk.rotation.y=.12;g.add(bk);for(const s of[-1,1]){const pg=add(bk,RB(.62,.04,.78),m('#6b3a2c'),s*.32,.02,0);pg.rotation.z=-s*.05;add(bk,RB(.56,.012,.7),m('#f3ece0'),s*.3,.05,0).rotation.z=-s*.05;
+   for(let k=0;k<2;k++)add(bk,RB(.22,.006,.26),m(['#e7a575','#8eb8f6','#8dc78e','#ee9ba5'][k+(s>0?2:0)]),s*.3+(k?.08:-.08)*s,.058,k?.15:-.15).castShadow=false}
+  for(let k=0;k<3;k++){const pr=add(g,RB(.26,.008,.3),m('#f6f1e8'),.65+k*.12,.97+k*.008,.3+k*.06);pr.rotation.y=-.3+k*.35;add(pr,RB(.22,.004,.2),m(['#d98b6a','#7fa7d9','#9cc68e'][k]),0,.006,-.02)}
+  const prints=[[-.75,2.2,.7,.55,'#e7a575'],[0,2.35,.55,.7,'#8eb8f6'],[.7,2.15,.65,.5,'#8dc78e'],[-.25,1.55,.5,.4,'#ee9ba5'],[.4,1.6,.45,.35,'#cab569']];
+  for(const[x,y,w,h,col]of prints){add(g,RB(w+.08,h+.08,.04),m('#2a2420'),x,y,.02);add(g,RB(w,h,.02),m('#f6f1e8'),x,y,.045);add(g,RB(w-.1,h-.1,.01),m(col,{roughness:.6}),x,y,.06).castShadow=false}
+  return[1.8,4.6]},
  suitcase(g,c){[[0,.55,1.6,1.1,c.color],[.1,1.45,1.3,.7,'#5cc8d4'],[-.05,2.05,1,.5,'#ee9ba5']].forEach(([x,y,w,h,col])=>{add(g,new T.BoxGeometry(w,h,.7),m(col),x,y,.6);add(g,new T.BoxGeometry(.4,.08,.08),ink,x,y+h/2+.05,.6)});
   [[-1.4,3.4,'#fff4e0'],[-.2,3.7,'#cab569'],[1,3.3,'#74caa6'],[.4,2.8,'#e49cc4']].forEach(([x,y,col],i)=>{const o=add(g,new T.BoxGeometry(.9,.6,.03),m(col),x,y,.03);o.rotation.z=(i%2?.1:-.08)});return[2,4.6]},
  tv(g,c){add(g,new T.BoxGeometry(3.6,.8,.9),wood,0,.4,.45);add(g,new T.BoxGeometry(3,1.75,.14),ink,0,2,.2);const sc=add(g,new T.BoxGeometry(2.75,1.5,.04),m('#7a5cff',{emissive:'#7a5cff',emissiveIntensity:.8}),0,2,.29);
@@ -1575,7 +1625,7 @@ const W={
 function openAtlas(o,c,w,pi){const pl=c.widgets.find(x=>x.type==='places'),bl=c.widgets.find(x=>x.prop==='worldmap'),q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=1.6;q.project(camera);
  prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();
  Atlas.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,tab:w.prop==='worldmap'?'wish':w.prop==='suitcase'?'trips':'visited',place:pi!=null&&pl&&pl.places[pi]?pl.places[pi].name:null,seed:{places:pl?pl.places:[],wish:bl?bl.items:[]},onClose:()=>host.focus()})}
-function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if(c.id==='kitchen'&&KV[w.type]){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=2;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();KPop.open(w,c,{x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight});return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
+function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if((c.id==='kitchen'||w.type==='album')&&KV[w.type]){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=2;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();KPop.open(w,c,{x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight});return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
  if(o.userData.globe&&place!=null){const p=w.places[place],ph=(p.lon+180)*Math.PI/180;o.userData.spinTo=Math.PI/2-ph}
  drawer.style.setProperty('--c',c.color);$('#dTitle').textContent=w.title||'';$('#dBlurb').textContent=c.name;
  const others=picks.filter(p=>p.userData.c===c&&p!==o);
@@ -1658,20 +1708,39 @@ const KV={
   if(!G)return ksBar('spots')+W.list(w)+'<p class="kp-note">Sample spots. Real places from Google Maps appear here when I search.</p>';
   return ksBar('spots')+`<div class="kp-spots">${G.map(g=>`<section><h4>${esc(g.asked)}${g._live&&kpass?`<button class="ks-x" data-kx="spots" data-id="${esc(g.id)}">Remove</button>`:''}</h4><ul class="spots">${g.places.map(p=>`<li><div><strong>${esc(p.name)}</strong><span>${[p.kind,p.price].filter(Boolean).map(esc).join(' · ')}</span><small>${esc(p.address)}</small></div>
    <div class="sp-r">${p.rating!=null?`<b>${(+p.rating).toFixed(1)}</b><em>${p.reviews!=null?`${(+p.reviews).toLocaleString('en-US')} reviews`:''}</em>`:''}${/^https:\/\/(maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)/.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Map</a>`:''}</div></li>`).join('')}</ul></section>`).join('')}</div>`}}};
+let album=null,aYear='all',aIdx=null;
+fetch('data/photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.photos))album=d.photos.filter(p=>p&&/^album\/[\w\/-]+\.webp$/.test(p.src)&&/^album\/[\w\/-]+\.webp$/.test(p.thumb)&&/^\d{4}$/.test(p.year)&&p.place)}).catch(()=>{});
+const ALBUM_SAMPLE=[['2026','Tokyo, Japan','Late-night ramen','#c96f4a','#3a1f2b'],['2026','Tokyo, Japan','Shibuya crossing','#4f78b8','#1d2440'],['2026','Kyoto, Japan','Temple morning','#7fae6e','#24361f'],['2025','Las Vegas, NV','The Strip','#d9a05b','#3b2416'],['2025','Las Vegas, NV','Desert drive','#e2b07a','#6b3d2a'],['2024','Houston, TX','Chinatown boba run','#c98aa8','#3b2333']].map(([year,place,caption,a,b],i)=>({id:'s'+i,year,place,caption,a,b}));
+const aList=()=>{const L=album&&album.length?album:ALBUM_SAMPLE;return aYear==='all'?L:L.filter(p=>p.year===aYear)};
+const aImg=(p,big)=>p.src?`<img src="${esc(big?p.src:p.thumb)}" alt="${esc(p.caption||p.place)}" loading="lazy" decoding="async"${p.w&&p.h?` width="${+p.w}" height="${+p.h}"`:''}>`:`<i class="al-fake" style="--a:${p.a};--b:${p.b}" role="img" aria-label="${esc(p.caption)}"></i>`;
+KV.album={title:'Photo <em>album</em>',sub:'My trips, by year and place',body:()=>{const all=album&&album.length?album:ALBUM_SAMPLE,years=[...new Set(all.map(p=>p.year))].sort((a,b)=>b.localeCompare(a)),L=aList();
+ if(aIdx!=null&&L[aIdx]){const p=L[aIdx];return`<div class="al-view"><button class="kp-back" data-aback><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>All photos</button>
+  <figure>${aImg(p,true)}<figcaption><strong>${esc(p.caption||p.place)}</strong><span>${esc(p.caption?p.place+' · '+p.year:p.year)}</span></figcaption></figure>
+  <div class="al-nav"><button class="ib" data-astep="-1" aria-label="Previous photo"${aIdx?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><span>${aIdx+1} of ${L.length}</span><button class="ib" data-astep="1" aria-label="Next photo"${aIdx<L.length-1?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button></div></div>`}
+ let h=`<div class="rc-pick al-years" role="group" aria-label="Show a year">${['all',...years].map(y=>`<button data-ayear="${y}" class="${aYear===y?'on':''}" aria-pressed="${aYear===y}">${y==='all'?'All years':y}</button>`).join('')}</div>`,i=0;
+ for(const y of years){const Y=L.filter(p=>p.year===y);if(!Y.length)continue;h+=`<section class="al-year"><h3>${y}</h3>`;
+  for(const pl of [...new Set(Y.map(p=>p.place))].sort()){const P=Y.filter(p=>p.place===pl);h+=`<h4>${esc(pl)}<small>${P.length} ${P.length===1?'photo':'photos'}</small></h4><div class="al-grid">${P.map(p=>`<button class="al-ph" data-aidx="${L.indexOf(p)}" style="--i:${Math.min(i++,14)}" aria-label="${esc((p.caption||'Photo')+', '+p.place+', '+p.year)}">${aImg(p)}${p.caption?`<span>${esc(p.caption)}</span>`:''}</button>`).join('')}</div>`}
+  h+=`</section>`}
+ return h+(album&&album.length?'':'<p class="kp-note">Sample photos for now. My own travel photos appear here once I add them.</p>')}};
 const KPop=(()=>{const root=document.createElement('div');root.className='calpop kpop';root.setAttribute('aria-hidden','true');
  root.innerHTML=`<div class="cal-back"></div><section class="cal-card" role="dialog" aria-modal="true" aria-labelledby="kpT"><header class="cal-head"><div><h2 id="kpT"></h2><p class="cal-src" id="kpS"></p></div><div class="cal-nav"><button class="ib cal-x" data-kclose aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></header><div class="kp-body" id="kpB"></div></section>`;
  document.body.appendChild(root);const card=root.querySelector('.cal-card'),body=root.querySelector('#kpB');let cur=null,room=null,last=null;
  const api={isOpen:false,
   render(focus){if(!cur)return;const v=KV[cur.type];root.querySelector('#kpT').innerHTML=v.title;root.querySelector('#kpS').textContent=v.sub;body.innerHTML=v.body(cur);if(focus){const i=body.querySelector(focus);if(i)i.focus({preventScroll:true})}},
-  open(w,c,o={}){cur=w;room=c;kSel=null;kMsg='';kOpen=false;last=document.activeElement;root.style.setProperty('--c',c.color);card.style.transformOrigin=`${o.x??innerWidth/2}px ${o.y??innerHeight/2}px`;card.scrollTop=0;api.render();
+  open(w,c,o={}){cur=w;room=c;kSel=null;aIdx=null;kMsg='';kOpen=false;last=document.activeElement;root.style.setProperty('--c',c.color);card.style.transformOrigin=`${o.x??innerWidth/2}px ${o.y??innerHeight/2}px`;card.scrollTop=0;api.render();
    api.isOpen=true;root.setAttribute('aria-hidden','false');requestAnimationFrame(()=>{root.classList.add('open');root.querySelector('[data-kclose]').focus({preventScroll:true})})},
   go(type){const w=room&&room.widgets.find(x=>x.type===type);if(!w)return;cur=w;kSel=null;kMsg='';card.scrollTop=0;api.render();if(body.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)body.animate([{opacity:0,filter:'blur(3px)'},{opacity:1,filter:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})},
   close(){if(!api.isOpen)return;api.isOpen=false;root.classList.remove('open');root.setAttribute('aria-hidden','true');host.focus()}};
  root.addEventListener('click',e=>{if(e.target.classList.contains('cal-back')||e.target.closest('[data-kclose]'))return api.close();
   const g=e.target.closest('[data-kgo]');if(g)return api.go(g.dataset.kgo);
   const r=e.target.closest('[data-kr]');if(r){kSel=r.dataset.kr;card.scrollTop=0;api.render('[data-kback]');return}
-  if(e.target.closest('[data-kback]')){kSel=null;api.render();return}});
- addEventListener('keydown',e=>{if(!api.isOpen)return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();if(kSel){kSel=null;api.render()}else api.close()}
+  if(e.target.closest('[data-kback]')){kSel=null;api.render();return}
+  const ay=e.target.closest('[data-ayear]');if(ay){aYear=ay.dataset.ayear;aIdx=null;api.render(`[data-ayear="${aYear}"]`);return}
+  const ai=e.target.closest('[data-aidx]');if(ai){aIdx=+ai.dataset.aidx;card.scrollTop=0;api.render('[data-astep="1"]');return}
+  const as=e.target.closest('[data-astep]');if(as){aIdx=Math.max(0,Math.min(aList().length-1,aIdx+ +as.dataset.astep));api.render(`[data-astep="${as.dataset.astep}"]`);return}
+  if(e.target.closest('[data-aback]')){const k=aIdx;aIdx=null;api.render(`[data-aidx="${k}"]`);return}});
+ addEventListener('keydown',e=>{if(!api.isOpen)return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();if(aIdx!=null){const k=aIdx;aIdx=null;api.render(`[data-aidx="${k}"]`)}else if(kSel){kSel=null;api.render()}else api.close()}
+  else if(aIdx!=null&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();const n=aIdx+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<aList().length){aIdx=n;api.render()}}
   else if(e.key==='Tab'){const f=[...card.querySelectorAll('button,a,input')].filter(x=>x.offsetParent&&!x.disabled),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
  return api})();
 async function kCall(path,body){const r=await fetch(helper+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+kpass},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(r.status===401){kpass='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}}if(!r.ok&&!(j.recipes&&j.errors))throw new Error(j.error||(j.errors&&j.errors[0])||'The helper did not answer. Try again.');return j}

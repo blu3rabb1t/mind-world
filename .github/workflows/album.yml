@@ -1,0 +1,34 @@
+name: Travel album
+
+on:
+  push:
+    branches: [main]
+    paths: ['photos-inbox/**', 'album/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: album
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Shrink photos and strip location data
+        run: |
+          npm install --no-save --no-package-lock sharp@0.34
+          node scripts/album-sync.mjs
+      - name: Commit the album
+        run: |
+          git config user.name "travel-album"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A album data/photos.json photos-inbox
+          git diff --cached --quiet && exit 0
+          git commit -m "Travel album: add photos"
+          git pull --rebase
+          git push

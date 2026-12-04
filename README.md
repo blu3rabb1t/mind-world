@@ -82,3 +82,13 @@ You can also search straight from the kitchen. A small helper on Cloudflare Work
 4. Go to **Actions > Deploy kitchen search helper > Run workflow**. It deploys the helper, hands it the keys, and tells the site where it lives. Run it again whenever you change one of these secrets.
 5. On the site, open **Recipes I make** or **Favourite food spots**, tap **Search Google**, and enter your passphrase. **Lock search** forgets it on that device, and **Remove** deletes a result you don't want.
 
+
+## Travel photo album
+
+The photo album in the Travel room shows trips sorted by year and place.
+
+1. Before uploading, turn off location on the photos. On iPhone: in the share sheet tap **Options** and switch off **Location**. The album strips location data from what it publishes, but the file you upload stays in the repository's history.
+2. In this repository on GitHub, open the `photos-inbox` folder, then **Add file > Upload files**. Type a path such as `2025/Tokyo, Japan/` in front of the file names so they land in a year and place folder.
+3. Commit. The **Travel album** action shrinks each photo, strips all its metadata, moves it into `album/` and lists it in `data/photos.json`. It shows up in the album a minute or two later.
+
+A file named like `ramen night.jpg` gets "ramen night" as its caption. Camera names like `IMG_1234.jpg` get no caption. To remove a photo, delete its two files (`<id>.webp` and `<id>-t.webp`) from `album/`. HEIC photos are skipped; export them as JPEG, or set iPhone **Settings > Camera > Formats** to **Most Compatible**.
