@@ -8,6 +8,7 @@
 //   GET  /photo/<id> , /photo/<id>-t   public: a photo and its thumbnail
 //   POST /photo  (form data)      add a photo: col (travel, photo or art), year, place, caption, big, thumb (already shrunk in the browser)
 //   POST /photo-remove {id}       remove a photo
+//   POST /wall {col, ids}         choose which photos (col photo) or art (col art) hang in the room's frames, in order
 // Passphrase goes in the Authorization header as "Bearer <passphrase>".
 import { DurableObject } from 'cloudflare:workers';
 import { findRecipe, findSpots, addRecipe, addSpots, str } from '../scripts/kitchen-core.mjs';
@@ -20,7 +21,7 @@ export class KitchenStore extends DurableObject {
     const json = (b, status = 200) => Response.json(b, { status });
     let data = (await st.get('data')) || { recipes: [], spots: [] };
     if (url.pathname === '/kitchen') return json(data);
-    if (url.pathname === '/photos') return json({ photos: (await st.get('photos')) || [] });
+    if (url.pathname === '/photos') return json({ photos: (await st.get('photos')) || [], wall: (await st.get('wall')) || {} });
     const pm = /^\/photo\/([a-z0-9]{6,20})(-t)?$/.exec(url.pathname);
     if (pm) { const b = await st.get((pm[2] ? 'pt:' : 'pb:') + pm[1]); if (!b) return json({ error: 'Not found.' }, 404);
       return new Response(b.data, { headers: { 'Content-Type': b.type, 'Cache-Control': 'public, max-age=31536000, immutable' } }); }
@@ -57,6 +58,12 @@ export class KitchenStore extends DurableObject {
       return json({ photos: list });
     }
     const body = await req.json().catch(() => ({}));
+    if (url.pathname === '/wall') {
+      const col = body.col === 'art' ? 'art' : body.col === 'photo' ? 'photo' : '';
+      if (!col || !Array.isArray(body.ids)) return json({ error: 'Nothing to save.' }, 400);
+      const ids = [...new Set(body.ids.filter(x => typeof x === 'string' && /^[a-z0-9]{6,20}$/.test(x)))].slice(0, 40);
+      const wall = { ...((await st.get('wall')) || {}), [col]: ids }; await st.put('wall', wall); return json({ wall });
+    }
     if (url.pathname === '/photo-remove') {
       const id = str(body.id, 20), list = ((await st.get('photos')) || []).filter(p => p.id !== id);
       await st.delete(['pb:' + id, 'pt:' + id]); await st.put('photos', list); return json({ photos: list });
@@ -93,7 +100,7 @@ export default {
     const path = new URL(req.url).pathname;
     let res;
     if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
-    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove'].includes(path)) {
+    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove', '/wall'].includes(path)) {
       if (allowed.length && !allowed.includes(origin)) res = Response.json({ error: 'Not allowed from this site.' }, { status: 403 });
       else res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
     } else res = Response.json({ error: 'Not found.' }, { status: 404 });

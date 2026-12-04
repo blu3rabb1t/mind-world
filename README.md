@@ -105,5 +105,7 @@ Add to them the same two ways as the travel album:
 - **From the site:** open either pop-out, tap **Add photos** and enter your passphrase.
 - **Through GitHub:** upload into `photos-inbox/photography/<year>/<place>/` or `photos-inbox/art/<year>/<medium>/`, for example `photos-inbox/art/2026/Oil/lemons.jpg`.
 
+To choose what hangs in the frames, open either pop-out, unlock with your passphrase and tap **Choose for the wall**. Tap photos in the order you want (the first ones get the biggest frames), then **Save wall**. Frames you don't fill keep the placeholder art. Save with nothing picked to go back to showing your newest.
+
 JPEG (`.jpg`, `.jpeg`, `.jfif`), PNG and WebP all work. On iPhone the site's picker hands over JPEG automatically.
 
