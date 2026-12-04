@@ -6,7 +6,7 @@
 //   POST /remove {kind, id}       remove a recipe ("recipe") or a spots search ("spots")
 //   GET  /photos                  public: travel album photos added from the site
 //   GET  /photo/<id> , /photo/<id>-t   public: a photo and its thumbnail
-//   POST /photo  (form data)      add a photo: year, place, caption, big, thumb (already shrunk in the browser)
+//   POST /photo  (form data)      add a photo: col (travel, photo or art), year, place, caption, big, thumb (already shrunk in the browser)
 //   POST /photo-remove {id}       remove a photo
 // Passphrase goes in the Authorization header as "Bearer <passphrase>".
 import { DurableObject } from 'cloudflare:workers';
@@ -51,7 +51,8 @@ export class KitchenStore extends DurableObject {
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), w = Math.min(4000, Math.max(1, +f.get('w') || 0)), h = Math.min(4000, Math.max(1, +f.get('h') || 0));
       await st.put('pb:' + id, { type: tb, data: await big.arrayBuffer() });
       await st.put('pt:' + id, { type: tt, data: await thumb.arrayBuffer() });
-      list.push({ id, year, place, caption, w, h, added: new Date().toISOString() });
+      const col = ['photo', 'art'].includes(f.get('col')) ? f.get('col') : 'travel';
+      list.push({ id, col, year, place, caption, w, h, added: new Date().toISOString() });
       await st.put('photos', list); await st.put(upKey, ups + 1);
       return json({ photos: list });
     }

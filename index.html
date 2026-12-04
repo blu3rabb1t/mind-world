@@ -881,8 +881,8 @@ const MIND={
   {type:'tags',title:'Dream board',prop:'dreamboard',items:['Graduate','Travel more','Build something big','Learn to surf']}]},
  {id:'art',name:'Photo & art',color:'#abc077',side:'S',at:8,w:8,depth:15,decor:'art',blurb:'Photos I have taken and things I am making.',
   slots:[{x:-3.75,z:-1.8,r:Math.PI/2},{x:2.6,z:-4.2,r:-Math.PI/2-.5},{x:1.2,z:3.4,r:-.6}],widgets:[
-  {type:'list',title:'Favourite shots',prop:'gallery',items:[['Night city','Placeholder caption'],['Golden hour','Placeholder caption'],['Street portrait','Placeholder caption']]},
-  {type:'progress',title:'Art in progress',prop:'easel',items:[['Oil painting',40],['Sketchbook',75],['Photo zine',20]]},
+  {type:'photography',title:'My photography',prop:'gallery'},
+  {type:'art',title:'My art',prop:'easel'},
   {type:'list',title:'My cameras',prop:'camera',items:[['Main camera','Placeholder body'],['Go-to lens','35mm'],['Film','Placeholder stock']]}]}
 ]};
 
@@ -1263,6 +1263,7 @@ const recipeTex=cvs(256,180,(x,w,h)=>{x.fillStyle='#f1eadc';x.fillRect(0,0,w,h);
  x.fillStyle='#b4583e';x.fillRect(16,16,96,64);x.fillStyle='#e2b86a';x.beginPath();x.arc(64,48,20,0,7);x.fill();
  x.fillStyle='#3a3631';x.fillRect(16,92,80,6);for(let i=0;i<6;i++)x.fillRect(16,108+i*11,60+((i*23)%36),3);
  x.fillRect(144,18,88,7);for(let i=0;i<11;i++)x.fillRect(144,36+i*12,56+((i*31)%40),3);noise(x,w,h,8)});
+const wallSlots={photo:[],art:[]};
 function beliTex(w){const draw=(x,W,H)=>{x.fillStyle='#efe6d6';x.fillRect(0,0,W,H);const ink='#2a2420',acc='#b9543f',mut='#8a7d70';
  x.fillStyle=mut;x.font='500 20px "Geist Mono",monospace';x.textAlign='center';x.fillText('MY BELI · TOP 3',W/2,46);
  const cw=W/3,fit=(t,mw)=>{if(x.measureText(t).width<=mw)return t;while(t.length>1&&x.measureText(t+'…').width>mw)t=t.slice(0,-1);return t.trimEnd()+'…'};
@@ -1376,6 +1377,17 @@ Object.assign(P,{gear:gearProp,
   [[-1,4.8,.08,0],[-.35,4.25,-.1,2],[.35,4.75,.05,5],[1,4.3,-.06,3],[-1.05,4.05,.12,1]].forEach(([x,y,r,i])=>{const p=add(g,RB(.5,.58,.02),paper,x,y,.09);p.rotation.z=r;add(p,new T.PlaneGeometry(.42,.42),new T.MeshStandardMaterial({map:PT[i]}),0,.05,.012)});
   add(g,new T.CylinderGeometry(.008,.008,2.6,4),m('#5a4430'),0,5.15,.1).rotation.z=Math.PI/2;for(let k=0;k<9;k++)add(g,new T.SphereGeometry(.035,8,6),warm,-1.2+k*.3,5.15-Math.sin(k)*.03,.12).castShadow=false;return[4.4,4.6]}});
 function artDecor(g,c,hw,hd){rug(g,0,.4,4.4,5,2);
+ /* framed pieces on the east wall: they show my newest uploads */
+ for(const[z,y,w,h]of[[2.3,3.1,1.2,1.5],[4.2,3.4,1.0,1.0],[4.2,2.0,1.0,.75]]){const fr=new T.Group();fr.position.set(hw-.25,y,z);fr.rotation.y=-Math.PI/2;g.add(fr);add(fr,RB(w+.16,h+.16,.06),blackM,0,0,.03);add(fr,new T.PlaneGeometry(w+.04,h+.04),paper,0,0,.064);const mt=new T.MeshStandardMaterial({map:PT[(z*3|0)%6],roughness:.8});add(fr,new T.PlaneGeometry(w-.08,h-.08),mt,0,0,.066);wallSlots.art.push({mt,w:w-.08,h:h-.08});
+  const sp=new T.SpotLight(0xfff0dc,.35,4,.5,.6,2);sp.position.set(hw-1.2,WH-.3,z);sp.target.position.set(hw,y,z);g.add(sp,sp.target)}
+ /* tripod with a camera, a softbox, frames leaning on the floor, a paint-splattered drop cloth */
+ const tp=new T.Group();tp.position.set(-2.6,0,-1.6);tp.rotation.y=.8;g.add(tp);solid.push(tp);for(let k=0;k<3;k++){const lg=add(tp,new T.CylinderGeometry(.015,.02,1.6,6),blackM,Math.cos(k*2.1)*.22,.75,Math.sin(k*2.1)*.22);lg.rotation.set(Math.sin(k*2.1)*.28,0,-Math.cos(k*2.1)*.28)}
+ add(tp,RB(.34,.24,.16),m('#1f1e1d',{roughness:.35}),0,1.68,0);add(tp,new T.CylinderGeometry(.08,.09,.16,16),m('#2a2827',{roughness:.2}),0,1.68,.15).rotation.x=Math.PI/2;add(tp,RB(.08,.05,.06),m('#b9bcc2',{metalness:.7,roughness:.3}),.1,1.82,0);
+ const sb=new T.Group();sb.position.set(-2.8,0,-4.2);sb.rotation.y=.9;g.add(sb);solid.push(sb);add(sb,new T.CylinderGeometry(.02,.02,2.4,6),blackM,0,1.2,0);for(let k=0;k<3;k++){const lg=add(sb,new T.CylinderGeometry(.015,.015,.6,6),blackM,Math.cos(k*2.1)*.2,.2,Math.sin(k*2.1)*.2);lg.rotation.set(Math.sin(k*2.1)*.6,0,-Math.cos(k*2.1)*.6)}
+ const box=add(sb,new T.CylinderGeometry(.42,.12,.5,4,1,true),m('#1b1a19',{side:T.DoubleSide}),0,2.5,.1);box.rotation.set(Math.PI/2,Math.PI/4,0);add(sb,new T.PlaneGeometry(.58,.58),m('#fff6e6',{emissive:'#fff1dc',emissiveIntensity:.9,side:T.DoubleSide}),0,2.5,.36).castShadow=false;
+ for(let k=0;k<3;k++){const lf=add(g,RB(1-k*.18,.8-k*.12,.05),k===1?oak:blackM,hw-.35-k*.06,.42-k*.05,-.6-k*.1);lf.rotation.set(0,-Math.PI/2,.12);add(lf,new T.PlaneGeometry(.8-k*.18,.6-k*.12),m(['#d9b45a','#8fb3a0','#c98a7a'][k],{roughness:.9}),0,0,-.03).rotation.y=Math.PI}
+ const dc=cvs(256,256,(x,w,h)=>{x.fillStyle='#e8e2d6';x.fillRect(0,0,w,h);for(let k=0;k<70;k++){x.fillStyle=['#a8443a','#e2b86a','#3f5a6b','#7f9a4a','#2b2a28'][k%5];x.globalAlpha=.7;x.beginPath();x.arc(rnd()*w,rnd()*h,1+rnd()*5,0,7);x.fill()}x.globalAlpha=1;noise(x,w,h,8)});
+ add(g,RB(2.6,.012,1.8),new T.MeshStandardMaterial({map:dc,roughness:1}),-1.6,.03,4.4).castShadow=false;
  add(g,new T.CylinderGeometry(.008,.008,6.5,4),m('#5a4430'),hw-.2,4.6,-2.6).rotation.x=Math.PI/2;for(let k=0;k<8;k++){const z=-5.6+k*.8,p=add(g,RB(.02,.62,.5),paper,hw-.22,4.22-Math.sin(k*.9)*.04,z);add(p,new T.PlaneGeometry(.44,.5),new T.MeshStandardMaterial({map:PT[k%6]}),.012,.02,0).rotation.y=-Math.PI/2;add(g,RB(.03,.1,.03),oak,hw-.2,4.56,z).castShadow=false}
  const dt=new T.Group();dt.position.set(-1.8,0,4.6);dt.rotation.y=.25;g.add(dt);solid.push(dt);const top=add(dt,RB(2.2,.06,1.3),oak,0,1.55,0);top.rotation.x=-.25;for(const x of[-1,1])add(dt,RB(.06,1.5,1.1),blackM,x,.75,0);
  add(top,new T.PlaneGeometry(1.2,.85),m('#f3eee4'),-.2,.04,0).rotation.x=-Math.PI/2;for(let k=0;k<4;k++)add(top,new T.CylinderGeometry(.012,.012,.3,6),m(['#a8443a','#3f5a6b','#e2b86a','#2b2a28'][k]),.7,.05,-.3+k*.1).rotation.z=Math.PI/2;
@@ -1385,11 +1397,11 @@ function artDecor(g,c,hw,hd){rug(g,0,.4,4.4,5,2);
  for(let k=0;k<6;k++)add(cart,new T.CylinderGeometry(.07,.07,.16,12),m(['#a8443a','#e2b86a','#3f5a6b','#7f9a4a','#efe9df','#2b2a28'][k]),-.35+(k%3)*.35,1.45,-.1+(k>2?.2:0));for(let k=0;k<5;k++)add(cart,new T.CylinderGeometry(.05,.05,.12,10),m('#3a3631',{roughness:.4}),-.4+k*.2,.9,0);
  blob(g,hw-.9,-hd+.9,0,.85);lamp(g,-hw+1,-hd+1);blob(g,hw-1,hd-1,0,.75)}
 Object.assign(P,{
- gallery(g,c){[[-1.1,3.4,1.2,.9,0],[.3,3.6,.8,1.1,1],[1.3,3.1,.6,.6,2],[-.7,2.3,.7,.5,3],[.5,2.4,1,.7,4],[1.35,4.1,.5,.4,5],[-1.4,4.3,.5,.5,1]].forEach(([x,y,w,h,i])=>{add(g,RB(w+.1,h+.1,.05),i%2?blackM:oak,x,y,.03);add(g,new T.PlaneGeometry(w-.04,h-.04),paper,x,y,.058);add(g,new T.PlaneGeometry(w*.8,h*.8),new T.MeshStandardMaterial({map:PT[i]}),x,y,.06)});
+ gallery(g,c){[[-1.1,3.4,1.2,.9,0],[.3,3.6,.8,1.1,1],[1.3,3.1,.6,.6,2],[-.7,2.3,.7,.5,3],[.5,2.4,1,.7,4],[1.35,4.1,.5,.4,5],[-1.4,4.3,.5,.5,1]].forEach(([x,y,w,h,i])=>{add(g,RB(w+.1,h+.1,.05),i%2?blackM:oak,x,y,.03);add(g,new T.PlaneGeometry(w-.04,h-.04),paper,x,y,.058);const mt=new T.MeshStandardMaterial({map:PT[i]});add(g,new T.PlaneGeometry(w*.8,h*.8),mt,x,y,.06);wallSlots.photo.push({mt,w:w*.8,h:h*.8})});
   add(g,RB(2.8,.05,.3),oak,0,1.5,.16);add(g,RB(.05,.06,.06),brass,0,1.5,.3);for(let k=0;k<3;k++){add(g,new T.CylinderGeometry(.06,.06,.1,12),m('#2b2a28'),-.9+k*.16,1.58,.18);add(g,new T.CylinderGeometry(.061,.061,.03,12),m('#e2b86a'),-.9+k*.16,1.6,.18)}
   add(g,RB(.6,.42,.03),paper,.7,1.73,.12).rotation.x=-.15;return[3.2,5]},
  easel(g,c){const e=new T.Group();e.rotation.x=-.12;e.position.z=.6;g.add(e);for(const x of[-.55,.55])add(e,RB(.07,3.6,.07),oak,x,1.8,0).rotation.z=-x*.08;add(g,RB(.07,3.3,.07),oak,0,1.6,.05).rotation.x=.35;
-  add(e,RB(1.4,.07,.2),oak,0,1.35,.1);const cv=add(e,RB(1.3,1.6,.06),m('#efe9df',{map:TX.fabric}),0,2.2,.12);add(cv,new T.PlaneGeometry(1.2,1.5),new T.MeshStandardMaterial({map:PT[3],roughness:.95}),0,0,.035);add(e,RB(.5,.08,.08),oak,0,3.05,.12);
+  add(e,RB(1.4,.07,.2),oak,0,1.35,.1);const cv=add(e,RB(1.3,1.6,.06),m('#efe9df',{map:TX.fabric}),0,2.2,.12);const em=new T.MeshStandardMaterial({map:PT[3],roughness:.95});add(cv,new T.PlaneGeometry(1.2,1.5),em,0,0,.035);wallSlots.art.unshift({mt:em,w:1.2,h:1.5});add(e,RB(.5,.08,.08),oak,0,3.05,.12);
   const pal=add(g,new T.CylinderGeometry(.35,.35,.02,24),oak,.9,1.0,1.1);pal.scale.set(1,1,.7);['#a8443a','#e2b86a','#3f5a6b','#efe9df','#7f9a4a'].forEach((col,k)=>add(g,new T.SphereGeometry(.05,8,6),m(col,{roughness:.2}),.75+k*.08,1.03,1.05+Math.sin(k)*.08).scale.set(1,.35,1));
   add(g,RB(.6,1,.6),blackM,.9,.5,1.1);add(g,new T.CylinderGeometry(.08,.08,.2,12),glassC,.7,1.11,1.3);for(let k=0;k<3;k++)add(g,new T.CylinderGeometry(.008,.01,.4,6),oak,.7+(k-1)*.02,1.3,1.3).rotation.z=(k-1)*.15;return[2.2,4.6]},
  camera(g,c){for(let k=0;k<3;k++){const a=k*2.094,l=add(g,new T.CylinderGeometry(.025,.02,2.4,8),blackM,Math.sin(a)*.32,1.12,Math.cos(a)*.32);l.rotation.set(Math.cos(a)*.14,0,-Math.sin(a)*.14)}
@@ -1632,7 +1644,7 @@ const W={
 function openAtlas(o,c,w,pi){const pl=c.widgets.find(x=>x.type==='places'),bl=c.widgets.find(x=>x.prop==='worldmap'),q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=1.6;q.project(camera);
  prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();
  Atlas.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,tab:w.prop==='worldmap'?'wish':w.prop==='suitcase'?'trips':'visited',place:pi!=null&&pl&&pl.places[pi]?pl.places[pi].name:null,seed:{places:pl?pl.places:[],wish:bl?bl.items:[]},onClose:()=>host.focus()})}
-function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if((c.id==='kitchen'||w.type==='album')&&KV[w.type]){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=2;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();KPop.open(w,c,{x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight});return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
+function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if(KV[w.type]&&(c.id==='kitchen'||KV[w.type].gallery)){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=2;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();KPop.open(w,c,{x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight});return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
  if(o.userData.globe&&place!=null){const p=w.places[place],ph=(p.lon+180)*Math.PI/180;o.userData.spinTo=Math.PI/2-ph}
  drawer.style.setProperty('--c',c.color);$('#dTitle').textContent=w.title||'';$('#dBlurb').textContent=c.name;
  const others=picks.filter(p=>p.userData.c===c&&p!==o);
@@ -1715,42 +1727,59 @@ const KV={
   if(!G)return ksBar('spots')+W.list(w)+'<p class="kp-note">Sample spots. Real places from Google Maps appear here when I search.</p>';
   return ksBar('spots')+`<div class="kp-spots">${G.map(g=>`<section><h4>${esc(g.asked)}${g._live&&kpass?`<button class="ks-x" data-kx="spots" data-id="${esc(g.id)}">Remove</button>`:''}</h4><ul class="spots">${g.places.map(p=>`<li><div><strong>${esc(p.name)}</strong><span>${[p.kind,p.price].filter(Boolean).map(esc).join(' · ')}</span><small>${esc(p.address)}</small></div>
    <div class="sp-r">${p.rating!=null?`<b>${(+p.rating).toFixed(1)}</b><em>${p.reviews!=null?`${(+p.reviews).toLocaleString('en-US')} reviews`:''}</em>`:''}${/^https:\/\/(maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)/.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Map</a>`:''}</div></li>`).join('')}</ul></section>`).join('')}</div>`}}};
-let album=null,aLive=[],aYear='all',aIdx=null,aBusy=false,aMsg='';
-fetch('data/photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.photos))album=d.photos.filter(p=>p&&/^album\/[\w\/-]+\.webp$/.test(p.src)&&/^album\/[\w\/-]+\.webp$/.test(p.thumb)&&/^\d{4}$/.test(p.year)&&p.place)}).catch(()=>{});
-const ALBUM_SAMPLE=[['2026','Tokyo, Japan','Late-night ramen','#c96f4a','#3a1f2b'],['2026','Tokyo, Japan','Shibuya crossing','#4f78b8','#1d2440'],['2026','Kyoto, Japan','Temple morning','#7fae6e','#24361f'],['2025','Las Vegas, NV','The Strip','#d9a05b','#3b2416'],['2025','Las Vegas, NV','Desert drive','#e2b07a','#6b3d2a'],['2024','Houston, TX','Chinatown boba run','#c98aa8','#3b2333']].map(([year,place,caption,a,b],i)=>({id:'s'+i,year,place,caption,a,b}));
-const aSetLive=L=>{aLive=(Array.isArray(L)?L:[]).filter(p=>p&&/^[a-z0-9]{6,20}$/.test(p.id)&&/^\d{4}$/.test(p.year)&&p.place).map(p=>({...p,src:helper+'/photo/'+p.id,thumb:helper+'/photo/'+p.id+'-t',_live:true}))};
-const aAll=()=>{const L=[...(album||[]),...aLive];return L.length?L.sort((a,b)=>b.year.localeCompare(a.year)||a.place.localeCompare(b.place)||String(a.added||'').localeCompare(String(b.added||''))):null};
-const aList=()=>{const L=aAll()||ALBUM_SAMPLE;return aYear==='all'?L:L.filter(p=>p.year===aYear)};
+let album=null,aLive=[],aYear='all',aIdx=null,aBusy=false,aMsg='',aCol='travel';const wallHooks=[];
+const colOf=p=>['photo','art'].includes(p.col)?p.col:'travel';
+fetch('data/photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.photos)){album=d.photos.filter(p=>p&&/^album\/[\w\/-]+\.webp$/.test(p.src)&&/^album\/[\w\/-]+\.webp$/.test(p.thumb)&&/^\d{4}$/.test(p.year)&&p.place);wallHooks.forEach(f=>f())}}).catch(()=>{});
+const SAMPLE=(rows)=>rows.map(([year,place,caption,a,b],i)=>({id:'s'+i,year,place,caption,a,b}));
+const GAL={
+ travel:{noun:'Place',ph:'Place, like Tokyo, Japan',sample:SAMPLE([['2026','Tokyo, Japan','Late-night ramen','#c96f4a','#3a1f2b'],['2026','Tokyo, Japan','Shibuya crossing','#4f78b8','#1d2440'],['2026','Kyoto, Japan','Temple morning','#7fae6e','#24361f'],['2025','Las Vegas, NV','The Strip','#d9a05b','#3b2416'],['2025','Las Vegas, NV','Desert drive','#e2b07a','#6b3d2a'],['2024','Houston, TX','Chinatown boba run','#c98aa8','#3b2333']]),empty:'Sample photos for now. My own travel photos appear here once I add them.'},
+ photo:{noun:'Place',ph:'Where you took it, like Houston, TX',sample:SAMPLE([['2026','Houston, TX','Night city','#3f5a8a','#121a2c'],['2026','Houston, TX','Golden hour','#e2a35b','#5a2f1e'],['2025','Kyoto, Japan','Street portrait','#9a7f6a','#2a201b'],['2025','Kyoto, Japan','Rain on the river','#6f8fa3','#1d2a33'],['2024','Galveston, TX','Pier at dusk','#c98a7a','#2d2236']]),empty:'Sample shots for now. My own photography appears here once I add it.'},
+ art:{noun:'Medium',ph:'Medium, like Oil or Sketchbook',sample:SAMPLE([['2026','Oil','Still life with lemons','#d9b45a','#4a3a1a'],['2026','Sketchbook','Hands study','#cfc6b8','#4a443c'],['2025','Watercolor','Bayou in spring','#8fb3a0','#25402f'],['2025','Ink','City lines','#bdb6aa','#1e1c1a']]),empty:'Sample pieces for now. My own art appears here once I add it.'}};
+const aSetLive=L=>{aLive=(Array.isArray(L)?L:[]).filter(p=>p&&/^[a-z0-9]{6,20}$/.test(p.id)&&/^\d{4}$/.test(p.year)&&p.place).map(p=>({...p,src:helper+'/photo/'+p.id,thumb:helper+'/photo/'+p.id+'-t',_live:true}));wallHooks.forEach(f=>f())};
+const aAll=(col=aCol)=>{const L=[...(album||[]),...aLive].filter(p=>colOf(p)===col);return L.length?L.sort((a,b)=>b.year.localeCompare(a.year)||a.place.localeCompare(b.place)||String(a.added||'').localeCompare(String(b.added||''))):null};
+const aNewest=col=>[...(album||[]),...aLive].filter(p=>colOf(p)===col).sort((a,b)=>String(b.added||b.year).localeCompare(String(a.added||a.year)));
+const aList=()=>{const L=aAll()||GAL[aCol].sample;return aYear==='all'?L:L.filter(p=>p.year===aYear)};
 const aImg=(p,big)=>p.src?`<img src="${esc(big?p.src:p.thumb)}" alt="${esc(p.caption||p.place)}" loading="lazy" decoding="async"${p.w&&p.h?` width="${+p.w}" height="${+p.h}"`:''}>`:`<i class="al-fake" style="--a:${p.a};--b:${p.b}" role="img" aria-label="${esc(p.caption)}"></i>`;
-function aUpload(){if(!helper)return'';const msg=`<p class="ks-msg" role="status">${esc(aMsg)}</p>`;
+function aUpload(){if(!helper)return'';const msg=`<p class="ks-msg" role="status">${esc(aMsg)}</p>`,G=GAL[aCol];
  if(!kpass)return kOpen?ksBar('photo'):`<div class="kp-tools"><button class="ks-open" data-kopen>Add photos <span>just for me</span></button></div>`;
  const places=[...new Set((aAll()||[]).map(p=>p.place))];
- return`<form class="al-up" data-aup><label class="al-file"><input type="file" name="f" accept="image/*" multiple required${aBusy?' disabled':''}><span>Choose photos</span></label>
+ return`<form class="al-up" data-aup><label class="al-file"><input type="file" name="f" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.jfif,.png,.webp" multiple required${aBusy?' disabled':''}><span>Choose photos</span></label>
   <input name="year" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" value="${new Date().getFullYear()}" aria-label="Year" required${aBusy?' disabled':''}>
-  <input name="place" list="alPlaces" maxlength="80" placeholder="Place, like Tokyo, Japan" aria-label="Place" required${aBusy?' disabled':''}><datalist id="alPlaces">${places.map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
-  <input name="caption" maxlength="80" placeholder="Caption (optional)" aria-label="Caption"${aBusy?' disabled':''}>
+  <input name="place" list="alPlaces" maxlength="80" placeholder="${esc(G.ph)}" aria-label="${G.noun}" required${aBusy?' disabled':''}><datalist id="alPlaces">${places.map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
+  <input name="caption" maxlength="80" placeholder="${aCol==='art'?'Title (optional)':'Caption (optional)'}" aria-label="Caption"${aBusy?' disabled':''}>
   <button class="btn"${aBusy?' disabled':''}>${aBusy?'Adding':'Add'}</button></form><div class="kp-tools">${msg}<button class="ks-lock" data-klock>Lock</button></div>`}
 const shrink=(bmp,max,q)=>new Promise(res=>{const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
  c.toBlob(b=>b&&b.type==='image/webp'?res({b,w:c.width,h:c.height}):c.toBlob(j=>res({b:j,w:c.width,h:c.height}),'image/jpeg',q),'image/webp',q)});
-KV.album={title:'Photo <em>album</em>',sub:'My trips, by year and place',body:()=>{const all=aAll()||ALBUM_SAMPLE,years=[...new Set(all.map(p=>p.year))].sort((a,b)=>b.localeCompare(a)),L=aList();
- if(aIdx!=null&&L[aIdx]){const p=L[aIdx];return`<div class="al-view"><button class="kp-back" data-aback><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>All photos</button>
+/* decode any JPEG, PNG or WebP; falls back to an <img> when createImageBitmap can't read it */
+const decode=async file=>{try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();return im}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}}};
+const gallery=(col,title,sub)=>({gallery:col,title,sub,body:()=>{aCol=col;const G=GAL[col],all=aAll()||G.sample,years=[...new Set(all.map(p=>p.year))].sort((a,b)=>b.localeCompare(a)),L=aList();
+ if(aIdx!=null&&L[aIdx]){const p=L[aIdx];return`<div class="al-view"><button class="kp-back" data-aback><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>${col==='art'?'All pieces':'All photos'}</button>
   <figure>${aImg(p,true)}<figcaption><strong>${esc(p.caption||p.place)}</strong><span>${esc(p.caption?p.place+' · '+p.year:p.year)}</span></figcaption></figure>
-  ${p._live&&kpass?`<button class="ks-x al-rm" data-arm="${esc(p.id)}">Remove this photo</button>`:''}<div class="al-nav"><button class="ib" data-astep="-1" aria-label="Previous photo"${aIdx?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><span>${aIdx+1} of ${L.length}</span><button class="ib" data-astep="1" aria-label="Next photo"${aIdx<L.length-1?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button></div></div>`}
+  ${p._live&&kpass?`<button class="ks-x al-rm" data-arm="${esc(p.id)}">Remove this photo</button>`:''}<div class="al-nav"><button class="ib" data-astep="-1" aria-label="Previous"${aIdx?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><span>${aIdx+1} of ${L.length}</span><button class="ib" data-astep="1" aria-label="Next"${aIdx<L.length-1?'':' disabled'}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button></div></div>`}
  let h=aUpload()+`<div class="rc-pick al-years" role="group" aria-label="Show a year">${['all',...years].map(y=>`<button data-ayear="${y}" class="${aYear===y?'on':''}" aria-pressed="${aYear===y}">${y==='all'?'All years':y}</button>`).join('')}</div>`,i=0;
  for(const y of years){const Y=L.filter(p=>p.year===y);if(!Y.length)continue;h+=`<section class="al-year"><h3>${y}</h3>`;
-  for(const pl of [...new Set(Y.map(p=>p.place))].sort()){const P=Y.filter(p=>p.place===pl);h+=`<h4>${esc(pl)}<small>${P.length} ${P.length===1?'photo':'photos'}</small></h4><div class="al-grid">${P.map(p=>`<button class="al-ph" data-aidx="${L.indexOf(p)}" style="--i:${Math.min(i++,14)}" aria-label="${esc((p.caption||'Photo')+', '+p.place+', '+p.year)}">${aImg(p)}${p.caption?`<span>${esc(p.caption)}</span>`:''}</button>`).join('')}</div>`}
+  for(const pl of [...new Set(Y.map(p=>p.place))].sort()){const P=Y.filter(p=>p.place===pl);h+=`<h4>${esc(pl)}<small>${P.length} ${col==='art'?(P.length===1?'piece':'pieces'):(P.length===1?'photo':'photos')}</small></h4><div class="al-grid">${P.map(p=>`<button class="al-ph" data-aidx="${L.indexOf(p)}" style="--i:${Math.min(i++,14)}" aria-label="${esc((p.caption||'Photo')+', '+p.place+', '+p.year)}">${aImg(p)}${p.caption?`<span>${esc(p.caption)}</span>`:''}</button>`).join('')}</div>`}
   h+=`</section>`}
- return h+(aAll()?'':'<p class="kp-note">Sample photos for now. My own travel photos appear here once I add them.</p>')}};
+ return h+(aAll()?'':`<p class="kp-note">${G.empty}</p>`)}});
+const texL=new T.TextureLoader();texL.setCrossOrigin('anonymous');const wallDone={photo:'',art:''};
+function applyWalls(){for(const col of['photo','art']){const L=aNewest(col),S=wallSlots[col].slice().sort((a,b)=>b.w*b.h-a.w*a.h),key=L.slice(0,S.length).map(p=>p.id).join();if(!L.length||key===wallDone[col])continue;wallDone[col]=key;
+ S.forEach((sl,i)=>{const p=L[i];if(!p)return;texL.load(p.src,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=4;const ia=t.image.width/t.image.height,fa=sl.w/sl.h;if(ia>fa){t.repeat.set(fa/ia,1);t.offset.set((1-fa/ia)/2,0)}else{t.repeat.set(1,ia/fa);t.offset.set(0,(1-ia/fa)/2)}
+  const old=sl.mt.map;sl.mt.map=t;sl.mt.needsUpdate=true;if(old&&!PT.includes(old))old.dispose()})})}}
+wallHooks.push(applyWalls);
+KV.album=gallery('travel','Photo <em>album</em>','My trips, by year and place');
+KV.photography=gallery('photo','My <em>photography</em>','Shots I have taken, by year and place');
+KV.art=gallery('art','My <em>art</em>','Things I have made, by year and medium');
 document.addEventListener('change',e=>{const i=e.target.closest('.al-file input');if(i)i.nextElementSibling.textContent=i.files.length?`${i.files.length} ${i.files.length===1?'photo':'photos'} chosen`:'Choose photos'});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-aup]')||!helper||!kpass)return;e.preventDefault();if(aBusy)return;
- const files=[...f.f.files],year=f.year.value.trim(),place=f.place.value.trim(),caption=f.caption.value.trim();if(!files.length||!/^(19|20)\d\d$/.test(year)||!place)return;
+ const files=[...f.f.files],year=f.year.value.trim(),place=f.place.value.trim(),caption=f.caption.value.trim(),col=aCol;if(!files.length||!/^(19|20)\d\d$/.test(year)||!place)return;
  aBusy=true;let done=0,fail=[];
  for(const file of files){aMsg=`Adding ${done+fail.length+1} of ${files.length}. Location and camera data are removed on this device first.`;KPop.render();
-  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}),big=await shrink(bmp,1800,.82),th=await shrink(bmp,520,.74);bmp.close&&bmp.close();
-   const fd=new FormData();fd.append('year',year);fd.append('place',place);fd.append('caption',caption);fd.append('w',big.w);fd.append('h',big.h);fd.append('big',big.b,'p');fd.append('thumb',th.b,'t');
+  try{let bmp;try{bmp=await decode(file)}catch{throw new Error(/hei[cf]/i.test(file.type+file.name)?"this is a HEIC photo, save it as JPEG first":"couldn't read this photo")}
+   const big=await shrink(bmp,1800,.82),th=await shrink(bmp,520,.74);bmp.close&&bmp.close();
+   const fd=new FormData();fd.append('col',col);fd.append('year',year);fd.append('place',place);fd.append('caption',caption);fd.append('w',big.w);fd.append('h',big.h);fd.append('big',big.b,'p');fd.append('thumb',th.b,'t');
    const r=await fetch(helper+'/photo',{method:'POST',headers:{Authorization:'Bearer '+kpass},body:fd}),j=await r.json().catch(()=>({}));
    if(r.status===401){kpass='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}}if(!r.ok)throw new Error(j.error||'Upload failed');aSetLive(j.photos);done++}
-  catch(err){fail.push(`${file.name}: ${err.message==='The source image could not be decoded.'||/decode/i.test(err.message)?"couldn't read this photo":err.message}`);if(!kpass)break}}
+  catch(err){fail.push(`${file.name}: ${err.message}`);if(!kpass)break}}
  aBusy=false;aYear='all';aMsg=`${done} ${done===1?'photo':'photos'} added.${fail.length?' '+fail.slice(0,2).join(' · '):''}`;KPop.render()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-arm]');if(!b||!helper||!kpass||aBusy)return;aBusy=true;b.disabled=true;
  try{const r=await fetch(helper+'/photo-remove',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+kpass},body:JSON.stringify({id:b.dataset.arm})}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Could not remove it');aSetLive(j.photos);aIdx=null;aMsg='Photo removed.'}catch(err){aMsg=err.message}aBusy=false;KPop.render()});
@@ -1759,7 +1788,7 @@ const KPop=(()=>{const root=document.createElement('div');root.className='calpop
  document.body.appendChild(root);const card=root.querySelector('.cal-card'),body=root.querySelector('#kpB');let cur=null,room=null,last=null;
  const api={isOpen:false,
   render(focus){if(!cur)return;const v=KV[cur.type];root.querySelector('#kpT').innerHTML=v.title;root.querySelector('#kpS').textContent=v.sub;body.innerHTML=v.body(cur);if(focus){const i=body.querySelector(focus);if(i)i.focus({preventScroll:true})}},
-  open(w,c,o={}){cur=w;room=c;kSel=null;aIdx=null;kMsg='';kOpen=false;last=document.activeElement;root.style.setProperty('--c',c.color);card.style.transformOrigin=`${o.x??innerWidth/2}px ${o.y??innerHeight/2}px`;card.scrollTop=0;api.render();
+  open(w,c,o={}){cur=w;room=c;kSel=null;aIdx=null;aYear='all';aMsg='';kMsg='';kOpen=false;last=document.activeElement;root.style.setProperty('--c',c.color);card.style.transformOrigin=`${o.x??innerWidth/2}px ${o.y??innerHeight/2}px`;card.scrollTop=0;api.render();
    api.isOpen=true;root.setAttribute('aria-hidden','false');requestAnimationFrame(()=>{root.classList.add('open');root.querySelector('[data-kclose]').focus({preventScroll:true})})},
   go(type){const w=room&&room.widgets.find(x=>x.type===type);if(!w)return;cur=w;kSel=null;kMsg='';card.scrollTop=0;api.render();if(body.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)body.animate([{opacity:0,filter:'blur(3px)'},{opacity:1,filter:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})},
   close(){if(!api.isOpen)return;api.isOpen=false;root.classList.remove('open');root.setAttribute('aria-hidden','true');host.focus()}};

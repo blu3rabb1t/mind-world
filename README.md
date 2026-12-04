@@ -96,3 +96,14 @@ The photo album in the Travel room shows trips sorted by year and place.
 3. Commit. The **Travel album** action shrinks each photo, strips all its metadata, moves it into `album/` and lists it in `data/photos.json`. It shows up in the album a minute or two later.
 
 A file named like `ramen night.jpg` gets "ramen night" as its caption. Camera names like `IMG_1234.jpg` get no caption. To remove a photo, delete its two files (`<id>.webp` and `<id>-t.webp`) from `album/`. HEIC photos are skipped; export them as JPEG, or set iPhone **Settings > Camera > Formats** to **Most Compatible**.
+
+## Photography and art
+
+The Photo & art room has two pop-outs, **My photography** (by year and place) and **My art** (by year and medium). Your newest photography fills the frames on the gallery wall, and your newest art fills the easel and the framed pieces on the opposite wall.
+
+Add to them the same two ways as the travel album:
+- **From the site:** open either pop-out, tap **Add photos** and enter your passphrase.
+- **Through GitHub:** upload into `photos-inbox/photography/<year>/<place>/` or `photos-inbox/art/<year>/<medium>/`, for example `photos-inbox/art/2026/Oil/lemons.jpg`.
+
+JPEG (`.jpg`, `.jpeg`, `.jfif`), PNG and WebP all work. On iPhone the site's picker hands over JPEG automatically.
+
