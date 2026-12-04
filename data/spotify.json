@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T17:05:26.291Z",
+  "updated": "2026-12-04T17:13:46.625Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -171,6 +171,103 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0292cca9def83eeb36c43f6c80"
     }
   ],
-  "playlists": [],
+  "playlists": [
+    {
+      "name": "songs like 20cm",
+      "id": "7sV7UZZiF7pxnfbd7LeEqx",
+      "url": "https://open.spotify.com/playlist/7sV7UZZiF7pxnfbd7LeEqx",
+      "image": "https://mosaic.scdn.co/300/ab67616d00001e0228be5dc3cc0bd6f2482c1d56ab67616d00001e029389aab1165b6498eba04d8eab67616d00001e029ae8d973353277c7dec2c27dab67616d00001e02ab9433cc4b9cda9431be879a",
+      "count": 61,
+      "owner": "sophie"
+    },
+    {
+      "name": "wave to earth - the pieces world tour 2026 setlist",
+      "id": "231mhcJvlqHFs3JhJS51pO",
+      "url": "https://open.spotify.com/playlist/231mhcJvlqHFs3JhJS51pO",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cf862adb7f9d7c1b043ff41f6",
+      "count": 22,
+      "owner": "aghi_nfs"
+    },
+    {
+      "name": "Intern Party",
+      "id": "3SbhXSWxN8rSuXwwovzHbf",
+      "url": "https://open.spotify.com/playlist/3SbhXSWxN8rSuXwwovzHbf",
+      "image": "https://mosaic.scdn.co/300/ab67616d00001e0215785fa4f22f8c50902b3a42ab67616d00001e02c435ae51e1d314f3ecea02a0ab67616d00001e02d94f03f5cae0ba242a13178bab67616d00001e02eb3092620e6816700d502bb8",
+      "count": 72,
+      "owner": "Yash Date"
+    },
+    {
+      "name": "Chinese Song",
+      "id": "4PQIS5NZXhWLUCVGgsQb6M",
+      "url": "https://open.spotify.com/playlist/4PQIS5NZXhWLUCVGgsQb6M",
+      "image": "https://i.scdn.co/image/ab67616d00001e02508f6070bbe3a4fec70e2036",
+      "count": 1,
+      "owner": "Shonn"
+    },
+    {
+      "name": "vibe",
+      "id": "74Tf0jcOfsRcDyg0IT4VM0",
+      "url": "https://open.spotify.com/playlist/74Tf0jcOfsRcDyg0IT4VM0",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
+      "count": 44,
+      "owner": "Shonn"
+    },
+    {
+      "name": "autumn",
+      "id": "622nrsnYjpGzLM8qQe8zwi",
+      "url": "https://open.spotify.com/playlist/622nrsnYjpGzLM8qQe8zwi",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84baab71c8c268f50d82e9a1d9",
+      "count": 20,
+      "owner": "Shonn"
+    },
+    {
+      "name": "dream",
+      "id": "5oyiGOtTX3MBRalM3hMjZg",
+      "url": "https://open.spotify.com/playlist/5oyiGOtTX3MBRalM3hMjZg",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
+      "count": 23,
+      "owner": "Shonn"
+    },
+    {
+      "name": "aux 2",
+      "id": "3fTgvoK1F6gDNSCJCRFhtX",
+      "url": "https://open.spotify.com/playlist/3fTgvoK1F6gDNSCJCRFhtX",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
+      "count": 8,
+      "owner": "Shonn"
+    },
+    {
+      "name": "+268",
+      "id": "0mcXUlhoo6j5622Urn5l0N",
+      "url": "https://open.spotify.com/playlist/0mcXUlhoo6j5622Urn5l0N",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8443c61a3de25ad615cc789d90",
+      "count": 27,
+      "owner": "yeoni"
+    },
+    {
+      "name": "relax",
+      "id": "3AGzNUY098M1CLRmngXxvA",
+      "url": "https://open.spotify.com/playlist/3AGzNUY098M1CLRmngXxvA",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
+      "count": 71,
+      "owner": "Shonn"
+    },
+    {
+      "name": "aux",
+      "id": "01qGOasKf4X1RHteMtvYvF",
+      "url": "https://open.spotify.com/playlist/01qGOasKf4X1RHteMtvYvF",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
+      "count": 153,
+      "owner": "Shonn"
+    },
+    {
+      "name": "ylia",
+      "id": "3VZfsZHACsxwq6sM2ye1qV",
+      "url": "https://open.spotify.com/playlist/3VZfsZHACsxwq6sM2ye1qV",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84e1d229b2d88b4e7b49a66bc5",
+      "count": 11,
+      "owner": "Shonn"
+    }
+  ],
   "genres": []
 }
