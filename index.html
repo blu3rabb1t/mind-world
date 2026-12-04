@@ -1446,7 +1446,7 @@ function placeProps(g,c,slots){c.widgets.forEach((w,i)=>{const s=slots[i%slots.l
 /* living room */
 const hg=new T.Group();scene.add(hg);floor(hg,2*L,2*L,'#6f6259');
 for(const [side,r] of Object.entries(SIDES)){const sg=new T.Group();sg.rotation.y=r;sg.userData.side=side;hg.add(sg);
- gappedWall(sg,-L,-L,L,comps.filter(c=>c.side===side),'#34332f','#2a2724',side==='S');
+ gappedWall(sg,-L,-L,L,comps.filter(c=>c.side===side),'#3a5552','#2a2724',side==='S');
  comps.filter(c=>c.side===side).forEach(c=>{c.sg=sg;c.depth=c.depth||14;c.w=c.w||12})}
 /* living room: a low sectional, travertine coffee table, two lounge chairs, an arc lamp, and the clutter of an evening in */
 function sofa(g,x,z,ry,len,col){const s=new T.Group();s.position.set(x,0,z);s.rotation.y=ry;g.add(s);solid.push(s);const f=fab(col),fd=fab('#b9ae9f');
@@ -1494,8 +1494,22 @@ cushion(lc,0,-5.8,'#6e5d4c');cushion(lc,-1.1,-6,'#8e8a82');
 blob(hg,-10.8,10.8,0,1.2);blob(hg,10.8,10.8,0,1.1);blob(hg,-10.8,-10.8);blob(hg,6.2,2.6,0,.8);
 {const n=hg;
  const e=new T.Group();e.rotation.y=-Math.PI/2;n.add(e);shelfDeco(e,0,4.6,-11.8,0);art(e,-1.1,2.9,-11.78,0,4,.8,1);art(e,1.1,2.9,-11.78,0,2,.8,1);
- const w=new T.Group();w.rotation.y=Math.PI/2;n.add(w);art(w,-10,3.4,-11.78,0,5,1.1,1.5);art(w,10,3.4,-11.78,0,1,1.1,1.5);
+ const w=new T.Group();w.rotation.y=Math.PI/2;n.add(w);art(w,10,3.4,-11.78,0,1,1.1,1.5);
  lamp(n,10.8,9.6);tube(n,11.7,11.4);blob(n,10.6,1.6,0,.9);bookStack(n,-10.6,9.6)}
+/* living room walls: an oak chair rail, sconces by the TV, a gallery above it, a shelf over the desk, a woven hanging and a round mirror */
+{const side=r=>{const s=new T.Group();s.rotation.y=r;hg.add(s);return s},N=side(0),W=side(Math.PI/2),E=side(-Math.PI/2),Z=-L+.22;
+ for(const g of[N,W,E])for(const[a,b]of[[-L+.25,-8],[-4,4],[8,L-.25]]){add(g,RB(b-a,.09,.07),oak,(a+b)/2,2.1,-L+.24).castShadow=false;add(g,RB(b-a,.05,.04),oak,(a+b)/2,1.98,-L+.22).castShadow=false}
+ const sconce=(g,x,y)=>{add(g,new T.CylinderGeometry(.11,.11,.04,16),brass,x,y,-L+.22).rotation.x=Math.PI/2;const arm=add(g,new T.CylinderGeometry(.02,.02,.42,6),brass,x,y+.12,-L+.38);arm.rotation.x=1.05;
+  add(g,new T.SphereGeometry(.17,16,12),m('#f6ead6',{emissive:'#ffd59a',emissiveIntensity:1,roughness:.2}),x,y+.3,-L+.55).castShadow=false};
+ sconce(N,-2.7,3.1);sconce(N,2.7,3.1);
+ art(N,-1.35,4.35,-L+.2,0,2,.8,1);art(N,0,4.5,-L+.2,0,4,1.1,1.4);art(N,1.35,4.35,-L+.2,0,0,.8,1);
+ shelfDeco(W,0,4.3,-L+.2,0);art(W,-2.4,3.6,-L+.2,0,5,.7,.9);art(W,2.4,3.6,-L+.2,0,1,.7,.9);
+ const tp=cvs(256,384,(x,w,h)=>{x.fillStyle='#e9dcc4';x.fillRect(0,0,w,h);const cs=['#b4583e','#d9a05b','#3a5552','#7d4c38','#c98a5a'];
+  for(let k=0;k<12;k++){const y=k*32;x.fillStyle=cs[k%5];if(k%3===0)x.fillRect(0,y+8,w,14);else for(let j=0;j<8;j++){x.beginPath();x.moveTo(j*32,y+28);x.lineTo(j*32+16,y+6);x.lineTo(j*32+32,y+28);x.fill()}}noise(x,w,h,14)});
+ add(W,RB(2,.08,.08),oak,-10,5.05,-L+.3).castShadow=false;add(W,new T.PlaneGeometry(1.7,2.5),new T.MeshStandardMaterial({map:tp,roughness:1,side:T.DoubleSide}),-10,3.75,-L+.27).castShadow=false;
+ for(let k=0;k<14;k++)add(W,RB(.05,.36+(k%3)*.05,.02),m('#e9dcc4',{roughness:1}),-10.78+k*.12,2.32,-L+.27).castShadow=false;
+ add(E,new T.TorusGeometry(.85,.07,10,48),brass,9.4,3.7,-L+.27).castShadow=false;add(E,new T.CircleGeometry(.8,48),m('#9aa6ad',{metalness:1,roughness:.08}),9.4,3.7,-L+.25).castShadow=false;
+ art(E,9.4,2.45,-L+.2,0,3,.5,.6);art(E,-10,3.4,-L+.2,0,5,1.1,1.5)}
 const pl=new T.PointLight(0xffd8b0,.8,34);pl.position.set(0,7,2);scene.add(pl);
 placeProps(hg,home,HOME_SLOTS);
 /* compartment rooms */
