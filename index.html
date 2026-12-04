@@ -814,7 +814,7 @@ function bulbs(g,pts,len=1.6){for(const[x,z,l]of pts){const L2=l||len;add(g,new 
 function vibeExtras(g,c,hw,hd){const id=c.id;
  if(id==='school'){shelfDeco(g,-hw+.02,3.7,0,Math.PI/2);const bl=new T.Group();bl.position.set(-hw+1.2,0,hd-1.5);g.add(bl);add(bl,RB(1.4,.08,.8),walnut,0,1.0,0);for(const x of[-.6,.6])add(bl,RB(.06,1,.7),walnut,x,.5,0);
   add(bl,new T.CylinderGeometry(.02,.02,.4,6),brass,.3,1.24,0);add(bl,new T.CylinderGeometry(.06,.18,.12,16,1,true),m('#2e5a3e',{metalness:.3,roughness:.3,side:T.DoubleSide}),.3,1.46,0).rotation.z=Math.PI/2;add(bl,new T.SphereGeometry(.04,8,6),warm,.3,1.42,0);bookStack(bl,-.3,0)}
- if(id==='travel'){add(g,new T.SphereGeometry(.7,24,18),new T.MeshStandardMaterial({color:'#f2e6d0',map:TX.fabric,emissive:'#ffcf8f',emissiveIntensity:.8,roughness:1}),0,WH-1.3,1.5).castShadow=false;add(g,new T.CylinderGeometry(.008,.008,.6,4),blackM,0,WH-.3,1.5)}
+ 
  if(id==='spotify'){/* a warm, green listening room: plants everywhere, records everywhere */
   const n=new T.Group();n.position.set(-hw+.25,4.3,-3.2);n.rotation.y=Math.PI/2;g.add(n);const amber=m('#ffc68a',{emissive:'#ffa858',emissiveIntensity:1.4});
   for(let k=0;k<9;k++){const hgt=.15+Math.abs(Math.sin(k*1.7))*.5;add(n,RB(.07,hgt,.05),amber,-.6+k*.15,0,.05).castShadow=false}
@@ -1151,7 +1151,7 @@ const HOME_SLOTS=[{x:0,z:-11.75,r:0},{x:-11.75,z:0,r:Math.PI/2},{x:11.75,z:-7,r:
 function placeProps(g,c,slots){c.widgets.forEach((w,i)=>{const s=slots[i%slots.length],pg=new T.Group();
  const [fy,d,ch]=(P[w.prop]||P.frame)(pg,c,w);const bb=new T.Box3().setFromObject(pg);pg.position.set(s.x,0,s.z);pg.rotation.y=s.r;g.add(pg);
  pg.userData=Object.assign(pg.userData,{c,wi:i,label:w.title||'',fy,d,ch:ch||1.6,front:bb.max.z});solid.push(pg);picks.push(pg);
- const mk=new T.Mesh(new T.SphereGeometry(.16,14,10),new T.MeshBasicMaterial({color:'#fff6e0'})),ring=new T.Mesh(new T.TorusGeometry(.3,.04,8,28),new T.MeshBasicMaterial({color:c.color}));pg.add(mk,ring);
+ if(w.prop==='globe')return;const mk=new T.Mesh(new T.SphereGeometry(.16,14,10),new T.MeshBasicMaterial({color:'#fff6e0'})),ring=new T.Mesh(new T.TorusGeometry(.3,.04,8,28),new T.MeshBasicMaterial({color:c.color}));pg.add(mk,ring);
  const top=bb.max.y+.7,mz=Math.min(bb.max.z,1)+.2;anims.push(t=>{const y=top+Math.sin(t*2.2+i)*.12;mk.position.set(0,y,mz);ring.position.set(0,y,mz);ring.rotation.y=t*1.5})})}
 /* living room */
 const hg=new T.Group();scene.add(hg);floor(hg,2*L,2*L,'#6f6259');
