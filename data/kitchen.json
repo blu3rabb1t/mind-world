@@ -1,11 +1,46 @@
 {
- "updated": "2026-12-04T17:46:42.911Z",
- "recipes": [],
+ "updated": "2026-12-04T18:01:15.424Z",
+ "recipes": [
+  {
+   "id": "mx9aicla1sde",
+   "asked": "fried rice",
+   "made": "2026-12-04T18:01:15.070Z",
+   "title": "Quick College Egg Fried Rice",
+   "summary": "A budget-friendly, takeout-style meal made in minutes using leftover rice, frozen veggies, and pantry staples.",
+   "time": "15 min",
+   "servings": 2,
+   "ingredients": [
+    "3 cups cold cooked white rice (preferably day-old)",
+    "2 large eggs, beaten",
+    "1 cup frozen peas and carrots blend (no thawing needed)",
+    "2 cloves garlic, minced (or 1/2 tsp garlic powder)",
+    "2 green onions, thinly sliced",
+    "2 tbsp soy sauce",
+    "1 1/2 tbsp neutral cooking oil (divided)",
+    "1 tsp toasted sesame oil (optional)",
+    "1/4 tsp black or white pepper"
+   ],
+   "steps": [
+    "Heat 1/2 tablespoon of oil in a large skillet or wok over medium-high heat.",
+    "Pour in beaten eggs, scramble quickly until just set, then remove to a small plate.",
+    "Add remaining oil to the pan, then add garlic and frozen vegetables, stirring for 1 to 2 minutes until fragrant.",
+    "Add the cold rice, breaking up any clumps with a spatula, and stir-fry for 2 to 3 minutes until hot.",
+    "Drizzle soy sauce and sesame oil over the rice, season with pepper, and toss until evenly colored.",
+    "Fold the cooked eggs and green onions back into the pan, stir for 1 minute, and serve."
+   ],
+   "tips": [
+    "Cold, dry rice is crucial; fresh hot rice will turn mushy in the pan.",
+    "If you only have fresh rice, spread it on a plate and freeze for 10 minutes to dry out."
+   ],
+   "sources": [],
+   "searched": []
+  }
+ ],
  "spots": [
   {
-   "id": "mx99znmm",
+   "id": "mx9aicv39851",
    "asked": "sushi near downtown austin",
-   "made": "2026-12-04T17:46:42.910Z",
+   "made": "2026-12-04T18:01:15.423Z",
    "places": [
     {
      "id": "ChIJtxx1fZO1RIYRR1Gn6q4Rwe8",
@@ -58,16 +93,6 @@
      "url": "https://maps.google.com/?cid=12201606469565406595&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
-     "id": "ChIJq6qbYPu0RIYRmv2-0Wf0NmE",
-     "name": "Neighborhood Sushi - Austin",
-     "kind": "Sushi Restaurant",
-     "address": "1417 S 1st St, Austin, TX 78704, USA",
-     "rating": 4.5,
-     "reviews": 766,
-     "price": "$$$$",
-     "url": "https://maps.google.com/?cid=7005054997159148954&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
-    },
-    {
      "id": "ChIJy_qQgHW1RIYR63XnjHU5X2g",
      "name": "SUSHI JUNAI 1",
      "kind": "Sushi Restaurant",
@@ -76,6 +101,16 @@
      "reviews": 1325,
      "price": "$$",
      "url": "https://maps.google.com/?cid=7520793079769953771&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    },
+    {
+     "id": "ChIJq6qbYPu0RIYRmv2-0Wf0NmE",
+     "name": "Neighborhood Sushi - Austin",
+     "kind": "Sushi Restaurant",
+     "address": "1417 S 1st St, Austin, TX 78704, USA",
+     "rating": 4.5,
+     "reviews": 766,
+     "price": "$$$$",
+     "url": "https://maps.google.com/?cid=7005054997159148954&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     },
     {
      "id": "ChIJZ6z4jbe1RIYR5mH_PDKq6HI",
