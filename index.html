@@ -1149,6 +1149,49 @@ function buildTurntable(T){
  lid.rotation.x=-1.12;lid.traverse(o=>{if(o.isMesh&&o.material===acrylic){o.castShadow=false;o.renderOrder=2}});
  g.userData.parts=parts;return g}
 
+/* rounded two-drawer nightstand: w wide, h tall, d deep; front faces +z, sits on y=0 */
+function buildNightstand(T,w,h,d,body){
+ const g=new T.Group(),parts={},M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o||{}));
+ const cr=body||M('#fff4e0',{roughness:.62}),face=M('#f7ead2',{roughness:.58}),gap=M('#6e5a48',{roughness:.6}),bronze=M('#6b5643',{roughness:.45,metalness:.3});
+ const rr=(W,D,r)=>{const s=new T.Shape(),x=W/2,y=D/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s};
+ const slab=(W,D,r,t,bv,mat,y)=>{const ge=new T.ExtrudeGeometry(rr(W-2*bv,D-2*bv,Math.max(.01,r-bv)),{depth:Math.max(.001,t-2*bv),bevelEnabled:bv>0,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:10});ge.rotateX(-Math.PI/2);ge.translate(0,bv,0);
+  const o=new T.Mesh(ge,mat);o.position.y=y;o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ const r=Math.min(w,d)*.24,tT=h*.09,base=h*.08,bodyH=h-tT-base;
+ parts.base=slab(w-.12*w,d-.1*w,r*.8,base+.02,0,bronze,0);
+ parts.carcass=slab(w,d,r,bodyH,.025*w,cr,base);
+ parts.reveal=slab(w-.02*w,d-.02*w,r*.95,.012*h+.004,0,gap,base+bodyH-.004);
+ parts.top=slab(w+.03*w,d+.03*w,r*1.05,tT,.03*tT+.012,cr,base+bodyH+.008);
+ /* two flush push drawers on the flat front, with shadow gaps */
+ const fw=w-2*r+.02*w,dh=(bodyH-.06*h)/2,z=d/2;
+ const back=new T.Mesh(new T.BoxGeometry(fw+.02*w,bodyH-.03*h,.01),gap);back.position.set(0,base+bodyH/2,z-.002);g.add(back);
+ parts.drawers=[];for(let i=0;i<2;i++){const ge=T.RoundedBoxGeometry?new T.RoundedBoxGeometry(fw,dh,.03,2,.008):new T.BoxGeometry(fw,dh,.03),o=new T.Mesh(ge,face);
+  o.position.set(0,base+.025*h+dh/2+i*(dh+.012*h),z+.008);o.castShadow=o.receiveShadow=true;g.add(o);parts.drawers.push(o)}
+ g.userData.parts=parts;return g}
+
+/* oak sideboard: dark two-drawer bay on the left, open bay with one shelf on the right, slim black legs */
+function buildSideboard(T,w,h,d,legH){
+ const g=new T.Group(),parts={},M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o||{}));
+ const oak=M('#c98f55',{roughness:.62}),oakIn=M('#b07a48',{roughness:.7}),dark=M('#3a3d42',{roughness:.85}),leg=M('#1d1d20',{roughness:.45,metalness:.2});
+ const RB=(W,H,D,r)=>T.RoundedBoxGeometry&&r?new T.RoundedBoxGeometry(W,H,D,3,r):new T.BoxGeometry(W,H,D);
+ const add=(ge,mat,x,y,z)=>{const o=new T.Mesh(ge,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ const t=w*.013,bh=h-legH,y0=legH,cy=y0+bh/2,r=Math.min(.12,bh*.18);
+ /* shell: top, bottom, two ends, back; ends are rounded slabs so the corners read soft */
+ parts.top=add(RB(w,t,d,t*.48),oak,0,y0+bh-t/2,0);parts.bottom=add(RB(w,t,d,t*.48),oak,0,y0+t/2,0);
+ for(const s of[-1,1])add(RB(t*1.6,bh,d,t*.79),oak,s*(w/2-t*.8),cy,0);
+ parts.back=add(new T.BoxGeometry(w-2*t,bh-2*t,.02),oakIn,0,cy,-d/2+.012);
+ const split=-w/2+w*.475;parts.divider=add(new T.BoxGeometry(t*.8,bh-2*t,d-.03),oak,split,cy,.005);
+ /* left bay: two dark drawer fronts with a shadow gap */
+ const gp=w*.004,dl=-w/2+t*1.6+gp,dw=split-t*.4-gp-dl,dhh=(bh-2*t-3*gp)/2;parts.drawers=[];
+ for(let i=0;i<2;i++)parts.drawers.push(add(RB(dw,dhh,.04,.008),dark,dl+dw/2,y0+t+gp+dhh/2+i*(dhh+gp),d/2-.02));
+ /* right bay: open, one shelf, black cable cut-out in the back */
+ const rl=split+t*.4,rw=w/2-t*1.6-rl;parts.shelf=add(RB(rw,t*.7,d-.06,.01),oak,rl+rw/2,cy,.0);
+ const gr=add(RB(Math.min(.3,rw*.24),Math.min(.13,bh*.12),.02,.03),leg,rl+rw/2,cy+bh*.26,-d/2+.03);parts.grommet=gr;
+ add(RB(Math.min(.3,rw*.24)*.75,Math.min(.13,bh*.12)*.5,.022,.02),oakIn,rl+rw/2,cy+bh*.26,-d/2+.035);
+ /* four slim tapered legs with oak toe caps */
+ parts.legs=[];const lr=w*.011;
+ for(const[x,z]of[[-1,1],[-1,-1],[1,-1],[1,1]].map(([a,b])=>[a*(w/2-w*.15),b*d*.28])){
+  parts.legs.push(add(new T.CylinderGeometry(lr,lr*.8,legH-.04,12),leg,x,(legH+.04)/2,z));add(new T.CylinderGeometry(lr*.8,lr*.8,.04,12),oak,x,.02,z)}
+ g.userData.parts=parts;return g}
 const P={
  desk(g,c){add(g,new T.BoxGeometry(3.2,.14,1.4),wood,0,1.5,.8);for(const x of[-1.45,1.45])for(const z of[.2,1.4])add(g,new T.BoxGeometry(.12,1.5,.12),wood2,x,.75,z);
   add(g,new T.BoxGeometry(1.2,.06,.8),m('#e9e4f0'),-.3,1.6,.85);add(g,new T.BoxGeometry(1.2,.8,.05),lit(c.color),-.3,2,.43).rotation.x=-.15;
@@ -1162,7 +1205,7 @@ const P={
   [.15,1.3,2.45].forEach((y,r)=>{let x=-1.15;for(let i=0;x<1.0;i++){const bw=.16+((i*7+r*3)%5)*.03,bh=.7+((i*3+r)%4)*.08;add(g,new T.BoxGeometry(bw,bh,.55),m(cols[(i+r*2)%7]),x+bw/2,y+bh/2+.05,.42);x+=bw+.03}});return[1.9,5]},
  frame(g,c){[[-1.1,3.4,1.2,1.4],[.5,3.7,1,.8],[.5,2.7,1,.9],[1.5,3.2,.6,.8]].forEach(([x,y,w,h],i)=>{add(g,new T.BoxGeometry(w,h,.08),wood,x,y,.04);add(g,new T.BoxGeometry(w-.16,h-.16,.04),m([c.color,'#fff4e0','#8fb0f0','#f6b65e'][i]),x,y,.1)});
   add(g,new T.BoxGeometry(2.4,1.1,.9),cream,0,.55,.45);add(g,new T.SphereGeometry(.35,16,12),m('#8fb0f0'),-.6,1.5,.45);add(g,new T.CylinderGeometry(.05,.15,.15,10),wood,-.6,1.17,.45);return[2.9,4.8]},
- records(g,c){add(g,new T.BoxGeometry(2.6,1.2,1.2),wood,0,.6,.6);
+ records(g,c){/* rounded cream nightstand under the record player */const ns=buildNightstand(T,2.6,1.2,1.25,cream);ns.position.set(0,0,.62);g.add(ns);
   /* the coral turntable: clear lid, glowing clock, volume knob; its record spins */
   const tt=buildTurntable(T);tt.scale.setScalar(1.15);tt.position.set(-.45,1.2,.7);g.add(tt);const pl=tt.userData.parts.platter;anims.push((t,dt)=>{pl.rotation.y+=dt*2});
   for(let i=0;i<6;i++)add(g,new T.BoxGeometry(.8,.8,.04),m([c.color,'#f6b65e','#f6b8c8','#9fd48a','#fff4e0','#c9b6f2'][i]),.75,1.6,.2+i*.12);return[1.6,3.8]},
@@ -1171,12 +1214,12 @@ const P={
   add(gt,new T.CylinderGeometry(.14,.14,.05,16),m('#2b2430'),0,1.25,.2).rotation.x=Math.PI/2;add(gt,new T.BoxGeometry(.16,1.6,.08),wood2,0,2.6,.05);add(gt,new T.BoxGeometry(.26,.4,.1),m('#5a4a45'),0,3.5,.05);
   add(g,new T.BoxGeometry(1.2,1.1,.8),ink,.9,.55,.45);add(g,new T.BoxGeometry(1,.75,.04),lit(c.color),.9,.55,.86);return[1.9,4.6]},
  poster(g,c){[[-1.1,3.2,1.2,1.7,c.color],[.4,3.5,1,1.3,'#e2b86a'],[1.4,2.9,.8,1.1,'#c9783f'],[.3,2.3,1.1,.7,'#d9c7a6']].forEach(([x,y,w,h,col])=>{add(g,new T.BoxGeometry(w,h,.04),m(col),x,y,.03);add(g,new T.CircleGeometry(Math.min(w,h)*.28,24),cream,x,y+h*.1,.06)});
-  add(g,new T.BoxGeometry(2.6,.9,.7),wood,0,.45,.35);return[3,4.6]},
+  {const sb=buildSideboard(T,2.6,1.05,.72,.32);sb.position.set(0,0,.38);g.add(sb)}return[3,4.6]},
  speaker(g,c){for(const x of[-1.3,1.3]){add(g,new T.BoxGeometry(.9,2.2,.8),ink,x,1.1,.45);for(const[y,r]of[[1.6,.28],[.8,.36]])add(g,new T.CylinderGeometry(r,r,.06,20),lit(c.color),x,y,.86).rotation.x=Math.PI/2}
   add(g,new T.BoxGeometry(1.4,1.8,.04),m('#fff9ee'),0,3.2,.03);for(let i=0;i<5;i++)add(g,new T.BoxGeometry(1-((i*3)%4)*.12,.05,.02),m('#8a90a6'),0,3.7-i*.25,.06);return[2.6,4.8]},
  covers(g,c){const cols=['#6f8a4a','#c9783f','#e2b86a','#3a4a2e','#d9c7a6','#8a4a2a','#efe6d6','#4a5a3a','#b4583e'];
   for(let i=0;i<9;i++){const x=(i%3-1)*1.1,y=4-Math.floor(i/3)*1.1;add(g,new T.BoxGeometry(.95,.95,.06),m(cols[i]),x,y,.05);add(g,new T.CircleGeometry(.2+(i%3)*.06,20),m(cols[(i+4)%9]),x,y,.09)}
-  add(g,new T.BoxGeometry(3.4,.06,.06),lit(c.color),0,4.7,.1);add(g,new T.BoxGeometry(3.2,.9,.7),wood,0,.45,.35);add(g,new T.SphereGeometry(.3,14,10),m('#8fcf80'),1.1,1.15,.35);return[3,5]},
+  add(g,new T.BoxGeometry(3.4,.06,.06),lit(c.color),0,4.7,.1);{const sb=buildSideboard(T,3.2,1.2,.8,.36);sb.position.set(0,0,.42);g.add(sb)}add(g,new T.CylinderGeometry(.2,.15,.3,16),m('#d9785a'),1.15,1.35,.45);add(g,new T.SphereGeometry(.26,14,10),m('#8fcf80'),1.15,1.68,.45);return[3,5]},
  drums(g,c){const shell=m(c.color);const k=add(g,new T.CylinderGeometry(.7,.7,.6,24),shell,0,.72,1.4);k.rotation.x=Math.PI/2;add(g,new T.CylinderGeometry(.62,.62,.64,24),cream,0,.72,1.4).rotation.x=Math.PI/2;
   for(const[x,y,z,r]of[[-.95,1.25,1.9,.36],[-.45,1.55,1.05,.3],[.45,1.55,1.05,.3],[1,1,1.9,.42]]){add(g,new T.CylinderGeometry(r,r,.32,20),shell,x,y,z);add(g,new T.CylinderGeometry(r*.92,r*.92,.34,20),cream,x,y,z);add(g,new T.CylinderGeometry(.03,.03,y,6),chrome,x,y/2,z)}
   for(const[x,z]of[[-1.6,1],[1.6,.9]]){add(g,new T.CylinderGeometry(.04,.04,2.2,8),chrome,x,1.1,z);add(g,new T.CylinderGeometry(.6,.6,.03,24),gold,x,2.2,z)}
