@@ -19,7 +19,7 @@ Props: `desk`, `board`, `shelf`, `frame`, `records`, `guitar`, `drums`, `piano`,
 
 ## Look and feel
 
-All art is generated in code, in a stylised high-end rendering look: filmic (ACES) tone mapping, a soft studio environment for reflections, soft-edged furniture, and a muted, warm palette. Canvas textures cover oak floors, plaster walls, linen, woven rugs and modern prints, with a painted night city outside the windows. Every room gets lived-in decor from `cozyRoom()`: a lounge chair with a throw, side table, plants, lamps, shelves, art, and everyday clutter such as mugs, a laptop and sneakers. The living room has a sectional, travertine coffee table, arc lamp and dining corner. The post-processing and environment scripts load from jsDelivr; if they fail, the page still renders.
+All art is generated in code, in a stylised high-end rendering look: filmic (ACES) tone mapping, a soft studio environment for reflections, soft-edged furniture, and a dark, moody palette: charcoal walls, walnut floors and deep fabrics under warm lamplight. Canvas textures cover oak floors, plaster walls, linen, woven rugs and modern prints, with a painted night city outside the windows. Every room gets lived-in decor from `cozyRoom()`: a lounge chair with a throw, side table, plants, lamps, shelves, art, and everyday clutter such as mugs, a laptop and sneakers. The living room has a sectional, travertine coffee table, arc lamp and dining corner. The post-processing and environment scripts load from jsDelivr; if they fail, the page still renders.
 
 ## Controls
 
