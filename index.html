@@ -435,6 +435,39 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .cal-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
 
 /* kitchen: recipes and spots */
+/* kitchen pop-outs */
+.kpop .cal-card{width:min(1040px,100%)}
+.kp-body{min-height:0}
+.kp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kp-col h3{font:400 24px/1.1 var(--display);margin:0 0 12px;display:flex;align-items:baseline;gap:8px}.kp-col h3 small{font:500 11px var(--mono);color:var(--muted);letter-spacing:.04em}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bl a{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;border-radius:14px;background:rgba(255,240,225,.035);color:inherit;text-decoration:none;transition:background .2s,transform .16s var(--out);animation:fadeUp .4s var(--out) both;animation-delay:calc(var(--i)*45ms)}
+.bl a:hover{background:rgba(255,240,225,.07)}.bl a:active{transform:scale(.98)}
+.bl .rk{font:400 34px/1 var(--display);color:var(--c);width:22px;text-align:center}
+.bl strong{display:block;font-weight:600;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}
+.bl span{display:block;font-size:12.5px;color:#b5aca1;margin-top:3px}.bl em{display:block;font:400 11.5px var(--mono);color:var(--muted);font-style:normal;margin-top:3px}
+.bl b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent);font:500 14px var(--mono);color:var(--c);font-variant-numeric:tabular-nums}
+.kp-note{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+.kp-search{display:flex;gap:8px;margin:0 0 6px;max-width:560px}.kp-search input{flex:1;min-width:0;height:46px;padding:0 16px;border:0;border-radius:12px;background:rgba(255,240,225,.06);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ink);font:400 15px var(--ui);outline:none;transition:box-shadow .2s}
+.kp-search input:focus{box-shadow:inset 0 0 0 1.5px var(--c)}.kp-search input::placeholder{color:#7d756c}.kp-search .btn{height:46px;min-height:0;padding:0 18px}.kp-search input:disabled,.kp-search .btn:disabled{opacity:.55}
+.kp-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 18px}.kp-tools .ks-msg{margin:0;flex-basis:100%}
+.kp-rec{display:grid;grid-template-columns:300px 1fr;gap:28px;animation:fadeUp .35s var(--out) both}
+.kp-rec h3{font:400 34px/1.05 var(--display);margin:0 0 6px}.kp-rec .rc-sum{margin:0 0 6px;color:#cfc6bb}.kp-rec .rc-meta{margin:0 0 18px}
+.kp-rec h4{font:600 12px var(--ui);color:var(--muted);margin:0 0 10px}.kp-rec aside{padding:18px;border-radius:14px;background:rgba(255,240,225,.035);align-self:start}
+.kp-rec .rc-steps{margin:0}.kp-rec .rc-src{margin-top:16px}
+.kp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.kp-card{display:grid;gap:6px;text-align:left;padding:16px;border:0;border-radius:14px;background:rgba(255,240,225,.04);color:var(--ink);font:inherit;min-height:120px;align-content:start;transition:background .2s,transform .16s var(--out);animation:fadeUp .4s var(--out) both;animation-delay:calc(min(var(--i),12)*30ms)}
+.kp-card:hover{background:rgba(255,240,225,.08)}.kp-card:active{transform:scale(.98)}
+.kp-card strong{font:400 22px/1.1 var(--display)}.kp-card span{font-size:12.5px;color:#b5aca1}.kp-card em{font:400 11.5px var(--mono);font-style:normal;color:var(--muted)}
+.kp-card.on{box-shadow:inset 0 0 0 1.5px var(--c)}
+.kp-back{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 8px;margin:0 0 16px;border:0;border-radius:999px;background:rgba(255,240,225,.06);color:#cfc6bb;font:500 13px var(--ui);transition:background .2s,transform .16s var(--out)}.kp-back:hover{background:rgba(255,240,225,.1);color:var(--ink)}.kp-back:active{transform:scale(.97)}.kp-back svg{width:15px;height:15px}
+.kp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0;align-items:center}.kp-tags h4{font:600 12px var(--ui);color:var(--muted);margin:0 6px 0 0}.kp-tags span{padding:6px 12px;border-radius:999px;background:rgba(255,240,225,.05);font-size:13px;color:#cfc6bb}
+.kp-link{border:0;background:none;color:var(--c);font:500 13px var(--ui);padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kp-spots{display:grid;gap:22px}.kp-spots .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.kp-spots .spots li{border-radius:14px;background:rgba(255,240,225,.035);padding:14px;border:0}
+.kp-spots h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:400 22px/1.1 var(--display);color:var(--ink)}
+@media(max-width:760px){.kp-cols{grid-template-columns:1fr;gap:22px}.kp-rec{grid-template-columns:1fr;gap:18px}.kp-search input{font-size:16px}.kpop .cal-head h2{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.bl a,.kp-card,.kp-rec{animation:none}}
+
 .rc-pick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding-bottom:2px}.rc-pick::-webkit-scrollbar{display:none}
 .rc-pick button{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,240,225,.06);color:#cfc6bb;font:500 13px var(--ui);transition:background .2s,color .2s,transform .16s var(--out)}
 .rc-pick button:hover{background:rgba(255,240,225,.1);color:var(--ink)}.rc-pick button:active{transform:scale(.97)}.rc-pick button.on{background:var(--c);color:var(--on)}
@@ -812,10 +845,14 @@ const MIND={
   {type:'list',title:'My gear',prop:'gear',items:[['Shoes','Placeholder model'],['Harness','Placeholder model'],['Chalk','Always too much']]},
   {type:'timeline',title:'Recent sends',prop:'frame',items:[['Nov 30','First V4'],['Nov 18','Overhang project'],['Nov 2','First lead climb']]}]},
  {id:'kitchen',name:'Kitchen',color:'#ee9f8a',side:'S',at:-8,w:8,depth:15,decor:'kitchen',blurb:'What I cook, what I crave, and where I eat.',
-  slots:[{x:3.75,z:-2.4,r:-Math.PI/2},{x:3.75,z:3.6,r:-Math.PI/2},{x:-3.75,z:4.6,r:Math.PI/2}],widgets:[
-  {type:'recipes',title:'Recipes I make',prop:'recipes',items:[['Garlic butter pasta','20 min'],['Chicken tacos','35 min'],['Sunday pancakes','25 min'],['Ramen, upgraded','15 min']]},
+  slots:[{x:3.75,z:-2.4,r:-Math.PI/2},{x:3.75,z:3.6,r:-Math.PI/2},{x:-3.75,z:4.6,r:Math.PI/2},{x:-4,z:-3.6,r:Math.PI/2}],widgets:[
+  {type:'beli',title:'My Beli top 3',prop:'beliboard',lists:[
+   {name:'Restaurants',items:[['Steak Otsuka','Japanese steakhouse','¥¥¥','Kyoto, Japan',10.0],['Gordon Ramsay Hell\'s Kitchen','British, American','$$$$','Las Vegas, NV',9.9],['Jikasei MENSHO','Ramen, vegan','¥','Tokyo, Japan',9.9]]},
+   {name:'Drinks & boba',items:[['heytea','Bubble tea','$$','Chinatown, Houston, TX',10.0],['CŌCHA Specialty Matcha & Coffee Bar','Matcha, coffee, tea','$$$','Houston, TX',9.8],['Molly Tea','Bubble tea','$$','Chinatown, Houston, TX',9.5]]},
+   {name:'Desserts & ice cream',items:[['Kyoto Saryo-Suisen Shibuya PARCO','Japanese desserts','¥¥','Tokyo, Japan',10.0],['MACCHA HOUSE Gion Shijo','Matcha desserts','¥¥','Kyoto, Japan',9.7],['Van Leeuwen Ice Cream','Ice cream','$$','Houston, TX',9.3]]}]},
   {type:'spots',title:'Favourite food spots',prop:'foodmap',items:[['Taco place','Al pastor, always'],['Ramen shop','Spicy miso'],['Corner bakery','Morning croissant'],['Pizza spot','Late-night slice']]},
-  {type:'tags',title:'Always in my fridge',prop:'fridge',items:['Hot sauce','Eggs','Fruit','Leftovers','Iced coffee']}]},
+  {type:'tags',title:'Always in my fridge',prop:'fridge',items:['Hot sauce','Eggs','Fruit','Leftovers','Iced coffee']},
+  {type:'recipes',title:'Recipes I make',prop:'recipestand',items:[['Garlic butter pasta','20 min'],['Chicken tacos','35 min'],['Sunday pancakes','25 min'],['Ramen, upgraded','15 min']]}]},
  {id:'bedroom',name:'Bedroom',color:'#e49cc4',side:'S',at:0,w:8,depth:15,decor:'bedroom',blurb:'Where I recharge: my closet, my plushies, my plans.',
   slots:[{x:3.75,z:-2.6,r:-Math.PI/2},{x:3.75,z:3,r:-Math.PI/2},{x:-3.75,z:0,r:Math.PI/2}],widgets:[
   {type:'list',title:'My closet',prop:'closet',items:[['Go-to fit','Hoodie, jeans, white sneakers'],['Favourite piece','Placeholder jacket'],['Style','Comfy and clean']]},
@@ -1169,6 +1206,15 @@ const recipeTex=cvs(256,180,(x,w,h)=>{x.fillStyle='#f1eadc';x.fillRect(0,0,w,h);
  x.fillStyle='#b4583e';x.fillRect(16,16,96,64);x.fillStyle='#e2b86a';x.beginPath();x.arc(64,48,20,0,7);x.fill();
  x.fillStyle='#3a3631';x.fillRect(16,92,80,6);for(let i=0;i<6;i++)x.fillRect(16,108+i*11,60+((i*23)%36),3);
  x.fillRect(144,18,88,7);for(let i=0;i<11;i++)x.fillRect(144,36+i*12,56+((i*31)%40),3);noise(x,w,h,8)});
+function beliTex(w){const draw=(x,W,H)=>{x.fillStyle='#efe6d6';x.fillRect(0,0,W,H);const ink='#2a2420',acc='#b9543f',mut='#8a7d70';
+ x.fillStyle=mut;x.font='500 20px "Geist Mono",monospace';x.textAlign='center';x.fillText('MY BELI · TOP 3',W/2,46);
+ const cw=W/3,fit=(t,mw)=>{if(x.measureText(t).width<=mw)return t;while(t.length>1&&x.measureText(t+'…').width>mw)t=t.slice(0,-1);return t.trimEnd()+'…'};
+ (w.lists||[]).forEach((l,ci)=>{const cx=ci*cw;if(ci){x.fillStyle='#d6cab6';x.fillRect(cx,80,2,H-120)}
+  x.textAlign='left';x.fillStyle=ink;x.font='400 44px "Instrument Serif",Georgia,serif';x.fillText(fit(l.name,cw-60),cx+30,132);
+  l.items.slice(0,3).forEach(([n,k,pr,pl,sc],i)=>{const y=210+i*138;x.fillStyle=acc;x.font='400 64px "Instrument Serif",Georgia,serif';x.fillText(String(i+1),cx+30,y+22);
+   x.fillStyle=ink;x.font='600 23px Geist,system-ui,sans-serif';x.fillText(fit(n,cw-170),cx+76,y);x.fillStyle=mut;x.font='400 18px Geist,system-ui,sans-serif';x.fillText(fit(pl,cw-170),cx+76,y+30);
+   x.strokeStyle=acc;x.lineWidth=3;x.beginPath();x.arc(cx+cw-52,y-6,30,0,Math.PI*2);x.stroke();x.fillStyle=acc;x.textAlign='center';x.font='500 20px "Geist Mono",monospace';x.fillText((+sc).toFixed(1),cx+cw-52,y+1);x.textAlign='left'})})};
+ const t=cvs(1024,632,draw);t.wrapS=t.wrapT=T.ClampToEdgeWrapping;if(document.fonts)document.fonts.ready.then(()=>{const c=t.image;draw(c.getContext('2d'),c.width,c.height);t.needsUpdate=true});return t}
 const mapTex=cvs(512,352,(x,w,h)=>{x.fillStyle='#e6dccb';x.fillRect(0,0,w,h);x.fillStyle='#b9c7a6';for(const[a,b,c,d]of[[40,40,110,80],[330,220,130,90],[200,260,70,60]])x.fillRect(a,b,c,d);
  x.strokeStyle='#8fb0bf';x.lineWidth=22;x.beginPath();x.moveTo(0,300);x.bezierCurveTo(160,250,300,330,512,270);x.stroke();
  x.strokeStyle='#fbf7ef';x.lineWidth=7;for(let i=0;i<9;i++){x.beginPath();x.moveTo(i*64+((i*17)%20),0);x.lineTo(i*58+20,h);x.stroke()}for(let i=0;i<6;i++){x.beginPath();x.moveTo(0,i*64+10);x.lineTo(w,i*60+30);x.stroke()}
@@ -1188,8 +1234,7 @@ function kitchenDecor(g,c,hw,hd){const x0=-hw+.5,zc=-2.45,len=8.5;
  add(g,RB(.02,.6,.9),m('#141414',{roughness:.1}),x0+.46,.6,-4.6);add(g,RB(.03,.03,.7),brass,x0+.49,.98,-4.6);
  add(g,RB(.6,.04,.9),m('#1e1d1c',{roughness:.3}),x0,1.15,-1.3).castShadow=false;add(g,new T.CylinderGeometry(.025,.025,.5,8),brass,-hw+.15,1.4,-1.3);add(g,new T.TorusGeometry(.18,.025,8,16,Math.PI),brass,-hw+.33,1.65,-1.3);
  add(g,RB(.5,.03,.32),oak,x0+.05,1.16,-2.8).rotation.y=.2;for(let k=0;k<3;k++)add(g,new T.SphereGeometry(.07,10,8),m('#a8443a',{roughness:.4}),x0+(k-1)*.1,1.22,-2.8+k*.06);
- add(g,RB(.18,.35,.22),walnut,x0-.25,1.32,-3.5);for(let k=0;k<3;k++)add(g,new T.CylinderGeometry(.012,.012,.18,6),blackM,x0-.25+(k-1)*.04,1.56,-3.5);
- add(g,new T.CylinderGeometry(.13,.15,.32,16),steel,x0-.15,1.3,-.3);add(g,new T.CylinderGeometry(.05,.06,.34,10),m('#55602e',{roughness:.2}),x0-.25,1.3,.4);
+  add(g,new T.CylinderGeometry(.13,.15,.32,16),steel,x0-.15,1.3,-.3);add(g,new T.CylinderGeometry(.05,.06,.34,10),m('#55602e',{roughness:.2}),x0-.25,1.3,.4);
  add(g,new T.CylinderGeometry(.09,.08,.26,12),ceramic,x0-.22,1.27,-5.8);for(let k=0;k<4;k++){const u=add(g,new T.CylinderGeometry(.01,.01,.4,5),oak,x0-.22,1.5,-5.8);u.rotation.z=(k-1.5)*.15}
  add(g,RB(.02,.5,.35),fab('#b4583e'),x0+.5,.72,-4.35).castShadow=false;
  rug(g,-hw+1.6,zc,1.1,5.5,1);
@@ -1247,7 +1292,12 @@ Object.assign(P,{gear:gearProp,
   for(const x of[-.12,.12])add(g,RB(.04,1,.05),brass,x,3.5,1.35);add(g,RB(.9,.04,.05),brass,0,2.65,1.35);
   for(let k=0;k<7;k++){const x=-.6+((k*37)%12)/10,y=1.0+((k*53)%14)/10;add(g,RB(.3,.38,.01),k===2?new T.MeshStandardMaterial({map:recipeTex}):paper,x,y,1.31).rotation.z=((k%3)-1)*.08;add(g,new T.CylinderGeometry(.04,.04,.02,10),m(['#ee9f8a','#e2c25c','#6f93b8','#7f9a4a'][k%4]),x,y+.16,1.33).rotation.x=Math.PI/2}
   add(g,new T.CylinderGeometry(.35,.3,.3,16),m('#b59b77',{map:TX.fabric}),-.3,4.45,.6);add(g,RB(.3,.5,.12),m('#d9883f'),.45,4.55,.55);add(g,RB(.3,.42,.12),m('#e2c25c'),.45,4.51,.8);return[2.6,5.4]},
- recipes(g,c){add(g,RB(2.8,1.0,.8),cab,0,.55,.4);add(g,RB(2.9,.08,.86),ctop,0,1.1,.43);for(const x of[-.7,.7])add(g,RB(.03,.04,.3),brass,x,.92,.82).castShadow=false;
+ beliboard(g,c,w){add(g,RB(2.8,1.0,.8),cab,0,.55,.4);add(g,RB(2.9,.08,.86),ctop,0,1.1,.43);for(const x of[-.7,.7])add(g,RB(.03,.04,.3),brass,x,.92,.82).castShadow=false;
+  add(g,RB(3.3,2.1,.08),walnut,0,2.75,.04);const bt=beliTex(w);add(g,new T.PlaneGeometry(3.12,1.92),new T.MeshStandardMaterial({map:bt,roughness:.85}),0,2.75,.085);
+  add(g,new T.CylinderGeometry(.1,.08,.14,14),stone,1.1,1.21,.5);add(g,new T.CylinderGeometry(.02,.03,.22,8),stone,1.12,1.3,.48).rotation.z=.4;add(g,RB(.5,.03,.32),oak,-.8,1.16,.45).rotation.y=-.15;return[2.4,4.6]},
+ recipestand(g,c){const st=new T.Group();st.position.set(0,1.14,.5);st.rotation.y=0;g.add(st);add(st,RB(.62,.04,.26),walnut,0,.02,0);const pn=new T.Group();pn.position.set(0,.05,-.04);pn.rotation.x=-.32;st.add(pn);add(pn,RB(.6,.42,.03),walnut,0,.21,0);add(pn,new T.PlaneGeometry(.54,.36),new T.MeshStandardMaterial({map:recipeTex,roughness:.9}),0,.22,.017);
+  return[1.5,3.4]},
+ _oldrecipes(g,c){add(g,RB(2.8,1.0,.8),cab,0,.55,.4);add(g,RB(2.9,.08,.86),ctop,0,1.1,.43);for(const x of[-.7,.7])add(g,RB(.03,.04,.3),brass,x,.92,.82).castShadow=false;
   const st=new T.Group();st.position.set(-.5,1.14,.45);st.rotation.x=-.5;g.add(st);add(st,RB(.9,.6,.04),walnut,0,.3,0);add(st,new T.PlaneGeometry(.84,.56),new T.MeshStandardMaterial({map:recipeTex,roughness:.9}),0,.32,.025);
   add(g,RB(.5,.32,.32),oak,.5,1.3,.4);for(let k=0;k<6;k++)add(g,RB(.44,.24,.01),k===2?m('#ee9f8a'):paper,.5,1.48,.3+k*.04).castShadow=false;
   add(g,new T.CylinderGeometry(.1,.08,.14,14),stone,1.1,1.21,.5);add(g,new T.CylinderGeometry(.02,.03,.22,8),stone,1.12,1.3,.48).rotation.z=.4;
@@ -1435,7 +1485,7 @@ function enter(r,instant){if(r===view)return;closeItem();view=r;const iso=r!==nu
  document.body.classList.toggle('overview',!iso);host.setAttribute('aria-label',r?`${r.name}. Drag to look around, click objects to see details.`:'The whole house. Click a room to open it.');
  try{history.replaceState(null,'',r===null?'#house':r===home?location.pathname+location.search:'#'+r.id)}catch(e){}}
 const step=d=>{const i=view?ROOMS.indexOf(view):0;enter(ROOMS[(i+d+ROOMS.length)%ROOMS.length])};
-addEventListener('keydown',e=>{if(!started||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||(window.Atlas&&Atlas.isOpen)||(window.CalPop&&CalPop.isOpen))return;
+addEventListener('keydown',e=>{if(!started||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||(window.Atlas&&Atlas.isOpen)||(window.CalPop&&CalPop.isOpen)||KPop.isOpen)return;
  if(e.code==='Escape'){if(item)closeItem();else if(view!==null)enter(null);return}
  if(item)return;if(e.code==='ArrowRight'||e.code==='KeyD'){step(1);e.preventDefault()}if(e.code==='ArrowLeft'||e.code==='KeyA'){step(-1);e.preventDefault()}
  const n=+e.key;if(n>=1&&n<=ROOMS.length)enter(ROOMS[n-1]);if(e.key==='0')enter(null)});
@@ -1525,7 +1575,7 @@ const W={
 function openAtlas(o,c,w,pi){const pl=c.widgets.find(x=>x.type==='places'),bl=c.widgets.find(x=>x.prop==='worldmap'),q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=1.6;q.project(camera);
  prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();
  Atlas.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,tab:w.prop==='worldmap'?'wish':w.prop==='suitcase'?'trips':'visited',place:pi!=null&&pl&&pl.places[pi]?pl.places[pi].name:null,seed:{places:pl?pl.places:[],wish:bl?bl.items:[]},onClose:()=>host.focus()})}
-function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
+function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if(c.id==='kitchen'&&KV[w.type]){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=2;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();KPop.open(w,c,{x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight});return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
  if(o.userData.globe&&place!=null){const p=w.places[place],ph=(p.lon+180)*Math.PI/180;o.userData.spinTo=Math.PI/2-ph}
  drawer.style.setProperty('--c',c.color);$('#dTitle').textContent=w.title||'';$('#dBlurb').textContent=c.name;
  const others=picks.filter(p=>p.userData.c===c&&p!==o);
@@ -1581,26 +1631,62 @@ let kitchen=null,recSel=0,kStatic=null,kLive=null,helper='',kpass='',kOpen=false
 try{kpass=localStorage.getItem('mind-kitchen-pass')||''}catch{}
 const kClean=(d,live)=>d&&Array.isArray(d.recipes)&&Array.isArray(d.spots)?{recipes:d.recipes.filter(r=>r&&r.title&&Array.isArray(r.ingredients)&&Array.isArray(r.steps)).map(r=>({...r,_live:live})),spots:d.spots.filter(g=>g&&Array.isArray(g.places)).map(g=>({...g,_live:live}))}:null;
 const kMerge=()=>{const by=k=>{const seen=new Set();return[...(kLive?kLive[k]:[]),...(kStatic?kStatic[k]:[])].filter(x=>!seen.has(x.id)&&seen.add(x.id)).sort((a,b)=>String(b.made||'').localeCompare(String(a.made||'')))};kitchen=kStatic||kLive?{recipes:by('recipes').slice(0,30),spots:by('spots').slice(0,12)}:null};
-const kRedraw=focus=>{const sec=$('#dBody .w');if(!sec||!item)return;const w=item.userData.c.widgets[item.userData.wi];if(w.type!=='recipes'&&w.type!=='spots')return;sec.innerHTML=W[w.type](w);const f=$('#drawer .fine');if(f)f.hidden=!!(kitchen&&kitchen[w.type].length);if(focus){const i=sec.querySelector(focus);if(i)i.focus()}};
-function ksBar(kind){if(!helper)return'';const msg=kMsg?`<p class="ks-msg" role="status">${esc(kMsg)}</p>`:'<p class="ks-msg" role="status"></p>';
- if(kpass)return`<form class="todo-add ks" data-ks="${kind}"><input type="search" name="q" maxlength="200" value="${esc(kQ[kind])}" placeholder="${kind==='recipe'?'A dish, or what is in my fridge':'Ramen near Wicker Park'}" aria-label="${kind==='recipe'?'Search Google for a recipe':'Search Google Maps for food spots'}"${kBusy?' disabled':''}><button class="btn"${kBusy?' disabled':''}>${kBusy?'Searching':'Search'}</button></form>${msg}<button class="ks-lock" data-klock>Lock search</button>`;
- if(kOpen)return`<form class="todo-add ks" data-ku><input type="password" name="p" autocomplete="current-password" placeholder="Passphrase" aria-label="Search passphrase"${kBusy?' disabled':''}><button class="btn"${kBusy?' disabled':''}>Unlock</button></form>${msg}`;
- return`<button class="ks-open" data-kopen>Search Google <span>just for me</span></button>`}
+const kRedraw=focus=>{if(KPop.isOpen)KPop.render(focus)};
+function ksBar(kind){if(!helper)return'';const msg=`<p class="ks-msg" role="status">${esc(kMsg)}</p>`;
+ if(kpass)return`<form class="kp-search" data-ks="${kind}"><input type="search" name="q" maxlength="200" value="${esc(kQ[kind])}" placeholder="${kind==='recipe'?'A dish, or what is in my fridge':'Ramen near Wicker Park'}" aria-label="${kind==='recipe'?'Search Google for a recipe':'Search Google Maps for food spots'}"${kBusy?' disabled':''}><button class="btn"${kBusy?' disabled':''}>${kBusy?'Searching':'Search'}</button></form><div class="kp-tools">${msg}<button class="ks-lock" data-klock>Lock search</button></div>`;
+ if(kOpen)return`<form class="kp-search" data-ku><input type="password" name="p" autocomplete="current-password" placeholder="Passphrase" aria-label="Search passphrase"${kBusy?' disabled':''}><button class="btn"${kBusy?' disabled':''}>Unlock</button></form><div class="kp-tools">${msg}</div>`;
+ return`<div class="kp-tools"><button class="ks-open" data-kopen>Search Google <span>just for me</span></button></div>`}
+const fdate=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+function recipeHTML(r){return`<article class="kp-rec"><aside><h4>Ingredients</h4><ul class="rc-ing">${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${(r.tips||[]).length?`<h4 style="margin-top:16px">Tips</h4><ul class="rc-ing">${r.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</aside>
+ <div><h3>${esc(r.title)}</h3>${r.summary?`<p class="rc-sum">${esc(r.summary)}</p>`:''}<p class="rc-meta">${[r.time,r.servings?`serves ${r.servings}`:'',fdate(r.made)?`found ${fdate(r.made)}`:''].filter(Boolean).map(esc).join(' · ')}${r._live&&kpass?`<button class="ks-x" data-kx="recipe" data-id="${esc(r.id)}">Remove</button>`:''}</p>
+ <h4>Steps</h4><ol class="rc-steps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ ${(r.sources||[]).some(x=>/^https:\/\//.test(x.url))?`<p class="rc-src">Based on ${r.sources.filter(x=>/^https:\/\//.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join(', ')}</p>`:''}</div></article>`}
+const mapsQ=(n,p)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+' '+p);
+let kSel=null;/* id of the recipe open in the fridge */
+const KV={
+ beli:{title:'My Beli <em>top 3</em>',sub:'My highest-rated spots on Beli, scored out of 10',body:w=>`<div class="kp-cols">${w.lists.map(l=>`<section class="kp-col"><h3>${esc(l.name)}</h3><ol class="bl">${l.items.map(([n,k,pr,pl,sc],i)=>`<li><a href="${mapsQ(n,pl)}" target="_blank" rel="noopener noreferrer" style="--i:${i}" aria-label="${i+1}. ${esc(n)}, ${(+sc).toFixed(1)} out of 10"><span class="rk">${i+1}</span><div><strong>${esc(n)}</strong><span>${esc([k,pr].filter(Boolean).join(' · '))}</span><em>${esc(pl)}</em></div><b>${(+sc).toFixed(1)}</b></a></li>`).join('')}</ol></section>`).join('')}</div><p class="kp-note">Tap a spot to find it on Google Maps.</p>`},
+ recipes:{title:'On the <em>stove</em>',sub:'Search Google for a dish, and the newest recipe lands here',body:w=>{const L=kitchen&&kitchen.recipes.length?kitchen.recipes:null;
+  if(!L)return ksBar('recipe')+`<div class="kp-cards">${w.items.map(([a,b],i)=>`<div class="kp-card" style="--i:${i}"><strong>${esc(a)}</strong><em>${esc(b)}</em></div>`).join('')}</div><p class="kp-note">Sample recipes. New ones appear here when I search Google for a dish.</p>`;
+  return ksBar('recipe')+recipeHTML(L[0])+(L.length>1?`<p class="kp-note">${L.length-1} more saved in the fridge. <button class="kp-link" data-kgo="fridge">Open the fridge</button></p>`:'')}},
+ tags:{title:'In the <em>fridge</em>',sub:'Every recipe I have searched, saved for later',body:w=>{const L=kitchen&&kitchen.recipes.length?kitchen.recipes:[];
+  const staples=`<div class="kp-tags"><h4>Always stocked</h4>${w.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+  const r=kSel&&L.find(x=>x.id===kSel);
+  if(r)return`<button class="kp-back" data-kback><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>All recipes</button>${recipeHTML(r)}`;
+  if(!L.length)return`<p class="kp-note" style="margin-top:0">Nothing saved yet. Recipes I search on the stove are kept here.</p>${staples}`;
+  return`<div class="kp-cards">${L.map((x,i)=>`<button class="kp-card" data-kr="${esc(x.id)}" style="--i:${i}"><strong>${esc(x.title)}</strong>${x.summary?`<span>${esc(x.summary)}</span>`:''}<em>${esc([x.time,fdate(x.made)].filter(Boolean).join(' · '))}</em></button>`).join('')}</div>${staples}`}},
+ spots:{title:'Favourite <em>food spots</em>',sub:'Places I found on Google Maps',body:w=>{const G=kitchen&&kitchen.spots.length?kitchen.spots:null;
+  if(!G)return ksBar('spots')+W.list(w)+'<p class="kp-note">Sample spots. Real places from Google Maps appear here when I search.</p>';
+  return ksBar('spots')+`<div class="kp-spots">${G.map(g=>`<section><h4>${esc(g.asked)}${g._live&&kpass?`<button class="ks-x" data-kx="spots" data-id="${esc(g.id)}">Remove</button>`:''}</h4><ul class="spots">${g.places.map(p=>`<li><div><strong>${esc(p.name)}</strong><span>${[p.kind,p.price].filter(Boolean).map(esc).join(' · ')}</span><small>${esc(p.address)}</small></div>
+   <div class="sp-r">${p.rating!=null?`<b>${(+p.rating).toFixed(1)}</b><em>${p.reviews!=null?`${(+p.reviews).toLocaleString('en-US')} reviews`:''}</em>`:''}${/^https:\/\/(maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)/.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Map</a>`:''}</div></li>`).join('')}</ul></section>`).join('')}</div>`}}};
+const KPop=(()=>{const root=document.createElement('div');root.className='calpop kpop';root.setAttribute('aria-hidden','true');
+ root.innerHTML=`<div class="cal-back"></div><section class="cal-card" role="dialog" aria-modal="true" aria-labelledby="kpT"><header class="cal-head"><div><h2 id="kpT"></h2><p class="cal-src" id="kpS"></p></div><div class="cal-nav"><button class="ib cal-x" data-kclose aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div></header><div class="kp-body" id="kpB"></div></section>`;
+ document.body.appendChild(root);const card=root.querySelector('.cal-card'),body=root.querySelector('#kpB');let cur=null,room=null,last=null;
+ const api={isOpen:false,
+  render(focus){if(!cur)return;const v=KV[cur.type];root.querySelector('#kpT').innerHTML=v.title;root.querySelector('#kpS').textContent=v.sub;body.innerHTML=v.body(cur);if(focus){const i=body.querySelector(focus);if(i)i.focus({preventScroll:true})}},
+  open(w,c,o={}){cur=w;room=c;kSel=null;kMsg='';kOpen=false;last=document.activeElement;root.style.setProperty('--c',c.color);card.style.transformOrigin=`${o.x??innerWidth/2}px ${o.y??innerHeight/2}px`;card.scrollTop=0;api.render();
+   api.isOpen=true;root.setAttribute('aria-hidden','false');requestAnimationFrame(()=>{root.classList.add('open');root.querySelector('[data-kclose]').focus({preventScroll:true})})},
+  go(type){const w=room&&room.widgets.find(x=>x.type===type);if(!w)return;cur=w;kSel=null;kMsg='';card.scrollTop=0;api.render();if(body.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)body.animate([{opacity:0,filter:'blur(3px)'},{opacity:1,filter:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})},
+  close(){if(!api.isOpen)return;api.isOpen=false;root.classList.remove('open');root.setAttribute('aria-hidden','true');host.focus()}};
+ root.addEventListener('click',e=>{if(e.target.classList.contains('cal-back')||e.target.closest('[data-kclose]'))return api.close();
+  const g=e.target.closest('[data-kgo]');if(g)return api.go(g.dataset.kgo);
+  const r=e.target.closest('[data-kr]');if(r){kSel=r.dataset.kr;card.scrollTop=0;api.render('[data-kback]');return}
+  if(e.target.closest('[data-kback]')){kSel=null;api.render();return}});
+ addEventListener('keydown',e=>{if(!api.isOpen)return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();if(kSel){kSel=null;api.render()}else api.close()}
+  else if(e.key==='Tab'){const f=[...card.querySelectorAll('button,a,input')].filter(x=>x.offsetParent&&!x.disabled),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
+ return api})();
 async function kCall(path,body){const r=await fetch(helper+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+kpass},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(r.status===401){kpass='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}}if(!r.ok&&!(j.recipes&&j.errors))throw new Error(j.error||(j.errors&&j.errors[0])||'The helper did not answer. Try again.');return j}
 fetch('data/kitchen.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{kStatic=kClean(d,false);kMerge()}).catch(()=>{});
 fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
-$('#dBody').addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-ks],[data-ku]')||!helper)return;e.preventDefault();if(kBusy)return;
+document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-ks],[data-ku]')||!helper)return;e.preventDefault();if(kBusy)return;
  if(f.matches('[data-ku]')){const p=f.querySelector('input').value;if(!p)return;kpass=p;kBusy=true;kMsg='';kRedraw();
-  try{await kCall('/check');try{localStorage.setItem('mind-kitchen-pass',kpass)}catch{}kMsg='';kOpen=false}catch(err){kpass='';kMsg=err.message}kBusy=false;kRedraw(kpass?'.ks input':'[data-ku] input');return}
+  try{await kCall('/check');try{localStorage.setItem('mind-kitchen-pass',kpass)}catch{}kMsg='';kOpen=false}catch(err){kpass='';kMsg=err.message}kBusy=false;kRedraw(kpass?'[data-ks] input':'[data-ku] input');return}
  const kind=f.dataset.ks,q=f.querySelector('input').value.trim();if(!q)return;kQ[kind]=q;kBusy=true;kMsg=kind==='recipe'?'Searching Google and writing the recipe. This takes about 10 seconds.':'Searching Google Maps.';kRedraw();
  try{const j=await kCall('/search',{[kind]:q});kLive=kClean(j,true);kMerge();recSel=0;kQ[kind]='';kMsg=j.errors&&j.errors.length?j.errors[0]:''}catch(err){kMsg=err.message}
- kBusy=false;kRedraw(kpass?'.ks input':null)});
-$('#dBody').addEventListener('click',async e=>{const t=e.target.closest('[data-kopen],[data-klock],[data-kx]');if(!t||!item||!helper)return;
+ kBusy=false;kRedraw(kpass?'[data-ks] input':null)});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-kopen],[data-klock],[data-kx]');if(!t||!helper)return;
  if(t.matches('[data-kopen]')){kOpen=true;kMsg='';kRedraw('[data-ku] input');return}
  if(t.matches('[data-klock]')){kpass='';kOpen=false;kMsg='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}kRedraw();return}
- if(kBusy)return;kBusy=true;t.disabled=true;try{const j=await kCall('/remove',{kind:t.dataset.kx,id:t.dataset.id});kLive=kClean(j,true);kMerge();recSel=0;kMsg=''}catch(err){kMsg=err.message}kBusy=false;kRedraw()});
-$('#dBody').addEventListener('click',e=>{const b=e.target.closest('button[data-rc]');if(!b||!item)return;recSel=+b.dataset.rc;const sec=$('#dBody .w');sec.innerHTML=W.recipes(item.userData.c.widgets[item.userData.wi]);
- const rc=sec.querySelector('.rc');if(rc&&rc.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)rc.animate([{opacity:0,transform:'translateY(6px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})});
+ if(kBusy)return;kBusy=true;t.disabled=true;try{const j=await kCall('/remove',{kind:t.dataset.kx,id:t.dataset.id});kLive=kClean(j,true);kMerge();kSel=null;kMsg=''}catch(err){kMsg=err.message}kBusy=false;kRedraw()});
 fromHash();$('#load').remove();frame();
 })();
 </script>
