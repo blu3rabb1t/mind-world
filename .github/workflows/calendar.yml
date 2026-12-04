@@ -20,6 +20,13 @@ jobs:
         run: node scripts/calendar-sync.mjs
         env:
           GCAL_ICS_URL: ${{ secrets.GCAL_ICS_URL }}
+          GCAL_ICS_URL_2: ${{ secrets.GCAL_ICS_URL_2 }}
+          GCAL_ICS_URL_3: ${{ secrets.GCAL_ICS_URL_3 }}
+          GCAL_ICS_URL_4: ${{ secrets.GCAL_ICS_URL_4 }}
+          GCAL_NAME: ${{ vars.GCAL_NAME }}
+          GCAL_NAME_2: ${{ vars.GCAL_NAME_2 }}
+          GCAL_NAME_3: ${{ vars.GCAL_NAME_3 }}
+          GCAL_NAME_4: ${{ vars.GCAL_NAME_4 }}
           GCAL_MODE: ${{ vars.GCAL_MODE }}
           GCAL_TZ: ${{ vars.GCAL_TZ }}
       - name: Commit if changed

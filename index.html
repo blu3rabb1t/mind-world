@@ -427,6 +427,12 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .todo .ib{width:34px;height:34px;border:0;border-radius:8px;background:none;color:#8a8177;display:grid;place-items:center;opacity:0;transition:opacity .2s,background .2s,color .2s}.todo .ib svg{width:15px;height:15px}
 .todo li:hover .ib,.todo .ib:focus-visible{opacity:1}.todo .ib:hover{background:rgba(255,240,225,.08);color:var(--ink)}@media (pointer:coarse){.todo .ib{opacity:1}}
 .todo-empty{color:var(--muted);padding:12px 0;font-size:14px}.todo-n{margin:12px 0 0;font:500 12px var(--mono);color:var(--muted)}
+
+.cal-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.cal-leg[hidden]{display:none}
+.cal-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border:0;border-radius:999px;background:rgba(255,240,225,.06);color:var(--ink);font:500 12.5px var(--ui);transition:background .2s,color .2s,opacity .2s,transform .16s var(--out)}
+.cal-chip i{width:8px;height:8px;border-radius:50%;transition:transform .2s var(--out)}.cal-chip:hover{background:rgba(255,240,225,.1)}.cal-chip:active{transform:scale(.97)}
+.cal-chip[aria-pressed=false]{color:#7d756c;background:transparent;box-shadow:inset 0 0 0 1px var(--hair)}.cal-chip[aria-pressed=false] i{transform:scale(.6);opacity:.5}
+.cal-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -686,20 +692,21 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ic=d=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const root=document.createElement('div');root.className='calpop';root.setAttribute('aria-hidden','true');
 root.innerHTML=`<div class="cal-back"></div><section class="cal-card" role="dialog" aria-modal="true" aria-labelledby="calT">
- <header class="cal-head"><div><h2 id="calT"></h2><p class="cal-src" id="calSrc"></p></div>
+ <header class="cal-head"><div><h2 id="calT"></h2><p class="cal-src" id="calSrc"></p><div class="cal-leg" id="calLeg" role="group" aria-label="Show or hide calendars" hidden></div></div>
  <div class="cal-nav"><button class="ib" data-m="-1" aria-label="Previous month">${ic('<path d="M12.5 4.5 7 10l5.5 5.5"/>')}</button><button class="cal-today" data-m="0">Today</button><button class="ib" data-m="1" aria-label="Next month">${ic('<path d="M7.5 4.5 13 10l-5.5 5.5"/>')}</button><button class="ib cal-x" aria-label="Close calendar">${ic('<path d="M5 5l10 10M15 5 5 15"/>')}</button></div></header>
  <div class="cal-body"><div class="cal-month"><div class="cal-wd" aria-hidden="true">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span>${d}</span>`).join('')}</div><div class="cal-grid" id="calGrid" role="grid"></div></div>
  <aside class="cal-agenda"><h3 id="calAH"></h3><ol id="calList"></ol></aside></div></section>`;
 document.body.appendChild(root);
 const card=root.querySelector('.cal-card'),grid=root.querySelector('#calGrid'),list=root.querySelector('#calList');
-let data=null,sample=[],live=false,mode='busy',view=null,sel=null,isOpen=false,lastFocus=null,onClose=null,loaded=null;
+let data=null,sample=[],live=false,mode='busy',view=null,sel=null,isOpen=false,lastFocus=null,onClose=null,loaded=null,cals=[],hidden=new Set();
+const CAL_COL=['#e7a575','#8eb8f6','#8dc78e','#e49cc4'],col=c=>CAL_COL[(+c||0)%4];
 const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parse=s=>{const [d,t]=s.split('T'),[y,m,dd]=d.split('-').map(Number),[h,mi]=(t||'0:0').split(':').map(Number);return new Date(y,m-1,dd,h,mi)};
 const tfmt=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(':00','');
 function load(){if(loaded)return loaded;return loaded=fetch('data/calendar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
- if(d&&Array.isArray(d.events)){mode=d.mode==='titles'?'titles':'busy';data=d.events.filter(e=>e&&typeof e.start==='string'&&/^\d{4}-\d{2}-\d{2}/.test(e.start)).map(e=>({s:parse(e.start),e:parse(e.end||e.start),all:!!e.allDay,t:mode==='titles'&&typeof e.title==='string'?e.title:''}));mode=d.mode==='titles'?'titles':'busy';
+ if(d&&Array.isArray(d.events)){mode=d.mode==='titles'?'titles':'busy';cals=Array.isArray(d.calendars)?d.calendars.filter(c=>c&&Number.isInteger(c.id)).map(c=>({id:c.id,name:String(c.name||'Calendar').slice(0,40)})):[{id:0,name:'My calendar'}];data=d.events.filter(e=>e&&typeof e.start==='string'&&/^\d{4}-\d{2}-\d{2}/.test(e.start)).map(e=>({s:parse(e.start),e:parse(e.end||e.start),all:!!e.allDay,c:Number.isInteger(e.cal)?e.cal:0,t:mode==='titles'&&typeof e.title==='string'?e.title:''}));mode=d.mode==='titles'?'titles':'busy';
   data.forEach(e=>{if(mode!=='titles')e.t=''});live=true;root.dataset.updated=d.updated||''}}).catch(()=>{})}
-function events(){return live?data:sample}
+function events(){return(live?data:sample).filter(e=>!hidden.has(e.c||0))}
 function onDay(d){const k=key(d);return events().filter(e=>{const a=key(e.s),b=key(e.e);return a<=k&&k<=b})}
 function ago(iso){const m=(Date.now()-new Date(iso))/6e4;if(!(m>=0))return'';if(m<60)return'just now';const h=m/60;if(h<24)return`${Math.round(h)} ${Math.round(h)===1?'hour':'hours'} ago`;const d=Math.round(h/24);return`${d} ${d===1?'day':'days'} ago`}
 function render(dir=0){const y=view.getFullYear(),mo=view.getMonth(),first=new Date(y,mo,1),start=new Date(y,mo,1-first.getDay()),today=key(new Date());
@@ -707,19 +714,22 @@ function render(dir=0){const y=view.getFullYear(),mo=view.getMonth(),first=new D
  root.querySelector('#calSrc').textContent=live?`From my Google Calendar${mode==='busy'?', busy times only':''}${root.dataset.updated?` · updated ${ago(root.dataset.updated)}`:''}`:'Sample events for now. My real calendar shows here once it is connected.';
  let h='';for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=key(d),ev=onDay(d),out=d.getMonth()!==mo;
   if(i===35&&out&&d.getDay()===0&&new Date(y,mo+1,0).getDate()+first.getDay()<=35)break;
-  h+=`<button role="gridcell" class="cal-d${out?' out':''}${k===today?' now':''}${sel===k?' on':''}" data-k="${k}" aria-label="${d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}, ${ev.length?ev.length+(ev.length===1?' event':' events'):'free'}"${sel===k||(!sel&&k===today)?'':' tabindex="-1"'}><span>${d.getDate()}</span><i>${ev.slice(0,3).map(e=>`<b class="${e.all?'a':''}"></b>`).join('')}${ev.length>3?`<small>+${ev.length-3}</small>`:''}</i></button>`}
- grid.innerHTML=h;
+  h+=`<button role="gridcell" class="cal-d${out?' out':''}${k===today?' now':''}${sel===k?' on':''}" data-k="${k}" aria-label="${d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}, ${ev.length?ev.length+(ev.length===1?' event':' events'):'free'}"${sel===k||(!sel&&k===today)?'':' tabindex="-1"'}><span>${d.getDate()}</span><i>${ev.slice(0,3).map(e=>`<b class="${e.all?'a':''}" style="background:${col(e.c)}"></b>`).join('')}${ev.length>3?`<small>+${ev.length-3}</small>`:''}</i></button>`}
+ grid.innerHTML=h;legend();
  if(dir&&!matchMedia('(prefers-reduced-motion:reduce)').matches)grid.animate([{opacity:0,transform:`translateX(${dir*14}px)`,filter:'blur(3px)'},{opacity:1,transform:'none',filter:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'});
  agenda()}
+function legend(){const lg=root.querySelector('#calLeg'),list=live?cals:[{id:0,name:'Sample'}];lg.hidden=list.length<2;if(list.length<2)return;
+ lg.innerHTML=list.map(c=>`<button class="cal-chip" data-cal="${c.id}" aria-pressed="${!hidden.has(c.id)}"><i style="background:${col(c.id)}"></i>${esc(c.name)}</button>`).join('')}
 function agenda(){let items,title;
  if(sel){const d=parse(sel);items=onDay(d);title=d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}
  else{const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());items=events().filter(e=>e.e>=t0).slice(0,8);title='Coming up'}
  root.querySelector('#calAH').textContent=title;
  list.innerHTML=items.length?items.map((e,i)=>{const same=key(e.s)===key(e.e);const when=e.all?(same?'All day':`${e.s.toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${e.e.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`):`${tfmt(e.s)} – ${tfmt(e.e)}`;
-  return`<li style="--i:${i}">${sel?'':`<time>${e.s.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</time>`}<strong class="${e.t?'':'busy'}">${esc(e.t||'Busy')}</strong><span>${when}</span></li>`}).join('')
+  return`<li style="--i:${i}">${sel?'':`<time>${e.s.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</time>`}<strong class="${e.t?'':'busy'}"><i class="cal-dot" style="background:${col(e.c)}"></i>${esc(e.t||'Busy')}</strong><span>${when}</span></li>`}).join('')
  :`<li class="cal-empty">${sel?'Nothing planned. A free day.':'Nothing coming up.'}</li>`}
 root.addEventListener('click',e=>{if(e.target.classList.contains('cal-back'))return close();const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('cal-x'))return close();
+ if(b.dataset.cal!==undefined){const id=+b.dataset.cal;hidden.has(id)?hidden.delete(id):hidden.add(id);render(0);root.querySelector(`[data-cal="${id}"]`)?.focus();return}
  if(b.dataset.m!==undefined){const m=+b.dataset.m;if(m===0){view=new Date();view.setDate(1);sel=null;render(0)}else{view=new Date(view.getFullYear(),view.getMonth()+m,1);render(m)}return}
  if(b.dataset.k){sel=sel===b.dataset.k?null:b.dataset.k;grid.querySelectorAll('.cal-d').forEach(x=>{x.classList.toggle('on',x.dataset.k===sel)});agenda();if(list.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)list.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'})}});
 grid.addEventListener('keydown',e=>{const mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!mv)return;e.preventDefault();const cells=[...grid.querySelectorAll('.cal-d')],i=cells.indexOf(document.activeElement),n=cells[i+mv];if(n){cells.forEach(c=>c.tabIndex=-1);n.tabIndex=0;n.focus()}});

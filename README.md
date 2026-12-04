@@ -52,4 +52,6 @@ The calendar in the living room opens a month view filled from your Google Calen
 3. In this repository on GitHub, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `GCAL_ICS_URL` and paste the address.
 4. Go to **Actions > Update calendar > Run workflow**.
 
+**More calendars (up to 4, each in its own colour):** repeat steps 1 to 3 for each extra calendar, naming the secrets `GCAL_ICS_URL_2`, `GCAL_ICS_URL_3` and `GCAL_ICS_URL_4`. The site shows each calendar's own name, except that any email address is left out. To show a different name, add a repository variable `GCAL_NAME`, `GCAL_NAME_2`, `GCAL_NAME_3` or `GCAL_NAME_4`.
+
 Optional repository variables (same page, **Variables** tab): `GCAL_MODE` set to `busy` hides event names and shows only busy times; `GCAL_TZ` changes the time zone (default `America/Chicago`). If the secret address ever leaks, use **Reset** next to it in Google Calendar and update the secret.
