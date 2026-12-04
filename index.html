@@ -958,7 +958,7 @@ function vibeExtras(g,c,hw,hd){const id=c.id;
  if(id==='bedroom'){for(let i=0;i<14;i++){const u=i/13;add(g,new T.SphereGeometry(.06,8,6),fairy,-hw+.3+.05,WH-.6-Math.sin(u*Math.PI*3)**2*.35,-2.6+u*5.2).castShadow=false}}
  if(id==='art'){add(g,RB(.08,.08,6),blackM,-hw+1.2,WH-.3,-1.8);for(let k=0;k<4;k++){const sp=add(g,new T.ConeGeometry(.12,.3,14,1,true),blackM,-hw+1.0,WH-.55,-4+k*1.5);sp.rotation.z=-1.1;add(g,new T.SphereGeometry(.06,8,6),warm,-hw+.88,WH-.62,-4+k*1.5).castShadow=false}const sl=new T.SpotLight(0xfff2e0,.6,10,.6,.6,2);sl.position.set(-hw+1.2,WH-.4,-1.8);sl.target.position.set(-hw,2.8,-1.8);g.add(sl,sl.target)}}
 
-let wallN=0;function wall(g,x1,z1,x2,z2,col,neon,y0=0,h=WH,isSolid=true){const w=Math.abs(x2-x1)||.4,d=Math.abs(z2-z1)||.4;h+=(wallN++%7)*.007;/* tiny height steps so overlapping wall tops never share a plane (no flicker where walls meet) */
+let wallN=0;function wall(g,x1,z1,x2,z2,col,neon,y0=0,h=WH,isSolid=true){const j=(wallN++*.6180339887)%1,t=.4+j*.03,w=Math.abs(x2-x1)||t,d=Math.abs(z2-z1)||t;h+=j*.04;/* tiny height steps so overlapping wall tops never share a plane (no flicker where walls meet) */
  const mat=new T.MeshStandardMaterial({color:col,map:(VB&&VB.wallMap)||TX.wall,roughness:.92,transparent:true}),nm=new T.MeshStandardMaterial({color:(VB&&VB.trim)||'#24211e',roughness:.5,transparent:true});
  const o=add(g,uvs(new T.BoxGeometry(w+(x1===x2?0:.4),h,d+(z1===z2?0:.4)),Math.max(w,d)/3,h/3),mat,(x1+x2)/2,y0+h/2,(z1+z2)/2);
  const tr=new T.Mesh(new T.BoxGeometry(w+(x1===x2?.08:.4),.14,d+(z1===z2?.08:.4)),nm);tr.position.y=h/2+.04;o.add(tr);if(y0===0&&h>.9){const bb=new T.Mesh(new T.BoxGeometry(w+(x1===x2?.08:.4),.42,d+(z1===z2?.08:.4)),nm);bb.position.y=-h/2+.21;o.add(bb)}
@@ -1515,7 +1515,7 @@ function frame(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(
  const k=snap?1:1-Math.exp(-dt*(focus?4:4.5));snap=false;camera.position.lerp(camT,k);look.lerp(lookT,k);camera.lookAt(look);
  const vt=item?1:0;vo+=(vt-vo)*Math.min(1,dt*6);if(vo>.002){const ph=innerWidth<=600;camera.setViewOffset(innerWidth,innerHeight,ph?0:vo*215,ph?vo*innerHeight*.28:0,innerWidth,innerHeight)}else camera.clearViewOffset();
  const tg=lookT,dl=camera.position.distanceTo(tg);ray.set(camera.position,v.copy(tg).sub(camera.position).normalize());
- for(const w of walls){const hp=view!==null&&ray.ray.intersectBox(w.box,new T.Vector3()),hide=hp&&hp.distanceTo(camera.position)<dl-.3;
+ for(const w of walls){const hp=view!==null&&ray.ray.intersectBox(w.box,new T.Vector3()),hit=hp&&hp.distanceTo(camera.position)<dl-(w.h?-.4:.3);if(hit)w.ht=t;const hide=hit||(w.h&&t-w.ht<.35);w.h=!!hide;/* hysteresis so walls on the edge don't blink while panning */
   const a=hide?.1:1;w.a+=(a-w.a)*Math.min(1,dt*8);for(const mt of w.mats){mt.opacity=w.a;mt.depthWrite=w.a>.95;mt.transparent=w.a<.995}}
  comps.forEach((c,i)=>{v.copy(c.labelAt).project(camera);const el=labEls[i];
   if(view!==null||!started||v.z>1||Math.abs(v.x)>1.1||Math.abs(v.y)>1.1){el.style.display='none'}else{el.style.display='';el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`}});
