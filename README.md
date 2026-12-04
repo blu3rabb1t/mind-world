@@ -55,3 +55,19 @@ The calendar in the living room opens a month view filled from your Google Calen
 **More calendars (up to 4, each in its own colour):** repeat steps 1 to 3 for each extra calendar, naming the secrets `GCAL_ICS_URL_2`, `GCAL_ICS_URL_3` and `GCAL_ICS_URL_4`. The site shows each calendar's own name, except that any email address is left out. To show a different name, add a repository variable `GCAL_NAME`, `GCAL_NAME_2`, `GCAL_NAME_3` or `GCAL_NAME_4`.
 
 Optional repository variables (same page, **Variables** tab): `GCAL_MODE` set to `busy` hides event names and shows only busy times; `GCAL_TZ` changes the time zone (default `America/Chicago`). If the secret address ever leaks, use **Reset** next to it in Google Calendar and update the secret.
+
+## Search recipes and food spots with Google
+
+The kitchen's **Recipes I make** and **Favourite food spots** fill from Google. Searches run in a GitHub Action, so the API keys stay in GitHub secrets and visitors only ever load `data/kitchen.json`.
+
+- **Recipes:** Gemini searches Google for the dish or ingredients you type, then writes one clear recipe and links the pages it used.
+- **Food spots:** Google Places Text Search finds up to 8 places for what you type (for example `ramen near Wicker Park`), with rating, price and a Google Maps link.
+
+Setup:
+
+1. **Gemini key:** sign in at [Google AI Studio](https://aistudio.google.com/apikey) and create an API key. The free tier is enough for a few searches a day.
+2. **Maps key:** in [Google Cloud Console](https://console.cloud.google.com/), create a project, add a billing account, enable **Places API (New)**, then create an API key under **APIs & Services > Credentials**. Restrict the key to Places API (New). Google gives a monthly allowance of free Text Search calls; a handful of searches costs nothing.
+3. In this repository, go to **Settings > Secrets and variables > Actions** and add the secrets `GEMINI_API_KEY` and `GOOGLE_MAPS_API_KEY`. You only need the one for the feature you use.
+4. Go to **Actions > Kitchen search > Run workflow**, type a recipe idea, a food-spot search, or both, and run it. This also works from the GitHub mobile app.
+
+The newest 30 recipes and 12 food-spot searches are kept. Treat both keys like passwords; if one leaks, delete it and make a new one.

@@ -433,6 +433,22 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .cal-chip i{width:8px;height:8px;border-radius:50%;transition:transform .2s var(--out)}.cal-chip:hover{background:rgba(255,240,225,.1)}.cal-chip:active{transform:scale(.97)}
 .cal-chip[aria-pressed=false]{color:#7d756c;background:transparent;box-shadow:inset 0 0 0 1px var(--hair)}.cal-chip[aria-pressed=false] i{transform:scale(.6);opacity:.5}
 .cal-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+
+/* kitchen: recipes and spots */
+.rc-pick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding-bottom:2px}.rc-pick::-webkit-scrollbar{display:none}
+.rc-pick button{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,240,225,.06);color:#cfc6bb;font:500 13px var(--ui);transition:background .2s,color .2s,transform .16s var(--out)}
+.rc-pick button:hover{background:rgba(255,240,225,.1);color:var(--ink)}.rc-pick button:active{transform:scale(.97)}.rc-pick button.on{background:var(--c);color:var(--on)}
+.rc h3{font:400 30px/1.1 var(--display);margin:0}.rc-sum{margin:8px 0 0;color:#cfc6bb}.rc-meta{margin:8px 0 0;font:500 12px var(--mono);color:var(--muted)}
+.rc h4{font:600 12px var(--ui);letter-spacing:.02em;color:var(--muted);margin:18px 0 8px}
+.rc-ing{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rc-ing li{display:flex;gap:10px;font-size:14.5px}.rc-ing li::before{content:"";flex:none;width:5px;height:5px;margin-top:9px;border-radius:50%;background:var(--c)}
+.rc-steps{margin:0;padding:0;list-style:none;counter-reset:st;display:grid;gap:10px}.rc-steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14.5px;line-height:1.5}
+.rc-steps li::before{counter-increment:st;content:counter(st);width:22px;height:22px;border-radius:50%;background:rgba(255,240,225,.08);display:grid;place-items:center;font:600 11px var(--mono);color:var(--ink);margin-top:1px}
+.rc-src{margin:18px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}.rc-src a{color:var(--c);text-underline-offset:3px}
+.sp-q{font:600 12px var(--ui);letter-spacing:.02em;color:var(--muted);margin:18px 0 6px;text-transform:none}.sp-q:first-child{margin-top:0}
+.spots{list-style:none;margin:0;padding:0}.spots li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}.spots li:last-child{border:0}
+.spots strong{display:block;font-weight:500;font-size:15px}.spots span{display:block;font-size:12.5px;color:var(--c);margin-top:2px}.spots small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.sp-r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:right}.sp-r b{font:500 18px var(--mono);font-variant-numeric:tabular-nums}.sp-r em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.sp-r a{margin-top:4px;font:500 12.5px var(--ui);color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:999px;background:rgba(255,240,225,.07);transition:background .2s}.sp-r a:hover{background:rgba(255,240,225,.13)}
 </style>
 </head>
 <body>
@@ -791,8 +807,8 @@ const MIND={
   {type:'timeline',title:'Recent sends',prop:'frame',items:[['Nov 30','First V4'],['Nov 18','Overhang project'],['Nov 2','First lead climb']]}]},
  {id:'kitchen',name:'Kitchen',color:'#ee9f8a',side:'S',at:-8,w:8,depth:15,decor:'kitchen',blurb:'What I cook, what I crave, and where I eat.',
   slots:[{x:3.75,z:-2.4,r:-Math.PI/2},{x:3.75,z:3.6,r:-Math.PI/2},{x:-3.75,z:4.6,r:Math.PI/2}],widgets:[
-  {type:'list',title:'Recipes I make',prop:'recipes',items:[['Garlic butter pasta','20 min'],['Chicken tacos','35 min'],['Sunday pancakes','25 min'],['Ramen, upgraded','15 min']]},
-  {type:'list',title:'Favourite food spots',prop:'foodmap',items:[['Taco place','Al pastor, always'],['Ramen shop','Spicy miso'],['Corner bakery','Morning croissant'],['Pizza spot','Late-night slice']]},
+  {type:'recipes',title:'Recipes I make',prop:'recipes',items:[['Garlic butter pasta','20 min'],['Chicken tacos','35 min'],['Sunday pancakes','25 min'],['Ramen, upgraded','15 min']]},
+  {type:'spots',title:'Favourite food spots',prop:'foodmap',items:[['Taco place','Al pastor, always'],['Ramen shop','Spicy miso'],['Corner bakery','Morning croissant'],['Pizza spot','Late-night slice']]},
   {type:'tags',title:'Always in my fridge',prop:'fridge',items:['Hot sauce','Eggs','Fruit','Leftovers','Iced coffee']}]},
  {id:'bedroom',name:'Bedroom',color:'#e49cc4',side:'S',at:0,w:8,depth:15,decor:'bedroom',blurb:'Where I recharge: my closet, my plushies, my plans.',
   slots:[{x:3.75,z:-2.6,r:-Math.PI/2},{x:3.75,z:3,r:-Math.PI/2},{x:-3.75,z:0,r:Math.PI/2}],widgets:[
@@ -1467,6 +1483,18 @@ $('#dBody').addEventListener('submit',e=>{if(!e.target.matches('[data-todo]'))re
 $('#dClose').onclick=()=>closeItem();let route=[];
 
 const W={
+ recipes:w=>{const L=kitchen&&kitchen.recipes.length?kitchen.recipes:null;if(!L)return W.list(w)+'<p class="spnote">Sample recipes. New ones appear here when I search Google for a dish.</p>';
+  const r=L[Math.min(recSel,L.length-1)],fd=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+  return`<div class="rc-pick">${L.map((x,i)=>`<button data-rc="${i}" class="${x===r?'on':''}">${esc(x.title)}</button>`).join('')}</div>
+  <article class="rc"><h3>${esc(r.title)}</h3>${r.summary?`<p class="rc-sum">${esc(r.summary)}</p>`:''}
+  <p class="rc-meta">${[r.time,r.servings?`serves ${r.servings}`:'',fd(r.made)?`found ${fd(r.made)}`:''].filter(Boolean).map(esc).join(' · ')}</p>
+  <h4>Ingredients</h4><ul class="rc-ing">${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h4>Steps</h4><ol class="rc-steps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  ${(r.tips||[]).length?`<h4>Tips</h4><ul class="rc-ing">${r.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${(r.sources||[]).length||(r.searched||[]).length?`<p class="rc-src">Based on ${[...(r.sources||[]).filter(x=>/^https:\/\//.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`),...(r.searched||[]).map(q=>`<a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">Google: ${esc(q)}</a>`)].join(', ')}</p>`:''}</article>`},
+ spots:w=>{const G=kitchen&&kitchen.spots.length?kitchen.spots:null;if(!G)return W.list(w)+'<p class="spnote">Sample spots. Real places from Google Maps appear here when I search.</p>';
+  return G.map(g=>`<h4 class="sp-q">${esc(g.asked)}</h4><ul class="spots">${g.places.map(p=>`<li><div><strong>${esc(p.name)}</strong><span>${[p.kind,p.price].filter(Boolean).map(esc).join(' · ')}</span><small>${esc(p.address)}</small></div>
+   <div class="sp-r">${p.rating!=null?`<b>${(+p.rating).toFixed(1)}</b><em>${p.reviews!=null?`${(+p.reviews).toLocaleString('en-US')} reviews`:''}</em>`:''}${/^https:\/\/(maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)/.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Map</a>`:''}</div></li>`).join('')||'<li class="todo-empty">Nothing found.</li>'}</ul>`).join('')},
  todo:w=>{const L=todoGet(w),n=L.filter(t=>t.d).length;return`<form class="todo-add" data-todo><input type="text" maxlength="80" placeholder="Add something to the list" aria-label="New to-do"><button class="btn">Add</button></form>
   <ul class="todo">${L.map((t,i)=>`<li class="${t.d?'done':''}"><label><input type="checkbox" data-td="${i}"${t.d?' checked':''}><span>${esc(t.t)}</span></label><button class="ib" data-tr="${i}" aria-label="Remove ${esc(t.t)}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></li>`).join('')||'<li class="todo-empty">All clear. Nothing on my mind.</li>'}</ul>
   <p class="todo-n">${L.length?`${n} of ${L.length} done`:''}</p>`},
@@ -1495,7 +1523,7 @@ function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id=
  if(o.userData.globe&&place!=null){const p=w.places[place],ph=(p.lon+180)*Math.PI/180;o.userData.spinTo=Math.PI/2-ph}
  drawer.style.setProperty('--c',c.color);$('#dTitle').textContent=w.title||'';$('#dBlurb').textContent=c.name;
  const others=picks.filter(p=>p.userData.c===c&&p!==o);
- $('#dBody').innerHTML=`<section class="w">${(W[w.type]||W.note)(w,place)}</section>${others.length?`<h3 class="mh">Also in this room</h3><div class="more">${others.map(p=>`<button data-w="${picks.indexOf(p)}">${esc(p.userData.label)}</button>`).join('')}</div>`:''}`;{const f=$('#drawer .fine');if(f)f.hidden=spLive&&c.id==='spotify'}
+ $('#dBody').innerHTML=`<section class="w">${(W[w.type]||W.note)(w,place)}</section>${others.length?`<h3 class="mh">Also in this room</h3><div class="more">${others.map(p=>`<button data-w="${picks.indexOf(p)}">${esc(p.userData.label)}</button>`).join('')}</div>`:''}`;{const f=$('#drawer .fine');if(f)f.hidden=(spLive&&c.id==='spotify')||(!!kitchen&&((w.type==='recipes'&&kitchen.recipes.length>0)||(w.type==='spots'&&kitchen.spots.length>0)))}
  drawer.scrollTop=0;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false')}
 function closeItem(){if(!item)return;item=null;place=null;focus=false;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');host.focus()}
 function fromHash(){const h=location.hash.slice(1),r=h==='living'?home:comps.find(c=>c.id===h)||null;enter(r,true)}
@@ -1543,6 +1571,10 @@ let spLive=false;async function loadSpotify(){try{const r=await fetch('data/spot
    else if(Array.isArray(d.topTracks)&&d.topTracks.length){w.type='list';w.title='Top tracks';w.items=d.topTracks.slice(0,10).map(t=>[str(t.name),str(t.artist)])}}}
   for(const o of picks)if(o.userData.c===sp)o.userData.label=sp.widgets[o.userData.wi].title||o.userData.label}catch(e){}}
 loadSpotify();
+let kitchen=null,recSel=0;
+fetch('data/kitchen.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.recipes)&&Array.isArray(d.spots))kitchen={recipes:d.recipes.filter(r=>r&&r.title&&Array.isArray(r.ingredients)&&Array.isArray(r.steps)),spots:d.spots.filter(g=>g&&Array.isArray(g.places))}}).catch(()=>{});
+$('#dBody').addEventListener('click',e=>{const b=e.target.closest('button[data-rc]');if(!b||!item)return;recSel=+b.dataset.rc;const sec=$('#dBody .w');sec.innerHTML=W.recipes(item.userData.c.widgets[item.userData.wi]);
+ const rc=sec.querySelector('.rc');if(rc&&rc.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)rc.animate([{opacity:0,transform:'translateY(6px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})});
 fromHash();$('#load').remove();frame();
 })();
 </script>
