@@ -2056,7 +2056,7 @@ const KV={
   if(!G)return ksBar('spots')+W.list(w)+'<p class="kp-note">Sample spots. Real places from Google Maps appear here when I search.</p>';
   return ksBar('spots')+`<div class="kp-spots">${G.map(g=>`<section><h4>${esc(g.asked)}${g._live&&kpass?`<button class="ks-x" data-kx="spots" data-id="${esc(g.id)}">Remove</button>`:''}</h4><ul class="spots">${g.places.map(p=>`<li><div><strong>${esc(p.name)}</strong><span>${[p.kind,p.price].filter(Boolean).map(esc).join(' · ')}</span><small>${esc(p.address)}</small></div>
    <div class="sp-r">${p.rating!=null?`<b>${(+p.rating).toFixed(1)}</b><em>${p.reviews!=null?`${(+p.reviews).toLocaleString('en-US')} reviews`:''}</em>`:''}${/^https:\/\/(maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)/.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Map</a>`:''}</div></li>`).join('')}</ul></section>`).join('')}</div>`}}};
-let album=null,aLive=[],aYear='all',aIdx=null,aBusy=false,aMsg='',aCol='travel',wallPick={photo:[],art:[]},aPick=null;const wallHooks=[];
+let album=null,aLive=[],aYear='all',aIdx=null,aBusy=false,aMsg='',aCol='travel',wallPick={photo:[],art:[],travel:[]},aPick=null;const wallHooks=[];
 const colOf=p=>['photo','art'].includes(p.col)?p.col:'travel';
 fetch('data/photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.photos)){album=d.photos.filter(p=>p&&/^album\/[\w\/-]+\.webp$/.test(p.src)&&/^album\/[\w\/-]+\.webp$/.test(p.thumb)&&/^\d{4}$/.test(p.year)&&p.place);wallHooks.forEach(f=>f())}}).catch(()=>{});
 const SAMPLE=(rows)=>rows.map(([year,place,caption,a,b],i)=>({id:'s'+i,year,place,caption,a,b}));
