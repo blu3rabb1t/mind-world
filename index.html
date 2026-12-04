@@ -1023,10 +1023,10 @@ const VIBES={
  bedroom:{wall:'#544760',floor:'#9a8c9c',floorMap:TX.carpet,fr:1,trim:'#2a2430',light:'#ffc6a8',li:.8,curtain:'#9a8aa0',rug:['#6a5a70','#d9c0d4'],chair:'#8a7a90',art:'pastel'},
  art:{wall:'#e6e1d8',floor:'#c4beb4',floorMap:TX.concrete,fr:.55,trim:'#d6d0c4',light:'#fff6ea',li:1.05,curtain:'#efe8dc',rug:['#2a2a2a','#d4cc9a'],chair:'#2a2a2a',art:'photo'}};
 for(const v of Object.values(VIBES))v.PT=artSet(v.art);
-function bulbs(g,pts,len=1.6){for(const[x,z,l]of pts){const L2=l||len;add(g,new T.CylinderGeometry(.008,.008,L2,4),blackM,x,WH-L2/2,z).castShadow=false;add(g,new T.CylinderGeometry(.05,.05,.1,8),brass,x,WH-L2-.02,z).castShadow=false;add(g,new T.SphereGeometry(.1,12,10),warm,x,WH-L2-.13,z).castShadow=false}}
+function bulbs(g,pts,len=1.6){pts.forEach(([x,z,l],k)=>{const o=LIGHTS.glass(k%4,(l||len)/1.3);o.position.set(x,WH,z);o.scale.setScalar(1.3);g.add(o)})}
 function vibeExtras(g,c,hw,hd){const id=c.id;
  if(id==='school'){shelfDeco(g,-hw+.02,3.7,0,Math.PI/2);const bl=new T.Group();bl.position.set(-hw+1.2,0,hd-1.5);g.add(bl);add(bl,RB(1.4,.08,.8),walnut,0,1.0,0);for(const x of[-.6,.6])add(bl,RB(.06,1,.7),walnut,x,.5,0);
-  add(bl,new T.CylinderGeometry(.02,.02,.4,6),brass,.3,1.24,0);add(bl,new T.CylinderGeometry(.06,.18,.12,16,1,true),m('#2e5a3e',{metalness:.3,roughness:.3,side:T.DoubleSide}),.3,1.46,0).rotation.z=Math.PI/2;add(bl,new T.SphereGeometry(.04,8,6),warm,.3,1.42,0);bookStack(bl,-.3,0)}
+  {const tl=LIGHTS.tripod();tl.scale.setScalar(.8);tl.position.set(.32,1.04,0);bl.add(tl)}bookStack(bl,-.3,0)}
  
  if(id==='spotify'){/* a warm, green listening room: plants everywhere, records everywhere */
   const n=new T.Group();n.position.set(-hw+.25,4.3,-3.2);n.rotation.y=Math.PI/2;g.add(n);const amber=m('#ffc68a',{emissive:'#ffa858',emissiveIntensity:1.4});
@@ -1063,9 +1063,7 @@ function vibeExtras(g,c,hw,hd){const id=c.id;
    const pol=k%3===1,w=pol?.42:.56,h=pol?.5:.38;add(card,RB(w,h,.01),m('#f6f1e8'),0,-h/2-.04,0);add(card,RB(w-.08,pol?h-.16:h-.08,.012),m(pc[k],{roughness:.6}),0,pol?-h/2:-h/2-.04,0).castShadow=false;add(card,RB(.04,.1,.03),oak,0,-.02,.01)}
   const ln=add(g,new T.CylinderGeometry(.006,.006,9.4,4),m('#b59b77'),0,4.62,-hd+.3);ln.rotation.z=Math.PI/2;ln.castShadow=false;
   /* paper lanterns */
-  const lc=['#e7a575','#f2d6a2','#d98b6a','#f2d6a2'];[[-3.2,-2.4,1.3],[3.4,-1.2,1.6],[-1.4,3.6,1.5],[2.4,4.2,1.2]].forEach(([x,z,l],k)=>{const lg=new T.Group();lg.position.set(x,WH-l,z);g.add(lg);add(lg,new T.CylinderGeometry(.006,.006,l,4),blackM,0,l/2,0).castShadow=false;
-   const b=add(lg,new T.SphereGeometry(.34,20,14),m(lc[k],{emissive:lc[k],emissiveIntensity:.55,roughness:.9}),0,-.3,0);b.scale.set(1,1.15,1);b.castShadow=false;for(const y of[-.66,.06])add(lg,new T.CylinderGeometry(.12,.12,.05,14),blackM,0,y,0).castShadow=false;
-   for(let r=0;r<4;r++)add(lg,new T.TorusGeometry(.33*Math.cos((r-1.5)*.42),.006,4,24),m('#8a5a3a'),0,-.3+Math.sin((r-1.5)*.42)*.38,0).rotation.x=Math.PI/2});
+  [[-3.2,-2.4,1.3],[3.4,-1.2,1.6],[-1.4,3.6,1.5],[2.4,4.2,1.2]].forEach(([x,z,l],k)=>{const o=LIGHTS.glass([0,3,1,2][k],Math.max(.4,(l-.4)/1.35));o.position.set(x,WH,z);o.scale.setScalar(1.35);g.add(o)});
   const lt=new T.PointLight(0xffb070,.55,11,2);lt.position.set(0,WH-2,1);g.add(lt);
   /* vintage suitcase tower with stickers */
   const st=new T.Group();st.position.set(-3.2,0,hd-1);st.rotation.y=.15;g.add(st);solid.push(st);let yy=0;
@@ -1085,7 +1083,7 @@ function vibeExtras(g,c,hw,hd){const id=c.id;
   add(g,RB(1.4,.03,.7),fab('#d9883f'),-2.6,.04,3.2).rotation.y=.3}
  if(id==='climbing'){bulbs(g,[[-3,-3,1.6],[-1,0,2],[2,2.5,1.7],[3.5,-2,2.1]]);hangPlant(g,-hw+1.2,WH,hd-1.5,1.5,'bowl')}
  if(id==='bedroom'){for(let i=0;i<14;i++){const u=i/13;add(g,new T.SphereGeometry(.06,8,6),fairy,-hw+.3+.05,WH-.6-Math.sin(u*Math.PI*3)**2*.35,-2.6+u*5.2).castShadow=false}}
- if(id==='art'){add(g,RB(.08,.08,6),blackM,-hw+1.2,WH-.3,-2.3);for(let k=0;k<4;k++){const sp=add(g,new T.ConeGeometry(.12,.3,14,1,true),blackM,-hw+1.0,WH-.55,-4.5+k*1.5);sp.rotation.z=-1.1;add(g,new T.SphereGeometry(.06,8,6),warm,-hw+.88,WH-.62,-4.5+k*1.5).castShadow=false}const sl=new T.SpotLight(0xfff2e0,.6,10,.6,.6,2);sl.position.set(-hw+1.2,WH-.4,-2.3);sl.target.position.set(-hw,2.8,-2.3);g.add(sl,sl.target)}}
+ if(id==='art'){{const tr=LIGHTS.track(6,4,true,.8);tr.scale.setScalar(1.25);tr.position.set(-hw+1.2,WH,-2.3);tr.rotation.y=Math.PI/2;g.add(tr)}const sl=new T.SpotLight(0xfff2e0,.6,10,.6,.6,2);sl.position.set(-hw+1.2,WH-.4,-2.3);sl.target.position.set(-hw,2.8,-2.3);g.add(sl,sl.target)}}
 
 let wallN=0;function wall(g,x1,z1,x2,z2,col,neon,y0=0,h=WH,isSolid=true){const j=(wallN++*.6180339887)%1,t=.4+j*.03,w=Math.abs(x2-x1)||t,d=Math.abs(z2-z1)||t;h+=j*.04;/* tiny height steps so overlapping wall tops never share a plane (no flicker where walls meet) */
  const mat=new T.MeshStandardMaterial({color:col,map:(VB&&VB.wallMap)||TX.wall,roughness:.92,transparent:true}),nm=new T.MeshStandardMaterial({color:(VB&&VB.trim)||'#24211e',roughness:.5,transparent:true});
@@ -1298,6 +1296,71 @@ const PLANTS=(T=>{
   mk(new T.CircleGeometry(k.hoop?.2:.26,20).rotateX(-Math.PI/2),'soil',0,potY-.01,0,false);
   const crown=new T.Group();crown.position.y=potY;g.add(crown);for(const[key,geo]of Object.entries(c.fol)){const o=new T.Mesh(geo,mat[key]);o.castShadow=true;crown.add(o)}g.userData.crown=crown;return g}
  return{build,buildHanging,kinds:Object.keys(K),hanging:Object.keys(HK),mat}})(THREE);
+/* light fixtures built from the reference pictures: mushroom and glass-globe table lamps, wooden tripod lamps,
+   arc floor lamps, wooden slat / lattice ceiling lights, track spotlights, brass tube pendants, a wavy globe bar
+   and black-and-smoked-glass pendants. Every builder returns a Group whose origin is where it sits or hangs from. */
+const LIGHTS=(T=>{
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5},o||{}));
+ const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+ const terr=tex(128,128,(x,w,h)=>{x.fillStyle='#ece6dc';x.fillRect(0,0,w,h);let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<260;i++){x.fillStyle=['#8a8a88','#c9b9a3','#5f5f5f','#b07a5a'][i%4];x.beginPath();x.arc(r()*w,r()*h,.6+r()*1.6,0,7);x.fill()}});
+ const mat={black:M('#1e1e20',{roughness:.45,metalness:.3}),blackGloss:M('#1a1a1c',{roughness:.15,metalness:.5}),white:M('#f3efe8',{roughness:.35}),
+  brass:M('#c9a25a',{roughness:.3,metalness:.85}),wood:M('#b07850',{roughness:.6}),woodDark:M('#5a5552',{roughness:.6}),oak:M('#d9b07c',{roughness:.55}),
+  terrazzo:M('#ffffff',{map:(terr.repeat.set(3,1),terr),roughness:.5}),linen:M('#f2ede4',{roughness:.95,side:T.DoubleSide,emissive:'#ffd9a8',emissiveIntensity:.45}),
+  linenDark:M('#5b5753',{roughness:.95,side:T.DoubleSide,emissive:'#3a2a1a',emissiveIntensity:.2}),
+  opal:M('#fff4e2',{roughness:.25,emissive:'#ffdcae',emissiveIntensity:.85,side:T.DoubleSide}),
+  amberGlass:M('#f2d9b0',{roughness:.1,transparent:true,opacity:.75,emissive:'#ffcf94',emissiveIntensity:.7}),
+  smoke:M('#8c7d84',{roughness:.05,metalness:.1,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide}),
+  glow:M('#ffe2b8',{emissive:'#ffc27a',emissiveIntensity:1.3}),filament:M('#ffb45a',{emissive:'#ff9a3a',emissiveIntensity:1.6}),
+  burgundy:M('#7a2a2a',{roughness:.4}),grip:M('#b8762e',{roughness:.5}),
+  slatGlow:M('#fff1da',{emissive:'#ffd59a',emissiveIntensity:.9,roughness:.4})};
+ const EM=new Set(['glow','filament','opal','slatGlow','amberGlass','smoke']);
+ const add=(g,geo,m,x,y,z,sh)=>{const o=new T.Mesh(geo,mat[m]||m);o.position.set(x||0,y||0,z||0);o.castShadow=sh!==false&&!EM.has(m);o.receiveShadow=true;g.add(o);return o};
+ const lathe=(pts,seg)=>new T.LatheGeometry(pts.map(([x,y])=>new T.Vector2(x,y)),seg||28);
+ const cyl=(rt,rb,h,s)=>new T.CylinderGeometry(rt,rb,h,s||20);
+ const rod=(g,a,b,r,m)=>{const d=new T.Vector3().subVectors(b,a),o=add(g,cyl(r,r,d.length(),8),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o};
+ const V=(x,y,z)=>new T.Vector3(x,y,z);
+ /* table lamps, ~1 tall: mushroom (white dome on terrazzo-banded black cone) and glass globe on brass */
+ function mushroom(){const g=new T.Group();add(g,lathe([[0,0],[.2,0],[.2,.02],[.155,.3],[0,.3]]),'black');add(g,cyl(.075,.155,.32,24),'terrazzo',0,.46,0);
+  add(g,cyl(.1,.1,.015,20),'black',0,.63,0);add(g,cyl(.022,.022,.2,8),'black',0,.72,0);add(g,new T.SphereGeometry(.42,32,12,0,Math.PI*2,0,Math.PI/2),'opal',0,.8,0).castShadow=false;add(g,new T.CircleGeometry(.4,24).rotateX(Math.PI/2),'glow',0,.805,0);return g}
+ function globe(){const g=new T.Group();add(g,lathe([[0,0],[.24,0],[.25,.02],[.2,.05],[.05,.07],[0,.07]]),'brass');add(g,cyl(.016,.016,.62,8),'brass',0,.38,0);add(g,cyl(.08,.08,.03,16),'brass',0,.66,0);
+  const s=add(g,new T.SphereGeometry(.3,28,16),'amberGlass',0,.82,0);s.scale.set(1,.55,1);s.castShadow=false;add(g,cyl(.012,.012,.08,6),'brass',0,1,0);return g}
+ /* wooden tripod table lamp with a drum shade */
+ function tripod(dark){const g=new T.Group(),wm=dark?'woodDark':'wood',h=.62;
+  for(let k=0;k<3;k++){const a=k*2.094+.5,o=add(g,new T.BoxGeometry(.05,h,.05),wm,Math.sin(a)*.17,h/2,Math.cos(a)*.17);o.rotation.set(-Math.cos(a)*.28,0,Math.sin(a)*.28);
+   const br=add(g,new T.BoxGeometry(.04,.04,.14),wm,Math.sin(a)*.09,h*.62,Math.cos(a)*.09);br.rotation.y=a}
+  add(g,new T.BoxGeometry(.06,.3,.06),wm,0,h+.02,0);add(g,new T.CylinderGeometry(.25,.3,.36,32,1,true),dark?'linenDark':'linen',0,h+.3,0);add(g,new T.SphereGeometry(.05,8,6),'glow',0,h+.22,0);return g}
+ /* arc floor lamp: round base, arched rod with a grip, dome shade; reaches `reach` forward (+z) */
+ function arc(wide,reach){const g=new T.Group(),R=reach||1.6,H=wide?4.6:4.2;add(g,cyl(.32,.34,.07,28),'black',0,.035,0);
+  const cur=new T.QuadraticBezierCurve3(V(0,.07,0),V(0,H+.9,-.2),V(0,H,R));add(g,new T.TubeGeometry(cur,40,.025,8,false),'black');
+  add(g,cyl(.034,.034,.32,10),'grip',0,1.2,0);const p=cur.getPoint(1),sh=new T.Group();sh.position.copy(p);g.add(sh);
+  if(wide){add(sh,new T.SphereGeometry(.5,32,10,0,Math.PI*2,0,Math.PI/2.6),'blackGloss',0,-.18,0).scale.set(1,.55,1);add(sh,new T.CircleGeometry(.3,24).rotateX(Math.PI/2),'glow',0,-.2,0)}
+  else{add(sh,lathe([[.02,0],[.12,-.02],[.25,-.2],[.3,-.42],[.29,-.43]]),'blackGloss');add(sh,new T.CircleGeometry(.26,24).rotateX(Math.PI/2),'glow',0,-.38,0)}
+  g.userData.bulb=p.clone().add(V(0,-.35,0));return g}
+ /* flush ceiling light, hung from origin: slatted drum, lattice drum or square slat box around a glowing diffuser */
+ function ceiling(kind){const g=new T.Group(),D=.18;add(g,cyl(.06,.06,.16,8),'brass',0,-.08,0);
+  if(kind==='square'){add(g,new T.BoxGeometry(1.3,.06,1.3),'oak',0,-.19,0);add(g,new T.BoxGeometry(1.05,.04,1.05),'slatGlow',0,-.45,0);
+   for(const s of[0,1])for(let i=0;i<14;i++){const t=-.6+i*.0925;for(const e of[-1,1]){const b=add(g,new T.BoxGeometry(s?.03:.06,.3,s?.06:.03),'oak',s?e*.62:t,-.36,s?t:e*.62);b.rotation[s?'z':'x']=e*.15}}}
+  else{const R=.62;add(g,cyl(R*.98,R*.98,.04,40),'oak',0,-.2,0);add(g,cyl(R*.88,R*.88,.05,40),'slatGlow',0,-.5,0);add(g,cyl(.08,.08,.03,16),'brass',0,-.53,0);
+   if(kind==='lattice'){add(g,cyl(R*.94,R*.94,.3,40,1,true),'slatGlow',0,-.36,0);for(const d of[-1,1])for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const b=add(g,new T.BoxGeometry(.025,.42,.02),'oak',Math.sin(a)*R,-.36,Math.cos(a)*R);b.rotation.set(0,a,d*.75)}}
+   else for(let i=0;i<26;i++){const a=i/26*Math.PI*2,b=add(g,new T.BoxGeometry(.11,.36,.025),'oak',Math.sin(a)*R,-.36,Math.cos(a)*R);b.rotation.set(0,a,0);b.rotation.x=.12}
+   add(g,new T.TorusGeometry(R,.015,6,40).rotateX(Math.PI/2),'oak',0,-.54,0)}return g}
+ /* track light: rail along x with n adjustable spots aimed down and toward -z (a wall) */
+ function track(len,n,black,aim){const g=new T.Group(),bm=black?'black':'white';add(g,new T.BoxGeometry(len,.07,.09),bm,0,-.035,0);
+  for(let i=0;i<n;i++){const x=-len/2+len*(i+.5)/n,h=new T.Group();h.position.set(x,-.07,0);g.add(h);add(h,new T.BoxGeometry(.09,.1,.07),bm,0,-.05,0);add(h,cyl(.02,.02,.12,8),bm,0,-.14,0);
+   const sp=new T.Group();sp.position.y=-.2;sp.rotation.x=-(aim??.7);h.add(sp);add(sp,cyl(.085,.085,.26,20),bm,0,-.06,0);add(sp,cyl(.07,.07,.02,18),'black',0,-.19,0).castShadow=false;add(sp,new T.CircleGeometry(.055,16).rotateX(Math.PI/2),'glow',0,-.2,0)}return g}
+ /* brass tube pendants: n slim tubes on cords, glowing tips, staggered heights */
+ function tubes(n,drop){const g=new T.Group();add(g,cyl(.16,.16,.04,24),'brass',0,-.02,0);
+  for(let i=0;i<n;i++){const a=i*2.4,r=i?.11:0,x=Math.sin(a)*r,z=Math.cos(a)*r,l=drop*(.55+((i*37)%10)/22);add(g,cyl(.005,.005,l,4),'black',x,-l/2,z,false);add(g,cyl(.035,.035,.7,12),'brass',x,-l-.35,z);add(g,cyl(.03,.03,.28,12),'glow',x,-l-.84,z)}return g}
+ /* wavy bar: burgundy rod in waves with opal globes resting in each trough, hung from a canopy on two rods */
+ function wavy(n,drop){const g=new T.Group(),W=n*.5;add(g,new T.BoxGeometry(W*.75,.05,.12),'burgundy',0,-.025,0);for(const s of[-1,1])add(g,cyl(.012,.012,drop,6),'burgundy',s*W*.3,-drop/2,0);
+  const pts=[];for(let i=0;i<=n*16;i++){const t=i/(n*16);pts.push(V(-W/2+t*W,-drop-.12*Math.cos(t*n*Math.PI*2),0))}add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),n*24,.035,8,false),'burgundy');
+  for(let i=0;i<n;i++)add(g,new T.SphereGeometry(.14,18,12),'opal',-W/2+W*(i+.5)/n,-drop-.04,0).castShadow=false;return g}
+ /* black cap + smoked glass pendant with a glowing filament; kind 0 globe, 1 tall cylinder, 2 cylinder with ring, 3 wide drum */
+ function glass(kind,drop){const g=new T.Group(),P=new T.Group();P.position.y=-drop;g.add(P);add(g,cyl(.05,.05,.03,12),'black',0,-.015,0);add(g,cyl(.005,.005,drop,4),'black',0,-drop/2,0,false);
+  const cap=[[[.02,0],[.1,-.03],[.17,-.13],[.2,-.2]],[[.02,0],[.08,-.04],[.1,-.12]],[[.02,0],[.1,-.05],[.16,-.14],[.17,-.2]],[[.02,0],[.12,-.03],[.26,-.08],[.28,-.18]]][kind];add(P,lathe(cap),'black');
+  const gl=[Array.from({length:12},(_,i)=>{const f=.73+i/11*(Math.PI-.88);return[.3*Math.sin(f),-.426+.3*Math.cos(f)]}),[[.1,-.12],[.1,-.62],[.09,-.64]],[[.17,-.2],[.17,-.5],[.12,-.52],[.13,-.62]],[[.28,-.18],[.29,-.38],[.26,-.42],[.2,-.43]]][kind];
+  add(P,lathe(gl),'smoke').castShadow=false;const fy=[-.42,-.36,-.38,-.3][kind];add(P,cyl(.02,.02,.06,8),'brass',0,fy+.12,0);const f=add(P,new T.SphereGeometry(.06,12,10),'filament',0,fy,0);f.scale.set(1,1.5,1);f.castShadow=false;return g}
+ return{mushroom,globe,tripod,arc,ceiling,track,tubes,wavy,glass,mat}})(THREE);
 const P={
  desk(g,c){add(g,new T.BoxGeometry(3.2,.14,1.4),wood,0,1.5,.8);for(const x of[-1.45,1.45])for(const z of[.2,1.4])add(g,new T.BoxGeometry(.12,1.5,.12),wood2,x,.75,z);
   add(g,new T.BoxGeometry(1.2,.06,.8),m('#e9e4f0'),-.3,1.6,.85);add(g,new T.BoxGeometry(1.2,.8,.05),lit(c.color),-.3,2,.43).rotation.x=-.15;
@@ -1411,11 +1474,10 @@ function winWall(g,a,b,z,col,neon){const cx=(a+b)/2,ln=b-a,fm=new T.MeshStandard
 const art=(g,x,y,z,r,i,w=.9,h=1.2)=>{const a=new T.Group();a.position.set(x,y,z);a.rotation.y=r;g.add(a);add(a,RB(w+.16,h+.16,.05),i%3?blackM:oak,0,0,.03).castShadow=false;
  add(a,new T.PlaneGeometry(w,h),paper,0,0,.058).castShadow=false;const PS=(VB&&VB.PT)||PT,t=PS[i%PS.length];add(a,new T.PlaneGeometry(w*.74,h*.74),new T.MeshStandardMaterial({map:t,roughness:.8}),0,0,.06).castShadow=false};
 /* floor lamp: tripod oak legs, linen drum shade that glows */
-function lamp(g,x,z){const l=new T.Group();l.position.set(x,0,z);g.add(l);for(let k=0;k<3;k++){const a=k*2.094,leg=add(l,new T.CylinderGeometry(.03,.035,3.2,8),oak,Math.sin(a)*.32,1.55,Math.cos(a)*.32);leg.rotation.set(Math.cos(a)*.2,0,-Math.sin(a)*.2)}
- add(l,new T.CylinderGeometry(.46,.5,.6,28,1,true),new T.MeshStandardMaterial({color:'#f4ead8',map:TX.fabric,emissive:'#ffd59a',emissiveIntensity:.75,side:T.DoubleSide,roughness:1}),0,3.35,0);
- add(l,new T.SphereGeometry(.12,12,8),warm,0,3.25,0);const pl=new T.PointLight(0xffc58a,.55,9,2);pl.position.set(0,3.1,0);l.add(pl);solid.push(l)}
+function lamp(g,x,z,wide,dark){const l=LIGHTS.arc(!!wide,1.5);l.position.set(x,0,z);l.rotation.y=Math.atan2(-x,-z);g.add(l);solid.push(l);if(dark)return l;
+ const b=l.userData.bulb,pl=new T.PointLight(0xffc58a,.55,9,2);pl.position.copy(b);l.add(pl);return l}
 /* a slim warm LED floor bar replaces the old neon tubes */
-const tube=(g,x,z)=>{add(g,new T.CylinderGeometry(.12,.14,.06,16),blackM,x,.03,z);add(g,new T.BoxGeometry(.05,4.6,.05),blackM,x,2.35,z);add(g,new T.BoxGeometry(.03,4.4,.06),warm,x,2.35,z+.03).castShadow=false};
+const tube=(g,x,z)=>{const l=LIGHTS.arc(true,1.6);l.position.set(x,0,z);l.rotation.y=Math.atan2(-x,-z);g.add(l);solid.push(l);return l};
 /* books: covers with paper edges */
 const BOOK=['#5b6b73','#c8b89a','#8b5e4a','#3f4a3c','#d9cbb5','#7d6b8f','#a8553f','#2f3b4c','#e2d6c0'];
 function book(g,x,y,z,w,h,d,i,ry=0,rz=0){const b=new T.Group();b.position.set(x,y,z);b.rotation.set(0,ry,rz);g.add(b);const cm=m(BOOK[i%BOOK.length],{map:TX.fabric,roughness:.8});
@@ -1444,7 +1506,7 @@ function beanbag(g,x,z,col,ry){const c=new T.Group();c.position.set(x,0,z);c.rot
  for(const s of[-1,1])add(c,RB(.2,.42,1.3),f,s*.72,.82,0);add(c,RB(.6,.42,.18),fab('#b9ab98'),.25,1.05,-.4).rotation.set(-.2,.2,0);
  throwBlanket(c,-.15,.9,.05,.9,'#9c8a73').rotation.y=.08;return c}
 function sideTable(g,x,z,items=true){const t=new T.Group();t.position.set(x,0,z);g.add(t);solid.push(t);add(t,new T.CylinderGeometry(.42,.42,.05,28),stone,0,1.0,0);add(t,new T.CylinderGeometry(.04,.04,.98,8),blackM,0,.5,0);add(t,new T.CylinderGeometry(.28,.3,.04,20),blackM,0,.02,0);
- if(items){mug(t,.15,1.03,.1);book(t,-.12,1.06,-.05,.42,.06,.55,3,.4);add(t,new T.CylinderGeometry(.07,.06,.12,12),glassC,-.2,1.09,.2)}return t}
+ if(items){mug(t,.2,1.03,.18);const gl=LIGHTS.globe();gl.scale.setScalar(.7);gl.position.set(-.08,1.025,-.08);t.add(gl)}return t}
 function mug(g,x,y,z,col='#e9e2d6'){const mm=m(col,{roughness:.35});add(g,new T.CylinderGeometry(.075,.068,.17,16),mm,x,y+.085,z).castShadow=false;add(g,new T.TorusGeometry(.045,.014,6,12),mm,x+.085,y+.09,z).castShadow=false;add(g,new T.CircleGeometry(.066,14),m('#4a2f22'),x,y+.16,z).rotation.x=-Math.PI/2}
 function bookStack(g,x,z){for(let i=0;i<4;i++)book(g,x+(rnd()-.5)*.06,.04+i*.085,z,.5-i*.04,.08,.68-i*.04,i*2+1,(rnd()-.5)*.5)}
 function laptop(g,x,y,z,ry){const l=new T.Group();l.position.set(x,y,z);l.rotation.y=ry;g.add(l);const al=m('#b9bcc2',{roughness:.3,metalness:.7});add(l,RB(.62,.025,.42),al,0,.012,0);
@@ -1508,14 +1570,14 @@ function kitchenDecor(g,c,hw,hd){const x0=-hw+.5,zc=-2.45,len=8.5;
  for(const z of[-1.2,0,1.2])stool(isl,1.35,z);fruitBowl(isl,0,1.14,-.9);add(isl,RB(.55,.04,.35),oak,.05,1.16,.5);add(isl,new T.CylinderGeometry(.09,.1,.14,12),m('#c9a46a',{roughness:.6}),.05,1.24,.5).scale.set(2.2,1,1);
  add(isl,new T.CylinderGeometry(.06,.08,.3,12),glassC,-.2,1.29,1.3);for(let k=0;k<5;k++){const st=add(isl,new T.CylinderGeometry(.006,.006,.5,4),m('#5d7a4e'),-.2+(k-2)*.02,1.6,1.3);st.rotation.z=(k-2)*.15;add(st,new T.SphereGeometry(.05,8,6),m(['#e8b0a0','#f2e0c0','#d98b8b'][k%3]),0,.26,0)}
  mug(isl,.4,1.14,1.5,'#3e3c3a');
- for(const z of[-1.3,0,1.3]){add(isl,new T.CylinderGeometry(.006,.006,2.3,4),blackM,0,4.85,z).castShadow=false;add(isl,new T.SphereGeometry(.24,20,10,0,Math.PI*2,0,Math.PI/2),brass,0,3.6,z).castShadow=false;add(isl,new T.SphereGeometry(.09,10,8),warm,0,3.58,z).castShadow=false}
+ {const wv=LIGHTS.wavy(5,2.1);wv.scale.setScalar(1.3);wv.position.set(0,WH,0);wv.rotation.y=Math.PI/2;isl.add(wv)}
  const pl=new T.PointLight(0xffc58a,.6,9,2);pl.position.set(0,3.2,0);isl.add(pl);
  blob(g,hw-.9,-hd+.9,0,.9);blob(g,hw-1,hd-1,0,.8);art(g,hw-.22,3.6,.5,-Math.PI/2,7,.7,.9);
  /* breakfast nook in the extra space: a round table for two, an open shelf of plates and jars, a herb pot */
  const nk=new T.Group();nk.position.set(2.4,0,-4.3);g.add(nk);solid.push(nk);rug(nk,0,0,3,3,4);add(nk,new T.CylinderGeometry(.75,.75,.07,32),oak,0,1.0,0);add(nk,new T.CylinderGeometry(.06,.08,.96,12),blackM,0,.5,0);add(nk,new T.CylinderGeometry(.35,.4,.04,20),blackM,0,.02,0);
  for(const a of[.5,Math.PI+.5]){const ch=new T.Group();ch.position.set(Math.cos(a)*1.05,0,Math.sin(a)*1.05);ch.rotation.y=-a-Math.PI/2;nk.add(ch);add(ch,RB(.55,.06,.52),oak,0,.6,0);add(ch,RB(.55,.6,.05),oak,0,.95,-.25).rotation.x=-.08;for(const[lx,lz]of[[-.23,-.22],[.23,-.22],[-.23,.22],[.23,.22]])add(ch,new T.CylinderGeometry(.022,.02,.6,6),blackM,lx,.3,lz)}
  mug(nk,-.25,1.03,.1,'#9a5b45');mug(nk,.3,1.03,-.15);add(nk,new T.CylinderGeometry(.22,.22,.02,24),ceramic,.05,1.05,.25);for(let k=0;k<3;k++)add(nk,new T.SphereGeometry(.07,10,8),m(['#d9883f','#c9b24a','#a8443a'][k]),-.05+k*.1,1.1,.25);
- add(nk,new T.CylinderGeometry(.008,.008,2.6,4),blackM,0,5.1,0).castShadow=false;add(nk,new T.SphereGeometry(.3,20,10,0,Math.PI*2,0,Math.PI/2),m('#c98a5a',{roughness:.5}),0,3.75,0).castShadow=false;add(nk,new T.SphereGeometry(.1,10,8),warm,0,3.72,0).castShadow=false;
+ {const gp=LIGHTS.glass(3,1.75);gp.scale.setScalar(1.4);gp.position.set(0,WH,0);nk.add(gp)}
  for(const y of[2.6,3.4]){add(g,RB(2.6,.06,.4),oak,2.6,y,-hd+.25);for(let k=0;k<6;k++){const x=1.6+k*.4;if(k%2)add(g,new T.CylinderGeometry(.09,.09,.24,12),k%4===1?glassC:ceramic,x,y+.15,-hd+.25);else add(g,RB(.3,.3,.04),ceramic,x,y+.18,-hd+.32).rotation.x=-.2}}
  mini(g,4.2,2.63,-hd+.25,.8,'cube');
  blob(g,hw-.9,hd-3.6,0,1)}
@@ -1536,7 +1598,7 @@ function bedroomDecor(g,c,hw,hd){rug(g,-2.8,0,5.6,6.4,3);
  for(const z of[-.8,.8]){const p=add(b,RB(.35,.62,1.25),m('#f1ece4',{map:TX.fabric}),.75,1.28,z);p.rotation.z=-.3}add(b,RB(.25,.45,.9),fab('#9a5b45'),1.05,1.18,-.35).rotation.z=-.35;add(b,RB(.25,.42,.85),fab('#6f7a68'),1.1,1.16,.45).rotation.z=-.3;
  plushBear(b,1.5,1.0,.95,.55,'#a07a5a',Math.PI/2+.4);hoodieOn(b,3.3,1.12,-.9,1.1);laptop(b,2.6,1.1,.7,Math.PI/2+.3);
  for(const z of[-2.4,2.4]){add(b,RB(.95,.95,.95),walnut,.55,.48,z);add(b,RB(.03,.04,.35),brass,1.04,.7,z).castShadow=false}
- add(b,new T.SphereGeometry(.18,16,12),ceramic,.5,1.13,-2.4);add(b,new T.CylinderGeometry(.24,.28,.36,24,1,true),new T.MeshStandardMaterial({color:'#efe4d0',map:TX.fabric,emissive:'#ffcf8f',emissiveIntensity:.8,side:T.DoubleSide}),.5,1.5,-2.4);
+ {const ml=LIGHTS.mushroom();ml.scale.setScalar(.85);ml.position.set(.5,.95,-2.4);b.add(ml)}
  const lp=new T.PointLight(0xffc58a,.55,7,2);lp.position.set(.6,1.6,-2.4);b.add(lp);book(b,.6,1.0,2.25,.4,.06,.55,5,.3);add(b,new T.CylinderGeometry(.06,.05,.16,12),glassC,.35,1.03,2.6);add(b,RB(.08,.01,.16),blackM,.75,.96,2.6).castShadow=false;
  add(b,new T.SphereGeometry(.18,16,12),ceramic,.5,1.13,2.4).scale.set(1,.8,1);
  sneakers(g,-.9,1.9,1.4);const bk=new T.Group();bk.position.set(hw-1.1,0,hd-1.2);g.add(bk);add(bk,new T.CylinderGeometry(.42,.36,.8,20,1,true),m('#b59b77',{map:TX.fabric,side:T.DoubleSide}),0,.4,0);for(let k=0;k<3;k++)add(bk,RB(.5,.12,.4),fab(['#8d8f94','#3e3c3a','#c9b9a6'][k]),(k-1)*.12,.7+k*.06,(k%2)*.1).rotation.set(.3*k,k,.2);
@@ -1604,6 +1666,7 @@ function artDecor(g,c,hw,hd){rug(g,.6,.2,5.6,5.6,2);
  /* framed pieces on the east wall: they show my newest uploads */
  for(const[z,y,w,h,lit=1]of[[2.3,3.1,1.2,1.5],[4.2,3.4,1.0,1.0],[4.2,2.0,1.0,.75],[.6,2.7,1.1,.85],[5.95,3.35,.8,1.0,0],[5.95,2.05,.8,.6,0]]){const fr=new T.Group();fr.position.set(hw-.25,y,z);fr.rotation.y=-Math.PI/2;g.add(fr);add(fr,RB(w+.16,h+.16,.06),blackM,0,0,.03);add(fr,new T.PlaneGeometry(w+.04,h+.04),paper,0,0,.064);const mt=new T.MeshStandardMaterial({map:PT[(z*3|0)%6],roughness:.8});add(fr,new T.PlaneGeometry(w-.08,h-.08),mt,0,0,.066);wallSlots.art.push({mt,w:w-.08,h:h-.08,orig:mt.map});
   if(lit){const sp=new T.SpotLight(0xfff0dc,.35,4,.5,.6,2);sp.position.set(hw-1.2,WH-.3,z);sp.target.position.set(hw,y,z);g.add(sp,sp.target)}}
+ {const tr=LIGHTS.track(5.6,4,false,.75);tr.scale.setScalar(1.2);tr.position.set(hw-1.2,WH,3.2);tr.rotation.y=-Math.PI/2;g.add(tr)}
  /* tripod with a camera, a softbox, frames leaning on the floor, a paint-splattered drop cloth */
  const tp=new T.Group();tp.position.set(-3.1,0,-1.4);tp.rotation.y=.8;g.add(tp);solid.push(tp);for(let k=0;k<3;k++){const lg=add(tp,new T.CylinderGeometry(.015,.02,1.6,6),blackM,Math.cos(k*2.1)*.22,.75,Math.sin(k*2.1)*.22);lg.rotation.set(Math.sin(k*2.1)*.28,0,-Math.cos(k*2.1)*.28)}
  add(tp,RB(.34,.24,.16),m('#1f1e1d',{roughness:.35}),0,1.68,0);add(tp,new T.CylinderGeometry(.08,.09,.16,16),m('#2a2827',{roughness:.2}),0,1.68,.15).rotation.x=Math.PI/2;add(tp,RB(.08,.05,.06),m('#b9bcc2',{metalness:.7,roughness:.3}),.1,1.82,0);
@@ -1658,11 +1721,8 @@ function sofa(g,x,z,ry,len,col){const s=new T.Group();s.position.set(x,0,z);s.ro
  const n=3,cw=(len-.72)/n;for(let i=0;i<n;i++){const cx=-len/2+.36+cw*(i+.5);add(s,RB(cw-.04,.26,1.5),f,cx,.59,.2);const b=add(s,RB(cw-.08,.78,.4),f,cx,1.05,-.5);b.rotation.x=-.14}
  [['#9a5b45',-len/2+.75,.3],['#6f7a68',-len/2+1.25,-.15],['#d8cdbd',len/2-.85,-.2],['#3e3c3a',len/2-1.35,.25]].forEach(([c,px,r])=>{const p=add(s,RB(.6,.55,.18),fab(c),px,1.05,-.2);p.rotation.set(-.3,r,r*.4)});
  throwBlanket(s,len/2-.6,1.02,-.25,1.1,'#a58f74').rotation.y=-.1;return s}
-function arcLamp(g,x,z,tx,tz){const l=new T.Group();l.position.set(x,0,z);g.add(l);solid.push(l);const dx=tx-x,dz=tz-z;
- add(l,new T.CylinderGeometry(.42,.42,.12,28),stone,0,.06,0);
- const cur=new T.QuadraticBezierCurve3(V(0,.1,0),V(0,6.4,0),V(dx,5.2,dz));add(l,new T.TubeGeometry(cur,40,.035,8,false),brass).castShadow=false;
- const sh=add(l,new T.SphereGeometry(.42,28,14,0,Math.PI*2,0,Math.PI/2),m('#2a2622',{roughness:.4,metalness:.6,side:T.DoubleSide}),dx,5.05,dz);
- add(l,new T.SphereGeometry(.13,12,8),warm,dx,4.88,dz).castShadow=false;const pl=new T.PointLight(0xffc58a,.7,12,2);pl.position.set(dx,4.5,dz);l.add(pl)}
+function arcLamp(g,x,z,tx,tz){const dx=tx-x,dz=tz-z,l=LIGHTS.arc(true,Math.hypot(dx,dz));l.scale.setScalar(1.1);l.position.set(x,0,z);l.rotation.y=Math.atan2(dx,dz);g.add(l);solid.push(l);
+ const pl=new T.PointLight(0xffc58a,.7,12,2);pl.position.copy(l.userData.bulb);l.add(pl)}
 const lc=new T.Group();lc.scale.setScalar(1.22);lc.position.z=-.6;hg.add(lc);
 rug(lc,0,-1,9.4,6.8,0);
 sofa(lc,0,2.3,Math.PI,6.6,'#4e4943');
@@ -1688,7 +1748,7 @@ cushion(lc,0,-5.8,'#6e5d4c');cushion(lc,-1.1,-6,'#8e8a82');
  add(d,new T.CylinderGeometry(.07,.08,.5,14),m('#2f3a2c',{roughness:.2,metalness:.2}),.5,1.32,-.1);add(d,new T.CylinderGeometry(.025,.025,.14,8),m('#2f3a2c',{roughness:.2}),.5,1.64,-.1);
  for(const[x,z]of[[.85,.25],[.2,.35]]){add(d,new T.CylinderGeometry(.05,.03,.18,12),glassC,x,1.16,z);add(d,new T.CylinderGeometry(.008,.008,.12,6),glassC,x,1.08,z)}
  book(d,1.3,1.1,.2,.5,.05,.66,6,.3);mug(d,-1.4,1.07,.4,'#9a5b45');
- for(const x of[-1.1,0,1.1]){add(d,new T.CylinderGeometry(.008,.008,2.6,4),blackM,x,5.2,0).castShadow=false;add(d,new T.SphereGeometry(.26,20,14),m('#f6ead6',{emissive:'#ffd59a',emissiveIntensity:.9,roughness:.2}),x,3.75,0).castShadow=false}
+ for(const x of[-1.1,0,1.1]){const tb=LIGHTS.tubes(4,1.1);tb.scale.setScalar(1.4);tb.position.set(x,6.5,0);d.add(tb)}
  const pl=new T.PointLight(0xffc58a,.6,10,2);pl.position.set(0,3.3,0);d.add(pl)}
 {const b=new T.Group();b.position.set(-4,0,10.9);b.rotation.y=0;hg.add(b);solid.push(b);for(const y of[.35,1.15])add(b,RB(1.6,.04,.8),glassC,0,y,0);
  for(const[x,z]of[[-.78,-.38],[.78,-.38],[-.78,.38],[.78,.38]])add(b,new T.CylinderGeometry(.025,.025,1.3,8),brass,x,.65,z);
@@ -1702,8 +1762,7 @@ blob(hg,-10.8,10.8,0,1.2);blob(hg,10.8,10.8,0,1.1);blob(hg,-10.8,-10.8);blob(hg,
 /* living room walls: an oak chair rail, sconces by the TV, a gallery above it, a shelf over the desk, a woven hanging and a round mirror */
 {const side=r=>{const s=new T.Group();s.rotation.y=r;hg.add(s);return s},N=side(0),W=side(Math.PI/2),E=side(-Math.PI/2),Z=-L+.22;
  for(const g of[N,W,E])for(const[a,b]of[[-L+.25,-8],[-4,4],[8,L-.25]]){add(g,RB(b-a,.09,.07),oak,(a+b)/2,2.1,-L+.24).castShadow=false;add(g,RB(b-a,.05,.04),oak,(a+b)/2,1.98,-L+.22).castShadow=false}
- const sconce=(g,x,y)=>{add(g,new T.CylinderGeometry(.11,.11,.04,16),brass,x,y,-L+.22).rotation.x=Math.PI/2;const arm=add(g,new T.CylinderGeometry(.02,.02,.42,6),brass,x,y+.12,-L+.38);arm.rotation.x=1.05;
-  add(g,new T.SphereGeometry(.17,16,12),m('#f6ead6',{emissive:'#ffd59a',emissiveIntensity:1,roughness:.2}),x,y+.3,-L+.55).castShadow=false};
+ const sconce=(g,x,y)=>{const tb=LIGHTS.tubes(1,(WH-y-1)/1.4);tb.scale.setScalar(1.4);tb.position.set(x,WH,-L+.7);g.add(tb)};
  sconce(N,-2.7,3.1);sconce(N,2.7,3.1);
  art(N,-1.35,4.35,-L+.2,0,2,.8,1);art(N,0,4.5,-L+.2,0,4,1.1,1.4);art(N,1.35,4.35,-L+.2,0,0,.8,1);
  shelfDeco(W,0,4.3,-L+.2,0);art(W,-2.4,3.6,-L+.2,0,5,.7,.9);art(W,2.4,3.6,-L+.2,0,1,.7,.9);
@@ -1721,6 +1780,19 @@ function sportsDecor(g,c){[[-8,'#e8c98a'],[0,'#d9874a'],[8,'#2f3f7a']].forEach((
  for(const[x,z,w,d]of[[0,-4.6,3.6,.08],[-1.8,-6.3,.08,3.4],[1.8,-6.3,.08,3.4]])add(g,new T.BoxGeometry(w,.02,d),ln,x,.05,z).castShadow=false;
  for(const x of[-4,4])wall(g,x,-c.depth/2,x,-2,'#8a7f74',c.color,0,1.4,true);
  [[-8,'#ffe27a'],[0,'#ff7a45'],[8,'#5cc8d4']].forEach(([x,col])=>add(g,new T.BoxGeometry(5,.12,.1),warm,x,WH-1.1,-c.depth/2+.25).castShadow=false)}
+/* more lights: a wooden ceiling light over a clear patch near the middle, an arc floor lamp in a free spot by a wall, and a glass pendant */
+let ceilN=0,pendN=0;
+function moreLights(g,c,hw,hd){g.updateMatrixWorld(true);const inv=new T.Matrix4().copy(g.matrixWorld).invert(),W=new Set(walls.map(w=>w.o)),P=new Set(picks),B=[];
+ for(const ch of g.children){if(W.has(ch))continue;const b=new T.Box3().setFromObject(ch);if(b.isEmpty())continue;b.applyMatrix4(inv);if(b.max.y<.15)continue;
+  if(b.max.x-b.min.x>c.w*.9&&b.max.z-b.min.z>c.depth*.9)continue;if(!P.has(ch)&&Math.min(b.max.x-b.min.x,b.max.z-b.min.z)<.3&&b.min.y<.2)continue;B.push({b,pad:P.has(ch)?.8:.25})}
+ const free=(x,z,r,low,high)=>!B.some(({b,pad})=>b.max.y>low&&b.min.y<high&&x>b.min.x-r-pad&&x<b.max.x+r+pad&&z>b.min.z-r-pad&&z<b.max.z+r+pad);
+ /* ceiling light: keep the top 1.8 clear */
+ for(const[x,z]of[[0,0],[0,-1.5],[1.5,0],[-1.5,0],[0,1.5],[2,-2],[-2,-2]]){if(!free(x,z,.9,WH-1.8,WH+1))continue;const cl=LIGHTS.ceiling(['slat','lattice','square'][ceilN++%3]);cl.scale.setScalar(1.15);cl.position.set(x,WH,z);g.add(cl);B.push({b:new T.Box3(new T.Vector3(x-1,WH-1,z-1),new T.Vector3(x+1,WH,z+1)),pad:.3});break}
+ /* arc floor lamp by a side wall, leaning into the room */
+ const ix=hw-.7,iz=hd-.8,C=[];for(let z=-iz+1;z<iz-1;z+=1.2)C.push([-ix,z],[ix,z]);for(let x=-ix+1.5;x<ix-1;x+=1.2)C.push([x,-iz]);
+ for(const[x,z]of c.decor==='volley'?[]:C){if(z>hd-3&&Math.abs(x)<3.2)continue;if(!free(x,z,.4,0,1.2)||!free(x*.75,z*.75,.5,3.6,4.8))continue;lamp(g,x,z,(Math.abs(x+z)|0)%2,true);B.push({b:new T.Box3(new T.Vector3(x-.5,0,z-.5),new T.Vector3(x+.5,5,z+.5)),pad:.3});break}
+ /* one smoked-glass pendant over a free spot */
+ for(const[x,z]of[[-hw*.5,-hd*.4],[hw*.5,-hd*.4],[-hw*.5,hd*.2],[hw*.5,hd*.2]]){if(!free(x,z,.5,WH-2.6,WH+1))continue;const o=LIGHTS.glass(pendN++%4,1.3);o.scale.setScalar(1.35);o.position.set(x,WH,z);g.add(o);break}}
 /* more plants: fill free spots along the walls (never the doorway or next to a clickable thing), and hang one or two from the ceiling */
 const HK2=['hoopPothos','bowl','woven','hoopFern','hoopPearls'];let hangN=0;
 function morePlants(g,c,hw,hd){g.updateMatrixWorld(true);const inv=new T.Matrix4().copy(g.matrixWorld).invert(),W=new Set(walls.map(w=>w.o)),P=new Set(picks),B=[],pl=[];
@@ -1739,7 +1811,7 @@ comps.forEach(c=>{const g=new T.Group();g.position.set(c.at,0,-L-c.depth/2);c.sg
  if(c.decor==='volley')volleyDecor(g,c,hw,hd);if(c.decor==='climb')climbDecor(g,c,hw,hd);
  cozyRoom(g,c,hw,hd);vibeExtras(g,c,hw,hd);
  const lt=new T.PointLight(new T.Color(VB?VB.light:'#ffd8b0').lerp(new T.Color(c.color),.08),VB?VB.li:.85,c.w>14?30:22);lt.position.set(0,5,0);g.add(lt);
- placeProps(g,c,c.slots||(c.center?[{x:0,z:.5,r:0},...defaultSlots(c.w,c.depth)]:defaultSlots(c.w,c.depth)));morePlants(g,c,hw,hd);VB=null});
+ placeProps(g,c,c.slots||(c.center?[{x:0,z:.5,r:0},...defaultSlots(c.w,c.depth)]:defaultSlots(c.w,c.depth)));morePlants(g,c,hw,hd);moreLights(g,c,hw,hd);VB=null});
 scene.updateMatrixWorld(true);
 comps.forEach(c=>{const b=new T.Box3();c.g.children.forEach(o=>{if(o.isMesh&&o.position.y<0)b.expandByObject(o)});c.box=b;
  c.doorIn=c.sg.localToWorld(V(c.at,0,-L+1.8));c.doorOut=c.sg.localToWorld(V(c.at,0,-L-1.8));c.inside=c.g.localToWorld(V(0,0,c.depth/2-3));c.labelAt=c.g.localToWorld(V(0,WH+1.2,0))});
