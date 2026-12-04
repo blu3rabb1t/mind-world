@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T15:20:41.750Z",
+  "updated": "2026-12-04T15:29:19.149Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -171,5 +171,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0292cca9def83eeb36c43f6c80"
     }
   ],
+  "playlists": [],
   "genres": []
 }
