@@ -35,6 +35,7 @@ const range = process.env.SPOTIFY_TIME_RANGE || 'short_term'; // short_term ≈ 
 const artistsRes = await api(`/me/top/artists?limit=10&time_range=${range}`);
 const tracksRes = await api(`/me/top/tracks?limit=10&time_range=${range}`);
 const savedRes = await api('/me/albums?limit=12');
+const playlistsRes = await api('/me/playlists?limit=30');
 
 const topArtists = (artistsRes?.items || []).map((a) => ({
   name: a.name,
@@ -69,10 +70,23 @@ if (!albums.length) {
   }
 }
 
+// Only public playlists go on the site; private ones stay private (and couldn't play for visitors anyway).
+const playlists = (playlistsRes?.items || [])
+  .filter((p) => p && p.public === true)
+  .slice(0, 12)
+  .map((p) => ({
+    name: p.name,
+    id: p.id,
+    url: p.external_urls?.spotify || '',
+    image: img(p.images),
+    count: (p.items || p.tracks)?.total || 0,
+    owner: p.owner?.display_name || '',
+  }));
+
 const counts = {};
 for (const a of artistsRes?.items || []) for (const g of a.genres || []) counts[g] = (counts[g] || 0) + 1;
 const genres = Object.entries(counts).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([g]) => g.replace(/\b\w/g, (c) => c.toUpperCase()));
 
 mkdirSync('data', { recursive: true });
-writeFileSync('data/spotify.json', JSON.stringify({ updated: new Date().toISOString(), topArtists, topTracks, albums, genres }, null, 2) + '\n');
-console.log(`Wrote data/spotify.json: ${topArtists.length} artists, ${topTracks.length} tracks, ${albums.length} albums, ${genres.length} genres.`);
+writeFileSync('data/spotify.json', JSON.stringify({ updated: new Date().toISOString(), topArtists, topTracks, albums, playlists, genres }, null, 2) + '\n');
+console.log(`Wrote data/spotify.json: ${topArtists.length} artists, ${topTracks.length} tracks, ${albums.length} albums, ${playlists.length} playlists, ${genres.length} genres.`);

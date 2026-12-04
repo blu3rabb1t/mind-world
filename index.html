@@ -167,11 +167,12 @@ const MIND={
   {type:'places',title:'Places I have been',prop:'globe',places:[{name:'Tokyo',lat:35.7,lon:139.7,note:'A sample pin. Swap in your own trips and what you loved there.'},{name:'Paris',lat:48.9,lon:2.35,note:'A sample pin. Add a memory from this place.'},{name:'New York',lat:40.7,lon:-74,note:'A sample pin. Add a memory from this place.'},{name:'Mexico City',lat:19.4,lon:-99.1,note:'A sample pin. Add a memory from this place.'},{name:'Cape Town',lat:-33.9,lon:18.4,note:'A sample pin. Add a memory from this place.'}]},
   {type:'list',title:'Bucket list',prop:'worldmap',items:[['Iceland','Northern lights'],['Peru','Machu Picchu'],['South Korea','Food tour']]},
   {type:'timeline',title:'Trips',prop:'suitcase',items:[['2026','Trip name'],['2025','Trip name'],['2024','Trip name']]}]},
- {id:'spotify',name:'Spotify',color:'#9ccc65',side:'W',at:-6,w:12,depth:14,blurb:'What I am listening to right now.',widgets:[
+ {id:'spotify',name:'Spotify',color:'#9ccc65',side:'W',at:-6,w:12,depth:14,slots:[{x:-5.75,z:-3.2,r:Math.PI/2},{x:5.75,z:-3.2,r:-Math.PI/2},{x:-5.75,z:3.5,r:Math.PI/2},{x:5.75,z:3.5,r:-Math.PI/2},{x:0,z:-.5,r:0}],blurb:'What I am listening to right now.',widgets:[
   {type:'now',title:'On repeat',prop:'records',track:'Placeholder Track',artist:'Favourite Artist'},
   {type:'albums',title:'My albums',prop:'covers',items:[{name:'Album one',artist:'Artist one'},{name:'Album two',artist:'Artist two'},{name:'Album three',artist:'Artist three'},{name:'Album four',artist:'Artist four'},{name:'Album five',artist:'Artist five'},{name:'Album six',artist:'Artist six'}]},
   {type:'tags',title:'Genres I live in',prop:'poster',items:['Hip-hop','R&B','Lo-fi','Jazz','Indie']},
-  {type:'artists',title:'Top artists',prop:'speaker',items:[{name:'Artist one'},{name:'Artist two'},{name:'Artist three'},{name:'Artist four'},{name:'Artist five'}]}]},
+  {type:'artists',title:'Top artists',prop:'speaker',items:[{name:'Artist one'},{name:'Artist two'},{name:'Artist three'},{name:'Artist four'},{name:'Artist five'}]},
+  {type:'albums',kind:'playlist',title:'My playlists',prop:'jukebox',items:[{name:'Late night drive',artist:'42 songs'},{name:'Gym mode',artist:'30 songs'},{name:'Focus',artist:'55 songs'},{name:'Sunday morning',artist:'24 songs'}]}]},
  {id:'instruments',name:'Instruments',color:'#ff5fb7',side:'W',at:6,w:12,depth:14,blurb:'Drums, guitar and piano: the things I play.',widgets:[
   {type:'list',title:'Drums',prop:'drums',items:[['Playing for','1 year'],['Working on','Placeholder groove']]},
   {type:'list',title:'Guitar',prop:'guitar',items:[['Playing for','2 years'],['Working on','Placeholder song']]},
@@ -357,7 +358,7 @@ function vibeExtras(g,c,hw,hd){const id=c.id;
    for(let k=0;k<14;k++)add(hp,new T.SphereGeometry(.07,8,6),m(k%3?'#4d7a4a':'#6f9a55'),Math.sin(k*1.9)*.22,-.08-k*.09,Math.cos(k*1.9)*.22).scale.set(1.2,.6,1)}
   function k2(x){return x>0?terra:ceramic}
   fairyLights(g,-hw+.6,hw-.6,-hd+.45,WH-.35);
-  blob(g,4.8,.4,0,1.15);blob(g,-2.4,6.1,0,1);blob(g,-.6,-6.1,0,.7);}
+  blob(g,4.8,.4,0,1.15);blob(g,-2.4,6.1,0,1);blob(g,1.9,-6.1,0,.7);}
  if(id==='instruments'){bulbs(g,[[-2,-2,1.8],[0,1,2.2],[2,-1,1.6],[-1,3,2]]);const amp=new T.PointLight(0xffb070,.4,10,2);amp.position.set(0,3.6,0);g.add(amp)}
  if(id==='volleyball'){const sb=add(g,new T.CylinderGeometry(.3,.3,3.2,20),m('#e8dcc4',{roughness:.3}),-hw+.5,1.6,hd-1.6);sb.scale.set(1,1,.16);sb.rotation.set(0,Math.PI/2,.18);add(g,RB(.06,3.0,.04),m('#5f7f96'),-hw+.47,1.6,hd-1.6).rotation.z=.18;
   add(g,RB(1.4,.03,.7),fab('#d9883f'),-2.6,.04,3.2).rotation.y=.3}
@@ -613,6 +614,12 @@ function gearProp(g,c){add(g,RB(2.8,1.8,.06),m('#cdb48f',{map:TX.grain}),0,3.2,.
  for(const s of[-1,1]){const sh=add(g,RB(.16,.12,.42),m('#c26b4c',{roughness:.6}),.5+s*.12,.06,1.1);sh.rotation.y=s*.15;add(g,RB(.15,.04,.42),m('#1e1d1c'),.5+s*.12,.01,1.1).castShadow=false}
  add(g,RB(1.4,.06,.5),oak,-.2,1.2,.27);for(let k=0;k<3;k++)add(g,new T.CylinderGeometry(.08,.08,.28,12),m(['#3e3c3a','#6e7f63','#a8553f'][k],{roughness:.3,metalness:.3}),-.65+k*.3,1.37,.27);return[3,4.6]}
 Object.assign(P,{gear:gearProp,
+ jukebox(g,c){const amb=m('#ffc68a',{emissive:'#ffa858',emissiveIntensity:1.1}),cab=walnut;add(g,RB(1.5,1.5,.9),cab,0,.75,.45);
+  const top=add(g,new T.CylinderGeometry(.75,.75,.9,32,1,false,0,Math.PI),cab,0,1.5,.45);top.rotation.set(Math.PI/2,0,Math.PI/2);top.rotation.order='ZXY';
+  const arc=add(g,new T.TorusGeometry(.62,.05,8,32,Math.PI),amb,0,1.5,.92);arc.castShadow=false;add(g,new T.CircleGeometry(.56,32,0,Math.PI),m('#2a2622',{roughness:.4}),0,1.5,.905);
+  for(let k=0;k<7;k++)add(g,RB(.08,.42,.02),m(['#c9783f','#e2b86a','#6f8a4a','#d9c7a6','#8a4a2a','#4a5a3a','#b4583e'][k]),-.36+k*.12,1.72,.91).castShadow=false;
+  add(g,RB(1.2,.5,.03),m('#1c1a19'),0,.95,.91);for(let k=0;k<6;k++)add(g,RB(1.1,.025,.02),brass,0,.75+k*.08,.93).castShadow=false;add(g,RB(1.2,.4,.03),amb,0,.35,.91).castShadow=false;
+  for(let k=0;k<5;k++)add(g,new T.CylinderGeometry(.04,.04,.03,10),m('#efe6d6'),-.3+k*.15,1.27,.92).rotation.x=Math.PI/2;return[1.5,4.4]},
  fridge(g,c){const st=m('#3b3a38',{metalness:.55,roughness:.35});add(g,RB(1.7,4.3,1.3),st,0,2.15,.65);add(g,RB(1.72,.03,.02),m('#1b1a18'),0,2.9,1.31);add(g,RB(.02,1.4,.02),m('#1b1a18'),0,3.6,1.31);
   for(const x of[-.12,.12])add(g,RB(.04,1,.05),brass,x,3.5,1.35);add(g,RB(.9,.04,.05),brass,0,2.65,1.35);
   for(let k=0;k<7;k++){const x=-.6+((k*37)%12)/10,y=1.0+((k*53)%14)/10;add(g,RB(.3,.38,.01),k===2?new T.MeshStandardMaterial({map:recipeTex}):paper,x,y,1.31).rotation.z=((k%3)-1)*.08;add(g,new T.CylinderGeometry(.04,.04,.02,10),m(['#ff6b6b','#e2c25c','#6f93b8','#7f9a4a'][k%4]),x,y+.16,1.33).rotation.x=Math.PI/2}
@@ -843,7 +850,7 @@ labels.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goRo
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#dBody').addEventListener('click',e=>{const ab=e.target.closest('button[data-alb]');if(ab&&item){const w=item.userData.c.widgets[item.userData.wi],a=w.items[+ab.dataset.alb],pl=$('#spPlayer');if(!a||!pl)return;
   for(const x of $('#dBody').querySelectorAll('[data-alb]'))x.setAttribute('aria-pressed',String(x===ab));
-  pl.innerHTML=(a.id?`<iframe title="Play ${esc(a.name)}" src="https://open.spotify.com/embed/album/${esc(a.id)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`:'')+(a.url?`<a class="splink" href="${esc(a.url)}" target="_blank" rel="noopener">Open ${esc(a.name)} in Spotify</a>`:`<p class="spnote">${esc(a.name)} by ${esc(a.artist)}</p>`);return}
+  pl.innerHTML=(a.id?`<iframe title="Play ${esc(a.name)}" src="https://open.spotify.com/embed/${w.kind==='playlist'?'playlist':'album'}/${esc(a.id)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`:'')+(a.url?`<a class="splink" href="${esc(a.url)}" target="_blank" rel="noopener">Open ${esc(a.name)} in Spotify</a>`:`<p class="spnote">${esc(a.name)} by ${esc(a.artist)}</p>`);return}
  const b=e.target.closest('button[data-w],button[data-pl]');if(!b)return;if(b.dataset.pl!==undefined)openItem(item,+b.dataset.pl);else openItem(picks[+b.dataset.w])});
 $('#dClose').onclick=()=>closeItem();let route=[];
 
@@ -853,7 +860,7 @@ const W={
  progress:w=>w.items.map(([k,v])=>{const p=clamp(+v||0,0,100);return `<div class="pr"><div class="prl"><span>${esc(k)}</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join(''),
  quote:w=>`<blockquote>${esc(w.text)}${w.by?`<cite>${esc(w.by)}</cite>`:''}</blockquote>`,
  now:w=>`<div class="np"><div class="eq"><i></i><i></i><i></i><i></i></div><div><b>${esc(w.track)}</b><span>${esc(w.artist)}</span></div></div>${w.id?`<div class="player"><iframe title="Play ${esc(w.track)}" src="https://open.spotify.com/embed/track/${esc(w.id)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>`:''}${w.url?`<a class="splink" href="${esc(w.url)}" target="_blank" rel="noopener">Open in Spotify</a>`:''}`,
- albums:w=>`<ul class="alb">${w.items.map((a,i)=>`<li><button data-alb="${i}" aria-pressed="false" aria-label="Play ${esc(a.name)} by ${esc(a.artist)}">${a.image?`<img src="${esc(a.image)}" alt="" loading="lazy">`:`<span class="ph">${esc(a.name)}<br>${esc(a.artist)}</span>`}</button></li>`).join('')}</ul><div class="player" id="spPlayer"></div>${w.live?'':'<p class="spnote">Sample albums. Once Spotify is connected, your saved albums show here and play right in the page.</p>'}`,
+ albums:w=>`<ul class="alb">${w.items.map((a,i)=>`<li><button data-alb="${i}" aria-pressed="false" aria-label="Play ${esc(a.name)}, ${esc(a.artist)}">${a.image?`<img src="${esc(a.image)}" alt="" loading="lazy">`:`<span class="ph">${esc(a.name)}<br>${esc(a.artist)}</span>`}</button></li>`).join('')}</ul><div class="player" id="spPlayer"></div>${w.live?'':`<p class="spnote">Sample ${w.kind==='playlist'?'playlists':'albums'}. Once Spotify is connected, yours show here and play right in the page.</p>`}`,
  artists:w=>`<div class="art">${w.items.map((a,i)=>`<a ${a.url?`href="${esc(a.url)}" target="_blank" rel="noopener"`:''}>${a.image?`<img src="${esc(a.image)}" alt="">`:`<i>${esc(String(a.name||'?')[0])}</i>`}<span><b>${i+1}. ${esc(a.name)}</b>${a.genre?`<em>${esc(a.genre)}</em>`:''}</span></a>`).join('')}</div>`,
  timeline:w=>`<ol class="tl">${w.items.map(([d,t])=>`<li><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join('')}</ol>`,
  tags:w=>`<div class="tags">${w.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`,
@@ -911,6 +918,7 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=p
 let spLive=false;async function loadSpotify(){try{const r=await fetch('data/spotify.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json(),sp=comps.find(c=>c.id==='spotify');if(!sp)return;
  const url=u=>typeof u==='string'&&/^https:\/\/(open\.spotify\.com|i\.scdn\.co)\//.test(u)?u:'',sid=v=>typeof v==='string'&&/^[A-Za-z0-9]{10,40}$/.test(v)?v:'',str=v=>String(v??'').slice(0,120);
  for(const w of sp.widgets){if(w.type==='now'&&d.topTracks&&d.topTracks[0]){const t=d.topTracks[0];w.track=str(t.name);w.artist=str(t.artist);w.id=sid(t.id);w.url=url(t.url)}
+  if(w.kind==='playlist'){if(Array.isArray(d.playlists)&&d.playlists.length){w.items=d.playlists.slice(0,12).map(a=>({name:str(a.name),artist:a.count?`${+a.count||0} songs`:str(a.owner),id:sid(a.id),url:url(a.url),image:url(a.image)}));w.live=true}continue}
   if(w.type==='albums'&&Array.isArray(d.albums)&&d.albums.length){w.items=d.albums.slice(0,12).map(a=>({name:str(a.name),artist:str(a.artist),id:sid(a.id),url:url(a.url),image:url(a.image)}));w.live=spLive=true}
   if(w.type==='artists'&&Array.isArray(d.topArtists)&&d.topArtists.length)w.items=d.topArtists.slice(0,10).map(a=>({name:str(a.name),genre:str(a.genre),url:url(a.url),image:url(a.image)}));
   if(w.type==='tags'&&w.prop==='poster'){if(Array.isArray(d.genres)&&d.genres.length)w.items=d.genres.slice(0,8).map(str);

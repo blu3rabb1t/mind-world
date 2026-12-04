@@ -27,7 +27,7 @@ The site opens on the whole-house view; click a room to step inside, where it is
 
 ## Connect Spotify
 
-The Spotify room shows your top artists, top genres and saved albums, and plays any album right in the page. A GitHub Action refreshes `data/spotify.json` once a day; the site reads it when it is served from GitHub Pages. (The Claude-hosted copy can't reach Spotify, so it keeps the sample content.)
+The Spotify room shows your top artists, top tracks, saved albums and public playlists, and plays any album or playlist right in the page. A GitHub Action refreshes `data/spotify.json` once a day; the site reads it when it is served from GitHub Pages. (The Claude-hosted copy can't reach Spotify, so it keeps the sample content.)
 
 One-time setup, about 10 minutes:
 
