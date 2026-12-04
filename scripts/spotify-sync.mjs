@@ -36,6 +36,7 @@ const artistsRes = await api(`/me/top/artists?limit=10&time_range=${range}`);
 const tracksRes = await api(`/me/top/tracks?limit=10&time_range=${range}`);
 const savedRes = await api('/me/albums?limit=12');
 const playlistsRes = await api('/me/playlists?limit=30');
+if (!playlistsRes) console.log('Playlists need the playlist-read-private permission: run scripts/spotify-auth.mjs again and update SPOTIFY_REFRESH_TOKEN.');
 
 const topArtists = (artistsRes?.items || []).map((a) => ({
   name: a.name,

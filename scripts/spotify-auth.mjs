@@ -11,7 +11,7 @@ if (!id || !secret) {
 }
 const redirect = 'http://127.0.0.1:8888/callback';
 const state = randomBytes(12).toString('hex');
-const scope = 'user-top-read user-library-read user-read-recently-played';
+const scope = 'user-top-read user-library-read user-read-recently-played playlist-read-private';
 const authUrl = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({ client_id: id, response_type: 'code', redirect_uri: redirect, scope, state });
 
 const server = http.createServer(async (req, res) => {
