@@ -138,6 +138,8 @@ body.overview .chip h1{font-style:italic}
 .chip p#cP{font-size:15.5px;line-height:1.5;margin-top:12px;max-width:34ch;color:#cfc6bb}
 .hint{font:500 13px/1.4 var(--ui);color:var(--c);display:flex;align-items:center;gap:8px}
 .hint::before{content:"";width:16px;height:1px;background:currentColor;opacity:.7}
+.chip{max-width:min(560px,62vw)}.chip .brand{margin:0 0 26px;font-size:14px}.chip .cnum{font-size:14px;margin-top:0}.chip p#cP{font-size:clamp(17px,1.5vw,21px);line-height:1.5;margin-top:16px;max-width:36ch}.chip .hint{font-size:15px;margin-top:14px}
+@media(max-width:600px){.keys{display:none}.chip{max-width:calc(100vw - 32px)}.chip p#cP{font-size:16px;margin-top:12px;max-width:none}.chip .hint{font-size:14px}}
 .chip.swap>*{animation:rise .7s var(--out) both}
 @keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 
