@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T17:13:46.625Z",
+  "updated": "2026-12-05T19:16:16.403Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -26,16 +26,16 @@
       "image": "https://i.scdn.co/image/ab6761610000517468412f2d0177a9ebc265ff58"
     },
     {
-      "name": "Bruno Mars",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
-      "image": "https://i.scdn.co/image/ab67616100005174c7688aad1bf03986934d7e26"
-    },
-    {
       "name": "Yel",
       "genre": "",
       "url": "https://open.spotify.com/artist/6vz9KUVgEo1gXIobqiwJ15",
       "image": "https://i.scdn.co/image/ab67616100005174a9804db8400ffcc3372a0c2e"
+    },
+    {
+      "name": "Bruno Mars",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
+      "image": "https://i.scdn.co/image/ab67616100005174c7688aad1bf03986934d7e26"
     },
     {
       "name": "William Black",
@@ -50,16 +50,16 @@
       "image": "https://i.scdn.co/image/ab676161000051746721f541fb123145d4cb3ace"
     },
     {
-      "name": "WENDY",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/0FRUZvZNPzM3YJMABJxf2K",
-      "image": "https://i.scdn.co/image/ab676161000051742819ebe6bfea401f64744b2c"
-    },
-    {
       "name": "Taylor Swift",
       "genre": "",
       "url": "https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02",
       "image": "https://i.scdn.co/image/ab6761610000517412184bdd29403de54cb9d9c7"
+    },
+    {
+      "name": "WENDY",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/0FRUZvZNPzM3YJMABJxf2K",
+      "image": "https://i.scdn.co/image/ab676161000051742819ebe6bfea401f64744b2c"
     }
   ],
   "topTracks": [
@@ -78,18 +78,18 @@
       "image": "https://i.scdn.co/image/ab67616d00001e021df393f4cf29c80c04456f77"
     },
     {
-      "name": "Take A Chance With Me",
-      "artist": "NIKI",
-      "id": "21acb66djKRlDPJOXRBCkc",
-      "url": "https://open.spotify.com/track/21acb66djKRlDPJOXRBCkc",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
-    },
-    {
       "name": "桐梓林的雨",
       "artist": "邹沛沛",
       "id": "7iNiU6Kl0B2RMbymzIaGAl",
       "url": "https://open.spotify.com/track/7iNiU6Kl0B2RMbymzIaGAl",
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
+    },
+    {
+      "name": "Take A Chance With Me",
+      "artist": "NIKI",
+      "id": "21acb66djKRlDPJOXRBCkc",
+      "url": "https://open.spotify.com/track/21acb66djKRlDPJOXRBCkc",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
     },
     {
       "name": "Ever Seen",
@@ -106,13 +106,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
-      "name": "Oceans & Engines",
-      "artist": "NIKI",
-      "id": "0XZW4ZKXOwo9kCyDpXGNc7",
-      "url": "https://open.spotify.com/track/0XZW4ZKXOwo9kCyDpXGNc7",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
-    },
-    {
       "name": "Second Chance",
       "artist": "SABAI, Hoang, Rosie Darling",
       "id": "7dTScJkjAfRxymKi47skEl",
@@ -125,6 +118,13 @@
       "id": "1A8XG5XvHyjMIcguyxfHqX",
       "url": "https://open.spotify.com/track/1A8XG5XvHyjMIcguyxfHqX",
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
+    },
+    {
+      "name": "Bags",
+      "artist": "Clairo",
+      "id": "1wicceeNVtcnym2YjiOmyj",
+      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
     },
     {
       "name": "蜕",
@@ -169,6 +169,13 @@
       "id": "1aMBWaKHw8QjhGeiZ8Cmqt",
       "url": "https://open.spotify.com/album/1aMBWaKHw8QjhGeiZ8Cmqt",
       "image": "https://i.scdn.co/image/ab67616d00001e0292cca9def83eeb36c43f6c80"
+    },
+    {
+      "name": "Immunity",
+      "artist": "Clairo",
+      "id": "0TIiUHKaFu347OToFlHjW2",
+      "url": "https://open.spotify.com/album/0TIiUHKaFu347OToFlHjW2",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
     }
   ],
   "playlists": [
@@ -184,7 +191,7 @@
       "name": "wave to earth - the pieces world tour 2026 setlist",
       "id": "231mhcJvlqHFs3JhJS51pO",
       "url": "https://open.spotify.com/playlist/231mhcJvlqHFs3JhJS51pO",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cf862adb7f9d7c1b043ff41f6",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f862adb7f9d7c1b043ff41f6",
       "count": 22,
       "owner": "aghi_nfs"
     },
@@ -208,7 +215,7 @@
       "name": "vibe",
       "id": "74Tf0jcOfsRcDyg0IT4VM0",
       "url": "https://open.spotify.com/playlist/74Tf0jcOfsRcDyg0IT4VM0",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
       "count": 44,
       "owner": "Shonn"
     },
@@ -232,7 +239,7 @@
       "name": "aux 2",
       "id": "3fTgvoK1F6gDNSCJCRFhtX",
       "url": "https://open.spotify.com/playlist/3fTgvoK1F6gDNSCJCRFhtX",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
       "count": 8,
       "owner": "Shonn"
     },
@@ -248,7 +255,7 @@
       "name": "relax",
       "id": "3AGzNUY098M1CLRmngXxvA",
       "url": "https://open.spotify.com/playlist/3AGzNUY098M1CLRmngXxvA",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
       "count": 71,
       "owner": "Shonn"
     },
@@ -256,7 +263,7 @@
       "name": "aux",
       "id": "01qGOasKf4X1RHteMtvYvF",
       "url": "https://open.spotify.com/playlist/01qGOasKf4X1RHteMtvYvF",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
       "count": 153,
       "owner": "Shonn"
     },
