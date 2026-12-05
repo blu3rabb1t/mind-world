@@ -2014,7 +2014,7 @@ function placeProps(g,c,slots){c.widgets.forEach((w,i)=>{const s=slots[i%slots.l
 /* living room */
 const hg=new T.Group();scene.add(hg);{const ft=SETUPS.stoneFloorTex();ft.repeat.set(5,5);add(hg,new T.BoxGeometry(2*L,.4,2*L),new T.MeshStandardMaterial({color:'#ffffff',map:ft,roughness:.32,metalness:0}),0,-.2,0).castShadow=false}/* large light stone tiles */
 for(const [side,r] of Object.entries(SIDES)){const sg=new T.Group();sg.rotation.y=r;sg.userData.side=side;hg.add(sg);
- gappedWall(sg,-L,-L,L,comps.filter(c=>c.side===side),{N:'#2a2a2d',W:'#6d6490',E:'#4a4456',S:'#4a4456'}[side],'#2a2724',side==='S');/* charcoal behind the marble TV wall, lavender behind the gaming desk, a dusky plum-grey between */
+ gappedWall(sg,-L,-L,L,comps.filter(c=>c.side===side),'#f1efeb','#2a2724',side==='S');/* white walls */
  comps.filter(c=>c.side===side).forEach(c=>{c.sg=sg;c.depth=c.depth||14;c.w=c.w||12})}
 /* living room: a low sectional, travertine coffee table, two lounge chairs, an arc lamp, and the clutter of an evening in */
 function sofa(g,x,z,ry,len,col){const s=new T.Group();s.position.set(x,0,z);s.rotation.y=ry;g.add(s);solid.push(s);const f=fab(col),fd=fab('#b9ae9f');
