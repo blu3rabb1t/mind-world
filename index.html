@@ -1658,8 +1658,8 @@ function buildLounge2(){const g=new T.Group();sd=57;const C=[.3,-1.2],RA=4.1,d2r
  const fab=new T.MeshStandardMaterial({color:'#ece5d9',map:boucle('#ffffff',3),roughness:1}),fab2=new T.MeshStandardMaterial({color:'#e3dbcd',map:boucle('#ffffff',4),roughness:1});
  const tan=M('#9a735c',{roughness:.85}),tan2=M('#87634f',{roughness:.85}),crm=M('#f1ebe1',{roughness:.95}),blk=M('#1c1b1a',{roughness:.5}),knit=new T.MeshStandardMaterial({color:'#ffffff',map:checkTex(),roughness:1,side:T.DoubleSide});
  /* round ribbed rug: concentric loops drawn on the cap of a low disc */
- const rt=tex(1024,1024,(x,W,H)=>{x.fillStyle='#e4ddd1';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2;for(let k=8;k<W/2;k+=9){x.strokeStyle=(k/9|0)%2?'rgba(120,105,90,.28)':'rgba(255,255,255,.35)';x.lineWidth=3.2;x.beginPath();for(let a=0;a<=6.3;a+=.05){const rr=k*(1+.025*Math.sin(a*2+k*.01));x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.96)}x.stroke()}});
- const rug=mk(g,new T.CylinderGeometry(5.9,5.9,.04,72),[new T.MeshStandardMaterial({color:'#cfc6b8',roughness:1}),new T.MeshStandardMaterial({map:rt,roughness:1}),new T.MeshStandardMaterial({color:'#cfc6b8'})],C[0],.02,C[1]);rug.castShadow=false;
+ const rt=tex(1024,1024,(x,W,H)=>{x.fillStyle='#7d7671';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2;for(let k=8;k<W/2;k+=9){x.strokeStyle=(k/9|0)%2?'rgba(40,36,34,.3)':'rgba(235,232,228,.14)';x.lineWidth=3.2;x.beginPath();for(let a=0;a<=6.3;a+=.05){const rr=k*(1+.025*Math.sin(a*2+k*.01));x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.96)}x.stroke()}});
+ const rug=mk(g,new T.CylinderGeometry(5.9,5.9,.04,72),[new T.MeshStandardMaterial({color:'#68625e',roughness:1}),new T.MeshStandardMaterial({map:rt,roughness:1}),new T.MeshStandardMaterial({color:'#68625e'})],C[0],.02,C[1]);rug.castShadow=false;
  /* sofas: a long crescent to the south facing the TV, a shorter arc to the east */
  const sA=curvedSofa(g,C[0],C[1],RA,-72*d2r,30*d2r,fab,fab2,blk),sB=curvedSofa(g,C[0],C[1],RA,72*d2r,120*d2r,fab,fab2,blk);
  const onArc=(deg,rr)=>[C[0]+Math.sin(deg*d2r)*rr,C[1]+Math.cos(deg*d2r)*rr];
