@@ -1640,6 +1640,69 @@ function buildLounge(){const g=new T.Group();sd=51;
  const fx=4.7+Math.sin(-1.25)*1.45,fz=-1.6+Math.cos(-1.25)*1.45;mk(g,new T.SphereGeometry(.44,24,16),cream,fx,.44,fz);const sm2=mk(g,new T.TorusGeometry(.44,.012,6,32),cream2,fx,.44,fz,false);sm2.rotation.y=.6;
  return g}
 
+/* ---------- cozy lounge: two curved bouclé sofas round a ribbed rug, amber glass pebble table, cognac bubble chair, acrylic lounger, paper lamp ---------- */
+const boucle=(base,seed)=>{const t=tex(128,128,(x,W,H)=>{sd=seed;x.fillStyle=base;x.fillRect(0,0,W,H);for(let i=0;i<900;i++){const l=r()>.5;x.fillStyle=l?'rgba(255,255,255,.3)':'rgba(120,105,90,.1)';x.beginPath();x.arc(r()*W,r()*H,.8+r()*1.4,0,7);x.fill()}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(4,4);return t};
+const sector=(r0,r1,a0,a1,n=40)=>{const s=new T.Shape();for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;i?s.lineTo(r1*Math.sin(a),-r1*Math.cos(a)):s.moveTo(r1*Math.sin(a),-r1*Math.cos(a))}for(let i=n;i>=0;i--){const a=a0+(a1-a0)*i/n;s.lineTo(r0*Math.sin(a),-r0*Math.cos(a))}return s};
+const slab=(r0,r1,a0,a1,h,bv)=>{const geo=new T.ExtrudeGeometry(sector(r0,r1,a0,a1),{depth:h-2*bv,bevelEnabled:bv>0,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:8});geo.rotateX(-Math.PI/2);geo.translate(0,bv,0);return geo};
+function curvedSofa(g,cx,cz,R,a0,a1,fab,fab2,plinth){const s=new T.Group();s.position.set(cx,0,cz);g.add(s);
+ mk(s,slab(R-.55,R+.55,a0+.04,a1-.04,.13,0),plinth,0,0,0);/* dark recessed plinth */
+ mk(s,slab(R-.78,R+.42,a0,a1,.36,.1),fab,0,.12,0);/* seat */
+ mk(s,slab(R+.34,R+.8,a0,a1,.78,.17),fab2,0,.42,0);/* back band with a soft rolled top */
+ for(const a of[a0,a1]){const e=mk(s,new T.SphereGeometry(1,22,14),fab2,Math.sin(a)*(R+.02),.52,Math.cos(a)*(R+.02));e.scale.set(.42,.5,.98);e.rotation.y=a}/* pebble ends */
+ return s}
+function pillow2(g,w,col,x,y,z,ry,tilt=.32){const p=mk(g,RBX(w,w*.92,.24,.11),col,x,y,z);p.rotation.order='YXZ';p.rotation.set(tilt,ry,(r()-.5)*.12);return p}
+function checkTex(){const t=tex(128,128,(x,W,H)=>{x.fillStyle='#8c8c8a';x.fillRect(0,0,W,H);x.fillStyle='rgba(40,40,40,.35)';for(let i=0;i<W;i+=16){x.fillRect(i,0,5,H);x.fillRect(0,i,W,5)}x.fillStyle='rgba(230,228,222,.25)';for(let i=8;i<W;i+=16){x.fillRect(i,0,2,H);x.fillRect(0,i,W,2)}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);return t}
+function throwOn(g,x,z,a,mat){const t=new T.Group();t.position.set(x,0,z);t.rotation.y=a;g.add(t);
+ const top=mk(t,RBX(.95,.05,1.05,.02),mat,0,.62,-.1);top.rotation.z=.05;const fr=mk(t,RBX(.85,.5,.05,.02),mat,.05,.38,-.66);fr.rotation.x=-.12;mk(t,RBX(.55,.05,.6,.02),mat,-.6,.66,.1).rotation.z=.25;return t}
+function buildLounge2(){const g=new T.Group();sd=57;const C=[.3,-1.2],RA=4.1,d2r=Math.PI/180;
+ const fab=new T.MeshStandardMaterial({color:'#ece5d9',map:boucle('#ffffff',3),roughness:1}),fab2=new T.MeshStandardMaterial({color:'#e3dbcd',map:boucle('#ffffff',4),roughness:1});
+ const tan=M('#9a735c',{roughness:.85}),tan2=M('#87634f',{roughness:.85}),crm=M('#f1ebe1',{roughness:.95}),blk=M('#1c1b1a',{roughness:.5}),knit=new T.MeshStandardMaterial({color:'#ffffff',map:checkTex(),roughness:1,side:T.DoubleSide});
+ /* round ribbed rug: concentric loops drawn on the cap of a low disc */
+ const rt=tex(1024,1024,(x,W,H)=>{x.fillStyle='#e4ddd1';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2;for(let k=8;k<W/2;k+=9){x.strokeStyle=(k/9|0)%2?'rgba(120,105,90,.28)':'rgba(255,255,255,.35)';x.lineWidth=3.2;x.beginPath();for(let a=0;a<=6.3;a+=.05){const rr=k*(1+.025*Math.sin(a*2+k*.01));x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.96)}x.stroke()}});
+ const rug=mk(g,new T.CylinderGeometry(5.9,5.9,.04,72),[new T.MeshStandardMaterial({color:'#cfc6b8',roughness:1}),new T.MeshStandardMaterial({map:rt,roughness:1}),new T.MeshStandardMaterial({color:'#cfc6b8'})],C[0],.02,C[1]);rug.castShadow=false;
+ /* sofas: a long crescent to the south facing the TV, a shorter arc to the east */
+ const sA=curvedSofa(g,C[0],C[1],RA,-72*d2r,30*d2r,fab,fab2,blk),sB=curvedSofa(g,C[0],C[1],RA,72*d2r,120*d2r,fab,fab2,blk);
+ const onArc=(deg,rr)=>[C[0]+Math.sin(deg*d2r)*rr,C[1]+Math.cos(deg*d2r)*rr];
+ /* cushions: tan and cream squares leaning on the back, a pair of round bolsters, a little tan lumbar */
+ [[-60,.82,tan],[-50,.72,crm],[8,.7,crm],[18,.8,tan2],[25,.68,crm],[80,.78,tan],[89,.66,crm],[114,.8,tan2]].forEach(([d,w,m])=>{const[x,z]=onArc(d,RA+.02);pillow2(g,w,m,x,.9,z,d*d2r)});
+ for(const d of[-18,-13]){const[x,z]=onArc(d,RA+.02);mk(g,new T.SphereGeometry(.24,18,12),fab,x,.8,z)}
+ {const[x,z]=onArc(100,RA-.05);const lb=mk(g,RBX(.7,.32,.2,.09),tan,x,.74,z);lb.rotation.y=95*d2r}
+ /* grey check throws over the seat edge */
+ {const[x,z]=onArc(-30,RA-.15);throwOn(g,x,z,-30*d2r+Math.PI,knit)}{const[x,z]=onArc(106,RA-.15);throwOn(g,x,z,100*d2r+Math.PI,knit)}
+ /* pebble coffee table: amber smoked glass on three terracotta drums */
+ const ps=new T.Shape(),pp=[[-1.15,.1],[-.7,-.62],[.4,-.7],[1.2,-.25],[1.0,.45],[.1,.7],[-.8,.6]];{const cv=new T.CatmullRomCurve3(pp.map(([a,b])=>new T.Vector3(a,b,0)),true);cv.getPoints(48).forEach((p,i)=>i?ps.lineTo(p.x,p.y):ps.moveTo(p.x,p.y))}
+ const gt=new T.ExtrudeGeometry(ps,{depth:.05,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:1});gt.rotateX(-Math.PI/2);
+ const amber=M('#9c7058',{transparent:true,opacity:.62,roughness:.06,metalness:.1,depthWrite:false}),terra=M('#8a5e4c',{roughness:.85});
+ const ct=new T.Group();ct.position.set(C[0]+.1,0,C[1]+.1);ct.rotation.y=.35;ct.scale.set(1.3,1,1.3);g.add(ct);mk(ct,gt,amber,0,.6,0,false);
+ for(const[x,z,h]of[[-.6,.1,.6],[.55,-.3,.6],[.35,.35,.6]])mk(ct,cyl(.21,.21,h,24),terra,x,h/2,z);
+ const mg=tex(128,96,(x,W,H)=>{x.fillStyle='#f4f2ee';x.fillRect(0,0,W,H);x.fillStyle='#3a3734';x.fillRect(8,10,52,70);x.fillStyle='#9a9590';for(let i=0;i<8;i++)x.fillRect(70,12+i*9,48,3)});
+ mk(ct,new T.BoxGeometry(.6,.012,.44),new T.MeshStandardMaterial({map:mg,roughness:.7}),-.3,.67,-.15,false).rotation.y=.4;
+ const gl=new T.MeshStandardMaterial({color:'#e8eef0',transparent:true,opacity:.35,roughness:.05,depthWrite:false});
+ for(const[x,z]of[[.35,.05],[.47,.12]]){mk(ct,cyl(.06,.05,.16,14),gl,x,.75,z,false)}
+ /* candles in a small dish for warmth */
+ const cdl=M('#f3ece0',{roughness:.8}),flame=glow('#ffb35c',2.2);mk(ct,cyl(.22,.18,.04,22),M('#2a2523',{roughness:.4}),.75,.66,-.1);
+ for(const[x,z,h]of[[.68,-.18,.18],[.82,-.05,.13],[.7,.02,.1]]){mk(ct,cyl(.05,.05,h,12),cdl,x,.68+h/2,z,false);mk(ct,new T.SphereGeometry(.022,8,6),flame,x,.71+h,z,false).scale.y=1.8}
+ wash(g,1.4,1.4,'#ffb46a',ct.position.x+.6,.7,ct.position.z-.3,.35,true).rotation.x=-Math.PI/2;
+ /* open magazine on the rug */
+ {const m=mk(g,new T.BoxGeometry(.7,.02,.48),new T.MeshStandardMaterial({map:mg,roughness:.7}),C[0]+2.6,.05,C[1]-1.6,false);m.rotation.y=-.5}
+ /* cognac bubble armchair with a black drum side table */
+ const cog=M('#7a5a48',{roughness:.8});const ac=new T.Group();{const[x,z]=onArc(-104,RA+.2);ac.position.set(x,0,z);ac.rotation.y=Math.atan2(C[0]-x,C[1]-z);g.add(ac)}
+ const sp=(rr,sx,sy,sz,x,y,z)=>{const o=mk(ac,new T.SphereGeometry(rr,22,14),cog,x,y,z);o.scale.set(sx,sy,sz);return o};
+ mk(ac,cyl(.3,.38,.12,20),blk,0,.06,0);sp(.72,1.1,.5,1,0,.45,.05);sp(.5,1.4,1.1,.6,0,1.0,-.45);sp(.3,.9,1.05,1.7,-.7,.75,.05);sp(.3,.9,1.05,1.7,.7,.75,.05);
+ {const[x,z]=onArc(-84,RA+.55);mk(g,cyl(.32,.32,.62,24),blk,x,.31,z);mk(g,cyl(.36,.36,.03,24),blk,x,.635,z);mk(g,new T.SphereGeometry(.09,12,8),M('#c9b79c',{roughness:.5}),x,.72,z)}
+ /* amber acrylic cantilever lounger */
+ const prof=new T.CatmullRomCurve3([[-.5,1.02],[-.38,.62],[-.22,.4],[.3,.43],[.5,.3],[.48,.04],[-.1,.02],[-.42,.02]].map(([a,b])=>new T.Vector3(a,b,0))).getPoints(60);
+ const rib=new T.Shape(),tk=.035,nm=i=>{const a=prof[Math.max(0,i-1)],b=prof[Math.min(prof.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy);return[-dy/l,dx/l]};
+ prof.forEach((p,i)=>{const[nx,ny]=nm(i);i?rib.lineTo(p.x+nx*tk,p.y+ny*tk):rib.moveTo(p.x+nx*tk,p.y+ny*tk)});for(let i=prof.length-1;i>=0;i--){const[nx,ny]=nm(i);rib.lineTo(prof[i].x-nx*tk,prof[i].y-ny*tk)}
+ const acg=new T.ExtrudeGeometry(rib,{depth:.72,bevelEnabled:false});acg.translate(0,0,-.36);const acry=M('#a87760',{transparent:true,opacity:.55,roughness:.08,depthWrite:false,side:T.DoubleSide});
+ const lu=new T.Group();{const[x,z]=onArc(51,RA+.45);lu.position.set(x,0,z);lu.rotation.y=Math.atan2(C[0]-x,C[1]-z)-Math.PI/2;g.add(lu)}mk(lu,acg,acry,0,0,0,false);lu.scale.setScalar(1.25);
+ /* paper floor lamp: tapered base, glowing drum shade, warm pool on the floor and wall */
+ const lp=new T.Group();lp.position.set(C[0]-3.7,0,C[1]+5.2);g.add(lp);const paper=M('#f2eee6',{roughness:.9});
+ mk(lp,new T.LatheGeometry([[0,0],[.26,0],[.2,.4],[.13,1.5],[.1,1.62],[0,1.62]].map(([a,b])=>new T.Vector2(a,b)),24),paper,0,0,0);
+ mk(lp,new T.CylinderGeometry(.44,.56,.9,28,1,true),V('#fff1d8',{emissive:'#ffcf8f',emissiveIntensity:.9,roughness:.9,side:T.DoubleSide}),0,2.02,0);
+ wash(lp,3,3,'#ffbe78',0,.03,0,.42,true).rotation.x=-Math.PI/2;
+ return g}
+
 /* ---------- dining: oval marble top on a dark pedestal, eight sage tub chairs, tabletop vases ---------- */
 function stadium(L,W){const s=new T.Shape(),r2=W/2,h=L/2-r2;s.moveTo(-h,-r2);s.lineTo(h,-r2);s.absarc(h,0,r2,-Math.PI/2,Math.PI/2,false);s.lineTo(-h,r2);s.absarc(-h,0,r2,Math.PI/2,Math.PI*1.5,false);return s}
 function tubChair(g,x,z,ry,sage,sage2){const c=new T.Group();c.position.set(x,0,z);c.rotation.y=ry;g.add(c);
@@ -1663,11 +1726,11 @@ function buildDining(){const g=new T.Group();sd=63;
  const gr=V('#7f9a5a',{roughness:.7,side:T.DoubleSide});for(let k=0;k<9;k++){const b=mk(g,new T.PlaneGeometry(.02,.9+r()*.4),gr,.15,1.85,-.15,false);b.rotation.set((r()-.5)*.6,r()*3,(r()-.5)*.8)}
  return g}
 /* large-format light stone floor tiles: each canvas holds 2 x 2 tiles with soft veining and thin grout */
-function stoneFloorTex(){const t=tex(1024,1024,(x,W,H)=>{sd=91;const n=2,s=W/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){x.save();x.beginPath();x.rect(i*s,j*s,s,s);x.clip();x.fillStyle=['#34322f','#383633','#312f2d','#363431'][i*2+j];x.fillRect(i*s,j*s,s,s);
- x.filter='blur(14px)';for(let k=0;k<7;k++){x.fillStyle=`rgba(72,69,66,${.12+r()*.1})`;x.beginPath();x.ellipse(i*s+r()*s,j*s+r()*s,60+r()*140,25+r()*60,r()*3,0,7);x.fill()}x.filter='none';
- for(let k=0;k<7;k++){x.strokeStyle=`rgba(150,144,136,${.12+r()*.25})`;x.lineWidth=.6+r()*1.4;x.beginPath();let px=i*s+r()*s,py=j*s+r()*s,a=r()*6.3;x.moveTo(px,py);for(let q=0;q<16;q++){a+=(r()-.5)*.6;px+=Math.cos(a)*24;py+=Math.sin(a)*24;x.lineTo(px,py)}x.stroke()}
- x.restore();x.fillStyle='rgba(18,17,16,.9)';x.fillRect(i*s,j*s,s,4);x.fillRect(i*s,j*s,4,s)}});t.wrapS=t.wrapT=T.RepeatWrapping;return t}
-return{buildGamingDesk,buildTVWall,buildLounge,buildDining,stoneFloorTex}})(THREE);
+function stoneFloorTex(){const t=tex(1024,1024,(x,W,H)=>{sd=91;const n=2,s=W/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){x.save();x.beginPath();x.rect(i*s,j*s,s,s);x.clip();x.fillStyle=['#2a2c30','#2e3034','#282a2e','#2c2e32'][i*2+j];x.fillRect(i*s,j*s,s,s);
+ x.filter='blur(14px)';for(let k=0;k<7;k++){x.fillStyle=`rgba(68,70,74,${.12+r()*.1})`;x.beginPath();x.ellipse(i*s+r()*s,j*s+r()*s,60+r()*140,25+r()*60,r()*3,0,7);x.fill()}x.filter='none';
+ for(let k=0;k<7;k++){x.strokeStyle=`rgba(128,130,134,${.12+r()*.25})`;x.lineWidth=.6+r()*1.4;x.beginPath();let px=i*s+r()*s,py=j*s+r()*s,a=r()*6.3;x.moveTo(px,py);for(let q=0;q<16;q++){a+=(r()-.5)*.6;px+=Math.cos(a)*24;py+=Math.sin(a)*24;x.lineTo(px,py)}x.stroke()}
+ x.restore();x.fillStyle='rgba(14,14,16,.9)';x.fillRect(i*s,j*s,s,4);x.fillRect(i*s,j*s,4,s)}});t.wrapS=t.wrapT=T.RepeatWrapping;return t}
+return{buildGamingDesk,buildTVWall,buildLounge,buildLounge2,buildDining,stoneFloorTex}})(THREE);
 
 const P={
  desk(g,c){add(g,new T.BoxGeometry(3.2,.14,1.4),wood,0,1.5,.8);for(const x of[-1.45,1.45])for(const z of[.2,1.4])add(g,new T.BoxGeometry(.12,1.5,.12),wood2,x,.75,z);
@@ -2014,7 +2077,7 @@ function placeProps(g,c,slots){c.widgets.forEach((w,i)=>{const s=slots[i%slots.l
 /* living room */
 const hg=new T.Group();scene.add(hg);{const ft=SETUPS.stoneFloorTex();ft.repeat.set(5,5);add(hg,new T.BoxGeometry(2*L,.4,2*L),new T.MeshStandardMaterial({color:'#ffffff',map:ft,roughness:.32,metalness:0}),0,-.2,0).castShadow=false}/* large light stone tiles */
 for(const [side,r] of Object.entries(SIDES)){const sg=new T.Group();sg.rotation.y=r;sg.userData.side=side;hg.add(sg);
- gappedWall(sg,-L,-L,L,comps.filter(c=>c.side===side),'#f1efeb','#2a2724',side==='S');/* white walls */
+ gappedWall(sg,-L,-L,L,comps.filter(c=>c.side===side),'#3d434d','#212328',side==='S');/* modern dark grey walls */
  comps.filter(c=>c.side===side).forEach(c=>{c.sg=sg;c.depth=c.depth||14;c.w=c.w||12})}
 /* living room: a low sectional, travertine coffee table, two lounge chairs, an arc lamp, and the clutter of an evening in */
 function sofa(g,x,z,ry,len,col){const s=new T.Group();s.position.set(x,0,z);s.rotation.y=ry;g.add(s);solid.push(s);const f=fab(col),fd=fab('#b9ae9f');
@@ -2026,8 +2089,7 @@ function sofa(g,x,z,ry,len,col){const s=new T.Group();s.position.set(x,0,z);s.ro
 function arcLamp(g,x,z,tx,tz){const dx=tx-x,dz=tz-z,l=LIGHTS.arc(true,Math.hypot(dx,dz));l.scale.setScalar(1.1);l.position.set(x,0,z);l.rotation.y=Math.atan2(dx,dz);g.add(l);solid.push(l);
  const pl=new T.PointLight(0xffc58a,.7,12,2);pl.position.copy(l.userData.bulb);l.add(pl)}
 const lc=new T.Group();lc.scale.setScalar(1.22);lc.position.z=-.6;hg.add(lc);
-{const lo=SETUPS.buildLounge();hg.add(lo);for(const ch of[...lo.children])solid.push(ch)}/* lounge rebuilt from a reference picture with img2threejs */
-sideTable(lc,4.1,2.5);
+{const lo=SETUPS.buildLounge2();hg.add(lo);for(const ch of[...lo.children])solid.push(ch)}/* lounge rebuilt from a reference picture with img2threejs */
 arcLamp(lc,5.3,.6,3,-.4);
 sneakers(lc,2.6,-5.6,-.4);
 /* dining corner and a bar cart, so the room is lived in end to end */
