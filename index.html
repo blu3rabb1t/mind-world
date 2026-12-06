@@ -951,7 +951,7 @@ const comps=MIND.compartments,home=MIND.home;
 const host=$('#world'),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputEncoding=T.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;host.appendChild(renderer.domElement);
-const scene=new T.Scene();if(/[?&]debug/.test(location.search))window.__mw={renderer,scene,T};scene.background=new T.Color('#141312');scene.fog=new T.Fog('#26231f',55,300);
+const scene=new T.Scene();if(/[?&]debug/.test(location.search))window.__mw={renderer,scene,T,get picks(){return picks},open:(o,i)=>openItem(o,i)};scene.background=new T.Color('#141312');scene.fog=new T.Fog('#26231f',55,300);
 const portrait=()=>innerWidth<innerHeight;
 const camera=new T.PerspectiveCamera(portrait()?44:34,innerWidth/innerHeight,.6,700);
 let composer=null;if(T.EffectComposer&&T.UnrealBloomPass&&T.RenderPass){try{const pr=renderer.getPixelRatio(),gl2=renderer.capabilities.isWebGL2;
@@ -1250,7 +1250,7 @@ const PLANTS=(T=>{
  const aglT=tex(256,256,(x,w,h)=>{x.fillStyle='#2f5a35';x.fillRect(0,0,w,h);const r=rnd(11);
   for(let i=0;i<70;i++){const px=w/2+(r()-.5)*w*.8,py=r()*h;x.fillStyle=r()<.7?'#cfd8b8':'#9fb98a';x.globalAlpha=.55+r()*.4;x.beginPath();x.ellipse(px,py,4+r()*14,2+r()*6,(px<w/2?-1:1)*.6,0,7);x.fill()}
   x.globalAlpha=1;x.fillStyle='#d7dcc0';x.fillRect(w/2-2,0,4,h)});
- const mat={leaf:M('#2f6a3c',{roughness:.45,side:T.DoubleSide,vertexColors:true}),leafY:M('#8a9a3a',{roughness:.5,side:T.DoubleSide,vertexColors:true}),
+ const mat={leaf:Object.assign(M('#1f5a28',{roughness:.62,side:T.DoubleSide,vertexColors:true}),{userData:{vivid:true}}),leafY:M('#8a9a3a',{roughness:.5,side:T.DoubleSide,vertexColors:true}),
   stem:M('#3f6b3a',{roughness:.6}),grass:M('#5f8f3f',{roughness:.7,side:T.DoubleSide,vertexColors:true}),agl:M('#ffffff',{map:aglT,roughness:.5,side:T.DoubleSide}),
   soil:M('#3a2a20',{roughness:1}),cream:M('#efe4d0',{roughness:.35}),white:M('#f4f1ea',{roughness:.4}),black:M('#1d1d1f',{roughness:.5}),
   concrete:M('#ffffff',{map:speck('#b9bdb8',['#8e938e','#d6d8d3','#6f746f'],2600,.7),roughness:.85}),
@@ -1261,15 +1261,37 @@ const PLANTS=(T=>{
    if(ng.attributes.color)C.set(ng.attributes.color.array,o*3);else C.fill(1,o*3,(o+c)*3);o+=c}
   const m=new T.BufferGeometry();m.setAttribute('position',new T.BufferAttribute(P,3));m.setAttribute('normal',new T.BufferAttribute(N,3));m.setAttribute('uv',new T.BufferAttribute(U,2));m.setAttribute('color',new T.BufferAttribute(C,3));return m}
  const tint=(g,v)=>{const n=g.attributes.position.count,a=new Float32Array(n*3).fill(v);g.setAttribute('color',new T.BufferAttribute(a,3));return g};
- /* a monstera leaf: heart-shaped blade with side splits and a few holes, folded along the midrib and drooping */
- function monLeaf(L,splits,r){const W=L*.48,pts=[],E=t=>{const y=L*(t*1.08-.1*Math.sin(Math.PI*Math.min(1,t*2.2)));return[W*Math.pow(Math.sin(Math.PI*Math.pow(t,.85)),.9),y]};
-  const side=s=>{const out=[];const S=[];for(let k=0;k<splits;k++)S.push(.2+.68*(k+.5)/splits+(r()-.5)*.04);
-   for(let i=0;i<=40;i++){const t=i/40;out.push(E(t));for(const st of S)if(Math.abs(t-st)<1/80){const[ex,ey]=E(st),d=.45+r()*.25;out.push([ex*(1-d),ey-L*.01]);out.push(E(st+.012))}}
-   return out.map(([x,y])=>[x*s,y])};
-  const R=side(1),Lf=side(-1).reverse(),sh=new T.Shape();sh.moveTo(0,L*.06);for(const[x,y]of R)sh.lineTo(x,y);for(const[x,y]of Lf)sh.lineTo(x,y);
-  for(let k=0;k<3;k++){const t=.3+k*.2,[ex]=E(t),y=L*t*1.02;for(const s of[-1,1]){const h=new T.Path();h.absellipse(s*ex*.3,y,L*.016,L*.03,0,Math.PI*2,false,0);sh.holes.push(h)}}
-  const g=new T.ShapeGeometry(sh,6),p=g.attributes.position,fold=.3+r()*.15,droop=.12+r()*.22;
-  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setXYZ(i,x,y,Math.abs(x)*fold+droop*y*y/L)}g.computeVertexNormals();return tint(g,.8+r()*.35)}
+ /* a monstera leaf (img2threejs v2 rebuild): broad ovate-cordate blade (width ~0.9 x length) with a heart notch at the petiole,
+    4-7 deep pinnate splits per side running from near the midrib out toward the tip, a row of fenestrations beside the midrib,
+    a V fold along the midrib, a lengthwise arch with a drooping tip, and a pale midrib line in the vertex colours.
+    Built in blade space: midrib along +y from the notch (0,0), lateral x, then lifted into z. */
+ function monLeaf(L,splits,r,mature){const W=L*.46,E=t=>{const w=W*Math.pow(Math.sin(Math.PI*Math.min(1,Math.pow(t,.78))),.82);return[w,L*(t*1.06-.13*Math.sin(Math.PI*Math.min(1,t*2.6)))]};
+  const S=[];for(let k=0;k<splits;k++)S.push(.3+.6*(k+.5)/splits+(r()-.5)*.05);const depth=S.map(()=>(mature?.58:.42)+r()*.17);
+  const e=.016,side=sg=>{const out=[];let k=0;for(let i=1;i<=56;i++){const t=i/56;
+    while(k<S.length&&S[k]-e<=t){const st=S[k],[m,my]=E(st),ix=m*(1-depth[k]),iy=my-L*.16*depth[k];/* the slit: in along the vein toward the midrib and base, then back out */
+     out.push(E(st-e),[ix+L*.005,iy-L*.003],[ix-L*.003,iy+L*.007],E(st+e));k++}
+    if(!S.some(st=>Math.abs(t-st)<e*1.2))out.push(E(t))}
+   return out.map(([x,y])=>[x*sg,y])};
+  const R=side(1),Lf=side(-1).reverse(),sh=new T.Shape();sh.moveTo(0,L*.05);for(const[x,y]of R)sh.lineTo(x,y);sh.lineTo(0,L*1.06);for(const[x,y]of Lf)sh.lineTo(x,y);sh.lineTo(0,L*.05);
+  if(mature)for(let k=0;k<S.length-1;k++){const t=(S[k]+S[k+1])/2;if(t>.82)continue;const[ex,ey]=E(t);for(const sg of[-1,1]){if(r()<.25)continue;const h=new T.Path(),hx=sg*ex*(.2+r()*.08),hy=ey-L*.05;
+    h.absellipse(hx,hy,L*.02,L*.04,0,Math.PI*2,sg<0,.0);sh.holes.push(h)}}
+  /* one level of conforming midpoint subdivision so the bend is sampled inside the blade, then an analytic surface normal so it shades as a smooth curve */
+  const g=sub4(new T.ShapeGeometry(sh,4)),p=g.attributes.position,n=p.count,col=new Float32Array(n*3),nor=new Float32Array(n*3),fold=.1+r()*.1,arch=.3+r()*.2,cup=.05+r()*.05,tone=.72+r()*.28;
+  for(let i=0;i<n;i++){const x=p.getX(i),y=p.getY(i),u=y/L,sx=Math.tanh(x/(L*.015));p.setXYZ(i,x,y,Math.abs(x)*fold-arch*L*(u-.32)*(u-.32)+arch*L*.1-cup*L*(x/W)*(x/W));
+   const dx=sx*fold-2*cup*L*x/(W*W),dy=-2*arch*(u-.32),k=1/Math.hypot(dx,dy,1);nor[i*3]=-dx*k;nor[i*3+1]=-dy*k;nor[i*3+2]=k;
+   const vein=Math.exp(-(x*x)/(L*L*.00012)),v=tone*(1+.3*vein)*(.88+.12*u);col[i*3]=v*1.02;col[i*3+1]=v;col[i*3+2]=v*.96}
+  g.setAttribute('color',new T.BufferAttribute(col,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));return g.toNonIndexed()}
+ function sub4(g){const P=[...g.attributes.position.array],I=g.index.array,out=[],mid={},m=(a,b)=>{const k=a<b?a+'_'+b:b+'_'+a;if(mid[k]===undefined){mid[k]=P.length/3;P.push((P[a*3]+P[b*3])/2,(P[a*3+1]+P[b*3+1])/2,(P[a*3+2]+P[b*3+2])/2)}return mid[k]};
+  for(let i=0;i<I.length;i+=3){const a=I[i],b=I[i+1],c=I[i+2],ab=m(a,b),bc=m(b,c),ca=m(c,a);out.push(a,ab,ca,ab,b,bc,ca,bc,c,ab,bc,ca)}
+  const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(P,3));o.setIndex(out);return o}
+ /* a tapered, arched petiole: rises from the soil, bends outward along a cubic curve and ends at the blade notch */
+ function petiole(a,reach,height,r0,r1){const out=new T.Vector3(Math.sin(a),0,Math.cos(a)),c=new T.CubicBezierCurve3(new T.Vector3(0,0,0),new T.Vector3(0,height*.5,0).addScaledVector(out,reach*.05),
+   new T.Vector3(0,height*.95,0).addScaledVector(out,reach*.45),new T.Vector3(0,height,0).addScaledVector(out,reach)),seg=12,rad=5,P=[],N=[],I=[],fr=c.computeFrenetFrames(seg,false);
+  for(let i=0;i<=seg;i++){const t=i/seg,pt=c.getPointAt(t),rr=r0+(r1-r0)*t;for(let j=0;j<=rad;j++){const v=j/rad*Math.PI*2,nx=Math.cos(v),ny=Math.sin(v),nn=fr.normals[i].clone().multiplyScalar(nx).addScaledVector(fr.binormals[i],ny);
+    P.push(pt.x+nn.x*rr,pt.y+nn.y*rr,pt.z+nn.z*rr);N.push(nn.x,nn.y,nn.z)}}
+  for(let i=0;i<seg;i++)for(let j=0;j<rad;j++){const a1=i*(rad+1)+j,b=a1+rad+1;I.push(a1,b,a1+1,b,b+1,a1+1)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setIndex(I);
+  return{g:g.toNonIndexed(),end:c.getPointAt(1),tan:c.getTangentAt(1)}}
  /* lance leaf for the aglaonema */
  function lance(L,r,wf){const W=L*(wf||.22),sh=new T.Shape();sh.moveTo(0,0);for(let i=1;i<=20;i++){const t=i/20;sh.lineTo(W*Math.sin(Math.PI*Math.pow(t,.7)),L*t)}for(let i=19;i>=1;i--){const t=i/20;sh.lineTo(-W*Math.sin(Math.PI*Math.pow(t,.7)),L*t)}
   const g=new T.ShapeGeometry(sh,4),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);u.setXY(i,.5+x/(W*2.2),y/L);p.setXYZ(i,x,y,Math.abs(x)*.3+.3*y*y/L)}g.computeVertexNormals();return g}
@@ -1277,9 +1299,16 @@ const PLANTS=(T=>{
  function onStem(geo,a,tilt,len,leafTilt,roll){const m=new T.Matrix4(),q=new T.Quaternion(),dir=new T.Vector3(Math.sin(tilt)*Math.sin(a),Math.cos(tilt),Math.sin(tilt)*Math.cos(a)),end=dir.clone().multiplyScalar(len);
   const e=new T.Euler(Math.PI/2-leafTilt,a,roll||0,'YXZ');q.setFromEuler(e);m.compose(end,q,new T.Vector3(1,1,1));const g=geo.clone();g.applyMatrix4(m);
   const st=new T.CylinderGeometry(.012*len+.006,.02*len+.008,len,5,1,true);st.translate(0,len/2,0);st.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dir)));return[g,st]}
- function monstera(seed,n,size,spread,lean){const r=rnd(seed),L=[],S=[],Y=[];for(let k=0;k<n;k++){const a=k*2.4+r()*.5,tilt=spread*(.35+r()*.75),len=size*(.95+r()*.6)*(1-tilt*.2);
-  const[g,st]=onStem(monLeaf(size*(.5+r()*.24),3+Math.floor(r()*3),r),a,tilt+lean,len,.4+r()*.65,(r()-.5)*.5);L.push(g);S.push(st)}
-  return{leaf:merge(L),leafY:Y.length?merge(Y):null,stem:merge(S)}}
+ function monstera(seed,n,size,spread,lean){const r=rnd(seed),L=[],S=[];
+  for(let k=0;k<n;k++){const age=1-k/Math.max(1,n-1)*.75,a=k*2.4+r()*.5,/* older leaves first: longer, wider reach, drooping; the last few are young, upright and small */
+   reach=size*(.14+spread*.7*age+r()*.1)+lean,height=size*(.72+.5*(1-age)+r()*.2),bl=size*(.5+.22*age+r()*.08),
+   {g:st,end,tan}=petiole(a,reach,height,.03*size,.017*size),leaf=monLeaf(bl,2+Math.round(age*2+r()*.8),r,age>.4);
+   /* blade frame: midrib heads outward and a little down for old leaves, up for young ones; blade face up */
+   const out=new T.Vector3(Math.sin(a),0,Math.cos(a)),pitch=(.5-age*1.05)+(r()-.5)*.3,D=out.clone().multiplyScalar(Math.cos(pitch)).add(new T.Vector3(0,Math.sin(pitch),0)).normalize(),
+    X=new T.Vector3().crossVectors(new T.Vector3(0,1,0),D).normalize(),Z=new T.Vector3().crossVectors(X,D).normalize();if(Z.y<0)Z.negate();
+   const m=new T.Matrix4().makeBasis(X,D,Z).premultiply(new T.Matrix4().makeRotationAxis(D,(r()-.5)*.5));m.setPosition(end.x,end.y,end.z);leaf.applyMatrix4(m);
+   L.push(leaf);S.push(st)}
+  return{leaf:merge(L),leafY:null,stem:merge(S)}}
  function aglaonema(seed,n,size){const r=rnd(seed),L=[],S=[];for(let k=0;k<n;k++){const a=k*2.4+r()*.4,tilt=.2+r()*.9,len=size*(.25+r()*.25);const[g,st]=onStem(lance(size*(.6+r()*.3),r),a,tilt,len,.6+r()*.6,(r()-.5)*.5);L.push(g);S.push(st)}return{agl:merge(L),stem:merge(S)}}
  function grass(seed,w,d,h,n){const r=rnd(seed),B=[];for(let k=0;k<n;k++){const x=(r()-.5)*w,z=(r()-.5)*d,hh=h*(.6+r()*.6),bw=.018+r()*.02,a=r()*6.28,lean=(r()-.5)*.6,g=new T.PlaneGeometry(bw,hh,1,4),p=g.attributes.position,c=new Float32Array(p.count*3);
    for(let i=0;i<p.count;i++){const t=(p.getY(i)+hh/2)/hh;p.setXYZ(i,p.getX(i)*(1-t*.9),t*hh,lean*t*t*hh*.5);const v=.45+t*.75;c[i*3]=c[i*3+1]=c[i*3+2]=v}g.setAttribute('color',new T.BufferAttribute(c,3));
@@ -1288,7 +1317,7 @@ const PLANTS=(T=>{
  const rb=(w,h,d,r)=>T.RoundedBoxGeometry?new T.RoundedBoxGeometry(w,h,d,3,r):new T.BoxGeometry(w,h,d);
  /* kinds: pot builder + foliage; all sized for a floor plant ~2.4 tall at scale 1 */
  const K={
-  ball:{pot:()=>[[lathe([[0,0],[.3,.02],[.48,.2],[.5,.38],[.44,.56],[.36,.64],[.34,.66],[0,.66]]),'black',0]],soil:[.34,.66],fol:()=>monstera(3,7,1.05,.55,0),top:.66},
+  ball:{pot:()=>[[lathe([[0,0],...Array.from({length:15},(_,i)=>{const a=-1.25+i/14*2.25;return[.25+.24*Math.cos(a)*1.02+.01,.3+.33*Math.sin(a)]}),[.33,.655],[.31,.66],[0,.66]].map(([x,y])=>[Math.max(0,x),Math.max(0,y)]),40),'black',0]],soil:[.34,.66],fol:()=>monstera(3,5,1.3,.45,0),top:.66},
   concrete:{pot:()=>[[new T.CylinderGeometry(.42,.4,.78,28),'concrete',.39],[new T.TorusGeometry(.405,.025,6,28).rotateX(Math.PI/2),'concrete',.78]],soil:[.39,.75],fol:()=>monstera(5,13,1.1,.42,0),top:.75},
   vase:{pot:()=>[[lathe([[0,0],[.28,0],[.33,.1],[.42,.45],[.44,.7],[.41,.82],[.38,.84],[0,.84]]),'vase',0]],soil:[.38,.82],fol:()=>monstera(9,11,1,.55,0),top:.82},
   white:{pot:()=>[[new T.CylinderGeometry(.36,.34,.62,28),'white',.31],[new T.TorusGeometry(.35,.02,6,28).rotateX(Math.PI/2),'white',.62]],soil:[.34,.6],fol:()=>monstera(13,9,1.1,.55,0),top:.6},
@@ -1305,14 +1334,16 @@ const PLANTS=(T=>{
   g.userData.crown=crown;return g}
  /* trailing vines with small heart leaves (pothos), hanging from a rim of radius R */
  function heart(L){const sh=new T.Shape();sh.moveTo(0,0);sh.bezierCurveTo(L*.55,L*.1,L*.5,L*.75,0,L);sh.bezierCurveTo(-L*.5,L*.75,-L*.55,L*.1,0,0);const g=new T.ShapeGeometry(sh,4),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,Math.abs(x)*.35)}g.computeVertexNormals();return g}
+ const vtint=(g,v,r)=>{const n=g.attributes.position.count,a=new Float32Array(n*3),va=r()<.35,c=va?[v*1.35,v*1.28,v*.85]:[v,v,v];for(let i=0;i<n;i++)a.set(c,i*3);g.setAttribute('color',new T.BufferAttribute(a,3));return g};
  function vines(seed,R,n,len,leafL,dense){const r=rnd(seed),Lv=[],St=[],hg=heart(leafL);
-  for(let k=0;k<n;k++){const a=k/n*6.28+r()*.4,ln=len*(.35+r()*.75),pts=[];let x=Math.sin(a)*R,z=Math.cos(a)*R,y=0;
-   for(let i=0;i<=12;i++){const t=i/12;pts.push(new T.Vector3(x+Math.sin(a)*(.12*Math.sin(t*3)+t*.12)+Math.sin(t*9+k)*.04,y-ln*t,z+Math.cos(a)*(.12*Math.sin(t*3)+t*.12)+Math.cos(t*7+k)*.04))}
-   const cv=new T.CatmullRomCurve3(pts);St.push(new T.TubeGeometry(cv,14,.006,3,false));const nl=Math.floor(ln/leafL*dense);
-   for(let i=0;i<nl;i++){const t=(i+.5)/nl,p=cv.getPoint(t),s=.6+r()*.6*(1-t*.4),q=new T.Quaternion().setFromEuler(new T.Euler(-1.2+r()*1.2,r()*6.28,r()-.5,'YXZ')),g=hg.clone();
-    g.applyMatrix4(new T.Matrix4().compose(p,q,new T.Vector3(s,s,s)));tint(g,.75+r()*.45);Lv.push(g)}}
-  /* a mound of leaves over the pot */
-  for(let i=0;i<n*6;i++){const a=r()*6.28,rr=r()*R*1.3,p=new T.Vector3(Math.sin(a)*rr,.03+r()*.12,Math.cos(a)*rr),s=.8+r()*.6,g=hg.clone();g.applyMatrix4(new T.Matrix4().compose(p,new T.Quaternion().setFromEuler(new T.Euler(-.3-r()*1.2,a,0,'YXZ')),new T.Vector3(s,s,s)));tint(g,.8+r()*.4);Lv.push(g)}
+  for(let k=0;k<n;k++){const a=k/n*6.28+r()*.5,ln=len*(.2+Math.pow(r(),.8)*.95),out=.1+r()*.16,pts=[];let x=Math.sin(a)*R,z=Math.cos(a)*R,y=.04;
+   /* each strand spills over the rim, bulges outward, then drops and drifts */
+   for(let i=0;i<=14;i++){const t=i/14,o=out*Math.sin(Math.min(1,t*2.2)*Math.PI/2)+t*.05;pts.push(new T.Vector3(x+Math.sin(a)*o+Math.sin(t*8+k)*.035,y-ln*Math.pow(t,1.08),z+Math.cos(a)*o+Math.cos(t*6+k)*.035))}
+   const cv=new T.CatmullRomCurve3(pts);St.push(new T.TubeGeometry(cv,16,.005,3,false));const nl=Math.floor(ln/leafL*dense);
+   for(let i=0;i<nl;i++){const t=(i+.3+r()*.4)/nl,p=cv.getPoint(t),s=(.55+r()*.55)*(1-t*.45),side=i%2?1:-1,q=new T.Quaternion().setFromEuler(new T.Euler(-.5-r()*1.1,a+side*(.6+r()*.8),side*(.3+r()*.4),'YXZ')),g=hg.clone();
+    g.applyMatrix4(new T.Matrix4().compose(p,q,new T.Vector3(s,s,s)));vtint(g,.7+r()*.45,r);Lv.push(g)}}
+  /* a full dome of leaves over the pot */
+  for(let i=0;i<n*5;i++){const a=r()*6.28,u=Math.sqrt(r()),rr=u*R*1.7,p=new T.Vector3(Math.sin(a)*rr,.02+Math.sqrt(1-u*u)*.09+r()*.04,Math.cos(a)*rr),s=.8+r()*.6,g=hg.clone();g.applyMatrix4(new T.Matrix4().compose(p,new T.Quaternion().setFromEuler(new T.Euler(-.65-u*.8-r()*.35,a+(r()-.5)*.8,(r()-.5)*.8,'YXZ')),new T.Vector3(s,s,s)));vtint(g,.78+r()*.4,r);Lv.push(g)}
   return{leaf:merge(Lv),stem:merge(St)}}
  /* a boston fern: arching fronds of small pinnae */
  function fern(seed,n,len){const r=rnd(seed),F=[];for(let k=0;k<n;k++){const a=k*2.4+r()*.3,tilt=.3+r()*1.1,ln=len*(.7+r()*.4);
@@ -1326,11 +1357,11 @@ const PLANTS=(T=>{
  function fernL(seed,n,size){const r=rnd(seed),F=[];for(let k=0;k<n;k++){const a=k*2.4+r()*.3,tilt=.4+r()*1.1,g=lance(size*(.8+r()*.4),r,.09),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+.5*p.getY(i)*p.getY(i)/size);g.computeVertexNormals();
   g.applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(Math.PI/2-tilt*.9,a,0,'YXZ')));g.deleteAttribute('uv');F.push(tint(g,.9+r()*.3))}return{leaf:merge(F)}}
  const HK={
-  hoopPothos:{hoop:.62,pot:'white',fol:()=>vines(31,.18,14,.8,.11,1.6)},
+  hoopPothos:{hoop:.62,pot:'white',fol:()=>vines(31,.18,18,1.1,.13,1.6)},
   hoopFern:{hoop:.6,pot:'white',fol:()=>fernL(37,24,.5)},
   hoopPearls:{hoop:.62,pot:'white',fol:()=>pearls(41,.17,60,.9)},
-  bowl:{bowl:true,fol:()=>vines(43,.26,11,1.5,.11,1.2)},
-  woven:{woven:true,fol:()=>vines(47,.22,20,1.5,.13,1.6)}};
+  bowl:{bowl:true,fol:()=>vines(43,.26,12,1.6,.14,1.0)},
+  woven:{woven:true,fol:()=>vines(47,.22,20,1.5,.18,1.3)}};
  const wovenT=tex(128,128,(x,w,h)=>{x.fillStyle='#6e5a45';x.fillRect(0,0,w,h);for(let j=0;j<16;j++)for(let i=0;i<16;i++){x.fillStyle=(i+j)%2?'#8a7258':'#55432f';x.fillRect(i*8,j*8+((i%2)*4),7,4)}});
  mat.woven=M('#ffffff',{map:wovenT,roughness:.9});mat.bowl=M('#7f93a3',{roughness:.35,metalness:.1});mat.cord=M('#1d1d1f',{roughness:.6});mat.wood=M('#d6b48a',{roughness:.6});mat.rail=M('#9a9da2',{roughness:.35,metalness:.6});
  const cord=(g,a,b)=>{const d=new T.Vector3().subVectors(b,a),o=new T.Mesh(new T.CylinderGeometry(.005,.005,d.length(),3),mat.cord);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(o)};
@@ -1534,15 +1565,15 @@ function marbleTex(){return tex(1024,720,(x,w,h)=>{const half=w/2,slab=half/2;
  const blot=(cx,cy,R,col,a,n=14,sy=1)=>{x.fillStyle=col;x.globalAlpha=a;x.beginPath();for(let k=0;k<=n;k++){const t=k/n*Math.PI*2,rr=R*(.6+r()*.5);x.lineTo(cx+Math.cos(t)*rr,cy+Math.sin(t)*rr*sy)}x.fill();x.globalAlpha=1};
  const vein=(px,py,len,col,lw)=>{x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(px,py);let a=r()*6.3;for(let k=0;k<len;k++){a+=(r()-.5)*.9;px+=Math.cos(a)*22;py+=Math.sin(a)*22;x.lineTo(px,py)}x.stroke()};
  const cluster=(cx,cy,R,n)=>{for(let i=0;i<n;i++){const a=r()*6.3,d=Math.pow(r(),.7)*R,k=r();blot(cx+Math.cos(a)*d,cy+Math.sin(a)*d,k<.5?2+r()*7:k<.85?3+r()*10:1.5+r()*4,k<.4?['#a8873f','#8f7438','#bf9f5c'][i%3]:k<.85?['#7f786e','#6a645b','#958e84'][i%3]:'#1c1a18',k<.85?.6+r()*.35:.9,8)}};
- const paint=(ox,kind)=>{x.save();x.beginPath();x.rect(ox,0,slab,h);x.clip();x.fillStyle='#f5f3ef';x.fillRect(ox,0,slab,h);
-  x.filter='blur(10px)';for(let i=0;i<10;i++)blot(ox+r()*slab,r()*h,40+r()*70,['#e4e0d8','#ddd7cc','#ece9e3'][i%3],.6);x.filter='none';
-  if(kind==='grey'){x.filter='blur(1.5px)';blot(ox+slab*.4,h*.5,slab*.5,'#938d84',.97,24,1.6);blot(ox+slab*.3,h*.28,slab*.28,'#8a847b',.95,16,1.2);blot(ox+slab*.8,h*.18,slab*.2,'#9a948b',.9,14,1.3);blot(ox+slab*.95,h*.55,slab*.14,'#8f897f',.9,12,2);x.filter='none';
-   for(let i=0;i<70;i++)blot(ox+slab*(.1+r()*.6),h*(.12+r()*.7),6+r()*18,['#aaa39a','#7f786f','#b6afa5'][i%3],.6,9);
-   x.strokeStyle='rgba(120,112,102,.6)';x.lineWidth=.9;for(let i=0;i<40;i++){x.beginPath();let px=ox+slab*(.15+r()*.55),py=h*(.15+r()*.65);x.moveTo(px,py);for(let k=0;k<4;k++){px+=(r()-.5)*30;py+=(r()-.5)*30;x.lineTo(px,py)}x.stroke()}
-   for(let i=0;i<5;i++)cluster(ox+slab*(.1+r()*.8),h*(.1+r()*.8),35,30);cluster(ox+slab*.5,h*.08,40,40);
-   for(let i=0;i<6;i++)blot(ox+slab*(.55+r()*.4),h*(.05+r()*.3),3+r()*7,'#1e1b19',.9,7)}
-  else{for(let i=0;i<9;i++)cluster(ox+slab*(.1+r()*.8),h*(i/9+r()*.08),55+r()*30,70);for(let i=0;i<10;i++)blot(ox+r()*slab,r()*h,15+r()*25,'#a8a29a',.4,12)}
-  for(let i=0;i<16;i++)vein(ox+r()*slab,r()*h,8+r()*12,'rgba(95,88,80,.65)',.8+r()*1.2);for(let i=0;i<4;i++)vein(ox+r()*slab,r()*h,6,'rgba(190,160,100,.5)',1);
+ /* soft cloudy grey masses broken by a crackle of fine dark veins, the way the reference slabs read */
+ const cloud=(cx,cy,R,n,dark,sx=1.6)=>{x.filter='blur(9px)';for(let i=0;i<n;i++){const a=r()*6.3,d=Math.pow(r(),.6)*R,v=dark?105+r()*45|0:160+r()*40|0;x.fillStyle=`rgba(${v},${v-2},${v-5},${.3+r()*.3})`;x.beginPath();x.ellipse(cx+Math.cos(a)*d*sx,cy+Math.sin(a)*d,R*(.3+r()*.4),R*(.2+r()*.3),r()*3,0,7);x.fill()}
+  x.filter='blur(1.5px)';for(let i=0;i<n*2;i++){const a=r()*6.3,d=Math.pow(r(),.8)*R,v=dark?80+r()*50|0:130+r()*40|0;x.fillStyle=`rgba(${v},${v-3},${v-7},${.35+r()*.35})`;x.beginPath();const px=cx+Math.cos(a)*d*sx,py=cy+Math.sin(a)*d,k=5+(r()*3|0),rr=3+r()*12;for(let j=0;j<k;j++){const t=j/k*6.3,q=rr*(.5+r()*.6);x.lineTo(px+Math.cos(t)*q,py+Math.sin(t)*q)}x.fill()}
+  x.filter='none';x.lineWidth=.8;for(let i=0;i<n*1.4;i++){x.strokeStyle=i%7?`rgba(70,65,60,${.35+r()*.35})`:'rgba(176,146,92,.6)';x.beginPath();let px=cx+(r()-.5)*R*2*sx,py=cy+(r()-.5)*R*2,a=r()*6.3;x.moveTo(px,py);for(let k=0;k<6;k++){a+=(r()-.5)*1.5;px+=Math.cos(a)*9;py+=Math.sin(a)*9;x.lineTo(px,py)}x.stroke()}};
+ const paint=(ox,kind)=>{x.save();x.beginPath();x.rect(ox,0,slab,h);x.clip();x.fillStyle='#f4f2ee';x.fillRect(ox,0,slab,h);
+  x.filter='blur(22px)';for(let i=0;i<9;i++){x.fillStyle=['rgba(205,200,192,.45)','rgba(190,186,178,.35)','rgba(225,221,214,.6)'][i%3];x.beginPath();x.ellipse(ox+r()*slab,r()*h,60+r()*90,30+r()*60,r()*3,0,7);x.fill()}x.filter='none';
+  if(kind==='grey'){cloud(ox+slab*.5,h*.4,slab*.5,60,true,.9);cloud(ox+slab*.85,h*.12,slab*.25,24,true);cloud(ox+slab*.25,h*.8,slab*.3,24,false)}
+  else{cloud(ox+slab*.65,h*.25,slab*.32,30,false);cloud(ox+slab*.3,h*.62,slab*.4,40,true,.9);cloud(ox+slab*.8,h*.9,slab*.22,16,false)}
+  for(let i=0;i<14;i++)vein(ox+r()*slab,r()*h,8+r()*12,'rgba(110,104,96,.45)',.6+r()*.9);for(let i=0;i<3;i++)vein(ox+r()*slab,r()*h,6,'rgba(190,160,100,.45)',.9);
   x.restore()};
  sd=23;paint(0,'ochre');sd=41;paint(slab,'grey');
  x.save();x.translate(w,0);x.scale(-1,1);x.drawImage(x.canvas,0,0,half,h,0,0,half,h);x.restore()})}/* book-matched: A B | B' A' */
@@ -1667,7 +1698,7 @@ function buildLounge2(){const g=new T.Group();sd=57;const C=[.3,-1.2],RA=4.1,d2r
  const fab=new T.MeshStandardMaterial({color:'#ece5d9',map:boucle('#ffffff',3),roughness:1}),fab2=new T.MeshStandardMaterial({color:'#e3dbcd',map:boucle('#ffffff',4),roughness:1});
  const tan=M('#9a735c',{roughness:.85}),tan2=M('#87634f',{roughness:.85}),crm=M('#f1ebe1',{roughness:.95}),blk=M('#1c1b1a',{roughness:.5}),knit=new T.MeshStandardMaterial({color:'#ffffff',map:checkTex(),roughness:1,side:T.DoubleSide});
  /* round ribbed rug: concentric loops drawn on the cap of a low disc */
- const rt=tex(1024,1024,(x,W,H)=>{x.fillStyle='#7d7671';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2;for(let k=8;k<W/2;k+=9){x.strokeStyle=(k/9|0)%2?'rgba(40,36,34,.3)':'rgba(235,232,228,.14)';x.lineWidth=3.2;x.beginPath();for(let a=0;a<=6.3;a+=.05){const rr=k*(1+.025*Math.sin(a*2+k*.01));x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.96)}x.stroke()}});
+ const rt=tex(1024,1024,(x,W,H)=>{x.fillStyle='#857d77';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2;for(let k=8;k<W/2;k+=8){x.strokeStyle=(k/8|0)%2?'rgba(50,45,42,.16)':'rgba(240,236,230,.1)';x.lineWidth=2.6;x.beginPath();for(let a=0;a<=6.3;a+=.05){const rr=k*(1+.025*Math.sin(a*2+k*.01));x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.96)}x.stroke()}});
  const rug=mk(g,new T.CylinderGeometry(5.9,5.9,.04,72),[new T.MeshStandardMaterial({color:'#68625e',roughness:1}),new T.MeshStandardMaterial({map:rt,roughness:1}),new T.MeshStandardMaterial({color:'#68625e'})],C[0],.02,C[1]);rug.castShadow=false;
  /* sofas: a long crescent to the south facing the TV, a shorter arc to the east */
  const sA=curvedSofa(g,C[0],C[1],RA,-72*d2r,30*d2r,fab,fab2,blk),sB=curvedSofa(g,C[0],C[1],RA,72*d2r,120*d2r,fab,fab2,blk);
@@ -1679,11 +1710,11 @@ function buildLounge2(){const g=new T.Group();sd=57;const C=[.3,-1.2],RA=4.1,d2r
  /* grey check throws over the seat edge */
  {const[x,z]=onArc(-30,RA-.15);throwOn(g,x,z,-30*d2r+Math.PI,knit)}{const[x,z]=onArc(106,RA-.15);throwOn(g,x,z,100*d2r+Math.PI,knit)}
  /* pebble coffee table: amber smoked glass on three terracotta drums */
- const ps=new T.Shape(),pp=[[-1.15,.1],[-.7,-.62],[.4,-.7],[1.2,-.25],[1.0,.45],[.1,.7],[-.8,.6]];{const cv=new T.CatmullRomCurve3(pp.map(([a,b])=>new T.Vector3(a,b,0)),true);cv.getPoints(48).forEach((p,i)=>i?ps.lineTo(p.x,p.y):ps.moveTo(p.x,p.y))}
+ const ps=new T.Shape(),pp=[[-1.25,.05],[-1.0,-.5],[-.2,-.62],[.85,-.42],[1.25,-.05],[.9,.32],[0,.62],[-.85,.5]];{const cv=new T.CatmullRomCurve3(pp.map(([a,b])=>new T.Vector3(a,b,0)),true);cv.getPoints(48).forEach((p,i)=>i?ps.lineTo(p.x,p.y):ps.moveTo(p.x,p.y))}
  const gt=new T.ExtrudeGeometry(ps,{depth:.05,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:1});gt.rotateX(-Math.PI/2);
  const amber=M('#9c7058',{transparent:true,opacity:.62,roughness:.06,metalness:.1,depthWrite:false}),terra=M('#8a5e4c',{roughness:.85});
- const ct=new T.Group();ct.position.set(C[0]+.1,0,C[1]+.1);ct.rotation.y=.35;ct.scale.set(1.3,1,1.3);g.add(ct);mk(ct,gt,amber,0,.6,0,false);
- for(const[x,z,h]of[[-.6,.1,.6],[.55,-.3,.6],[.35,.35,.6]])mk(ct,cyl(.21,.21,h,24),terra,x,h/2,z);
+ const ct=new T.Group();ct.position.set(C[0]+.1,0,C[1]+.1);ct.rotation.y=.35;ct.scale.set(1.4,1,1.4);g.add(ct);mk(ct,gt,amber,0,.6,0,false);
+ for(const[x,z,h]of[[-.7,.05,.6],[.6,-.22,.6],[.05,.38,.6]])mk(ct,cyl(.19,.19,h,24),terra,x,h/2,z);
  const mg=tex(128,96,(x,W,H)=>{x.fillStyle='#f4f2ee';x.fillRect(0,0,W,H);x.fillStyle='#3a3734';x.fillRect(8,10,52,70);x.fillStyle='#9a9590';for(let i=0;i<8;i++)x.fillRect(70,12+i*9,48,3)});
  mk(ct,new T.BoxGeometry(.6,.012,.44),new T.MeshStandardMaterial({map:mg,roughness:.7}),-.3,.67,-.15,false).rotation.y=.4;
  const gl=new T.MeshStandardMaterial({color:'#e8eef0',transparent:true,opacity:.35,roughness:.05,depthWrite:false});
@@ -1714,17 +1745,38 @@ function buildLounge2(){const g=new T.Group();sd=57;const C=[.3,-1.2],RA=4.1,d2r
 
 /* ---------- dining: oval marble top on a dark pedestal, eight sage tub chairs, tabletop vases ---------- */
 function stadium(L,W){const s=new T.Shape(),r2=W/2,h=L/2-r2;s.moveTo(-h,-r2);s.lineTo(h,-r2);s.absarc(h,0,r2,-Math.PI/2,Math.PI/2,false);s.lineTo(-h,r2);s.absarc(-h,0,r2,Math.PI/2,Math.PI*1.5,false);return s}
+/* tub dining chair (img2threejs v2 rebuild from the dining reference): one continuous upholstered shell that wraps the back and
+   slopes down into the arms, with a rounded top edge; the arm ends drop to the floor as flat panel legs, two square back legs,
+   a loose seat cushion, all in sage upholstery */
+function tubShell(R,t,y0,hb,ha,al){const seg=40,P=[],I=[],ring=[[R-t,0],[R-t,1],[R-t*.72,1.02],[R-t/2,1.04],[R-t*.28,1.02],[R,1],[R,0]];
+ const H=th=>{const u=Math.min(1,Math.max(0,(Math.abs(th)/al-.28)/.72)),sm=u*u*(3-2*u);return hb-(hb-ha)*sm};
+ for(let i=0;i<=seg;i++){const th=-al+2*al*i/seg,h=H(th),sx=Math.sin(th),cz=-Math.cos(th);for(const[r,f]of ring){const yy=f===0?y0:y0+h*f+(f>1?(f-1)*t*.9/.04*.04:0);P.push(sx*r,f===0?y0:y0+h+(f-1)*t*1.1,cz*r)}}
+ const n=ring.length;for(let i=0;i<seg;i++)for(let j=0;j<n-1;j++){const a=i*n+j,b=a+n;I.push(a,b,a+1,b,b+1,a+1)}
+ /* close both arm ends */for(const i of[0,seg]){const o=i*n;for(let j=1;j<n-2;j++)i?I.push(o,o+j+1,o+j):I.push(o,o+j,o+j+1)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g}
 function tubChair(g,x,z,ry,sage,sage2){const c=new T.Group();c.position.set(x,0,z);c.rotation.y=ry;g.add(c);
- for(const[lx,lz]of[[-.28,-.26],[.28,-.26],[-.28,.26],[.28,.26]])mk(c,RBX(.07,.6,.07,.02),sage2,lx,.3,lz);
- mk(c,RBX(.78,.18,.74,.07),sage,0,.66,.02);
- const sh=new T.CylinderGeometry(.42,.4,.5,24,1,true,Math.PI*.62,Math.PI*1.76);const w=mk(c,sh,new T.MeshStandardMaterial({color:sage.color,roughness:.85,side:T.DoubleSide}),0,.98,-.02);w.scale.set(1,1,.95);
- const rg=new T.TorusGeometry(.415,.045,8,32,Math.PI*1.76);rg.rotateZ(Math.PI*.12);rg.rotateX(-Math.PI/2);mk(c,rg,sage2,0,1.23,-.02);
+ const R=.42,t=.06,al=2.15,y0=.58;
+ mk(c,tubShell(R,t,y0,.58,.2,al),sage,0,0,.04);
+ mk(c,RBX(.68,.1,.6,.045),sage,0,.66,.08);/* thin seat cushion sitting inside the shell */
+ mk(c,RBX(.72,.06,.64,.02),sage2,0,.6,.06);/* seat deck flush with the shell bottom */
+ for(const sx of[-1,1]){const th=sx*al,px=Math.sin(th)*(R-t/2),pz=-Math.cos(th)*(R-t/2)+.04;const leg=mk(c,RBX(.055,.6,.08,.012),sage2,px,.3,pz);leg.rotation.y=-th;/* slim front legs straight under the arm ends */
+  const bl=mk(c,RBX(.05,.6,.05,.012),sage2,sx*.27,.3,-.26);bl.rotation.z=sx*.05;bl.rotation.x=.07}/* slightly splayed square back legs */
  return c}
+/* dining marble (rebuild): white slab with soft grey cloud, and one dramatic breccia patch toward one end: dark grey chips with
+   gold rims and crackle veins, as in the reference photo */
+function pietraTex(){return tex(1024,512,(x,W,H)=>{sd=77;x.fillStyle='#efede9';x.fillRect(0,0,W,H);
+ x.filter='blur(18px)';for(let i=0;i<14;i++){x.fillStyle=`rgba(${150+r()*40|0},${148+r()*40|0},${145+r()*40|0},${.08+r()*.1})`;x.beginPath();x.ellipse(r()*W,r()*H,80+r()*200,30+r()*80,r()*3,0,7);x.fill()}
+ const cx=W*.64,cy=H*.56;x.filter='blur(14px)';for(let i=0;i<16;i++){const v=120+r()*40|0;x.fillStyle=`rgba(${v},${v-2},${v-4},${.22+r()*.2})`;x.beginPath();x.ellipse(cx+(r()-.5)*W*.4,cy+(r()-.5)*H*.3,60+r()*90,18+r()*30,(r()-.5)*.6,0,7);x.fill()}
+ x.filter='blur(1.2px)';const chip=(px,py,rad,fill)=>{x.beginPath();const k=5+(r()*4|0);for(let j=0;j<k;j++){const a=j/k*6.283+r()*.5,rr=rad*(.55+r()*.6);j?x.lineTo(px+Math.cos(a)*rr,py+Math.sin(a)*rr):x.moveTo(px+Math.cos(a)*rr,py+Math.sin(a)*rr)}x.closePath();x.fillStyle=fill;x.fill()};
+ for(let i=0;i<160;i++){const px=cx+(r()-.5)*W*.4,py=cy+(r()-.5)*H*.36,d=Math.hypot((px-cx)/(W*.2),(py-cy)/(H*.18));if(d>1||r()<d*.6)continue;const v=60+r()*60|0;chip(px,py,2+r()*11*(1.1-d),`rgba(${v},${v-3},${v-6},${.45+r()*.35})`)}
+ x.filter='blur(.6px)';for(let i=0;i<40;i++){const gold=i%3==0;x.strokeStyle=gold?`rgba(176,146,92,${.55+r()*.35})`:`rgba(62,58,55,${.4+r()*.3})`;x.lineWidth=gold?.8+r():.5+r()*1.2;x.beginPath();let px=cx+(r()-.5)*W*.38,py=cy+(r()-.5)*H*.3,a=r()*6.3;x.moveTo(px,py);for(let k=0;k<8;k++){a+=(r()-.5)*1.4;px+=Math.cos(a)*11;py+=Math.sin(a)*11;x.lineTo(px,py)}x.stroke()}x.filter='none';
+ for(let i=0;i<9;i++){x.strokeStyle=`rgba(120,116,112,${.2+r()*.25})`;x.lineWidth=.5+r()*1.2;x.beginPath();let px=r()*W,py=r()*H,a=r()*6.3;x.moveTo(px,py);for(let k=0;k<24;k++){a+=(r()-.5)*.5;px+=Math.cos(a)*22;py+=Math.sin(a)*22;x.lineTo(px,py)}x.stroke()}})}
 function buildDining(){const g=new T.Group();sd=63;
- const sage=M('#7f8d77',{roughness:.88}),sage2=M('#73816b',{roughness:.85}),bz=M('#2c2a28',{roughness:.45,metalness:.3});
+ const sage=M('#7f8d77',{roughness:.88}),sage2=M('#73816b',{roughness:.85}),bz=M('#4a4542',{roughness:.45,metalness:.3});
  const top=new T.ExtrudeGeometry(stadium(4.4,1.95),{depth:.07,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:2,curveSegments:24});top.rotateX(-Math.PI/2);
  const uv=top.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(uv.getX(i)+2.2)/4.4,(uv.getY(i)+1)/2);
- const mt=new T.MeshStandardMaterial({map:veinTex('#f0eeea','#6e6860',30,17,1024,512,[70,['#8d8882','#6f6a64','#a7a29b','#4d4843','#b49a6a'],.6,.45]),roughness:.1});mk(g,top,mt,0,1.13,0);
+ const mt=new T.MeshStandardMaterial({map:pietraTex(),roughness:.12});mk(g,top,mt,0,1.13,0);
+ mk(g,new T.ExtrudeGeometry(stadium(4.3,1.86),{depth:.03,bevelEnabled:false,curveSegments:24}).rotateX(-Math.PI/2),M('#2b2725',{roughness:.5}),0,1.1,0);/* thin dark under-slab line */
  const ped=new T.ExtrudeGeometry(stadium(2.5,.8),{depth:1.08,bevelEnabled:false,curveSegments:20});ped.rotateX(-Math.PI/2);mk(g,ped,bz,0,0,0);mk(g,RBX(2.6,.06,.9,.02),bz,0,1.1,0);
  const seats=[[-1.4,1.42,Math.PI],[0,1.42,Math.PI],[1.4,1.42,Math.PI],[-1.4,-1.42,0],[0,-1.42,0],[1.4,-1.42,0],[-2.75,0,Math.PI/2],[2.75,0,-Math.PI/2]];
  seats.forEach(([x,z,ry])=>tubChair(g,x,z,ry+(ry===0||ry===Math.PI?0:0),sage,sage2));
