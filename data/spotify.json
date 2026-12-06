@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T19:16:16.403Z",
+  "updated": "2026-12-06T19:17:58.088Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -113,18 +113,18 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0292cca9def83eeb36c43f6c80"
     },
     {
-      "name": "Darling U",
-      "artist": "邹沛沛",
-      "id": "1A8XG5XvHyjMIcguyxfHqX",
-      "url": "https://open.spotify.com/track/1A8XG5XvHyjMIcguyxfHqX",
-      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
-    },
-    {
       "name": "Bags",
       "artist": "Clairo",
       "id": "1wicceeNVtcnym2YjiOmyj",
       "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
       "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+    },
+    {
+      "name": "Darling U",
+      "artist": "邹沛沛",
+      "id": "1A8XG5XvHyjMIcguyxfHqX",
+      "url": "https://open.spotify.com/track/1A8XG5XvHyjMIcguyxfHqX",
+      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
       "name": "蜕",
@@ -191,7 +191,7 @@
       "name": "wave to earth - the pieces world tour 2026 setlist",
       "id": "231mhcJvlqHFs3JhJS51pO",
       "url": "https://open.spotify.com/playlist/231mhcJvlqHFs3JhJS51pO",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f862adb7f9d7c1b043ff41f6",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72cf862adb7f9d7c1b043ff41f6",
       "count": 22,
       "owner": "aghi_nfs"
     },
@@ -215,7 +215,7 @@
       "name": "vibe",
       "id": "74Tf0jcOfsRcDyg0IT4VM0",
       "url": "https://open.spotify.com/playlist/74Tf0jcOfsRcDyg0IT4VM0",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
       "count": 44,
       "owner": "Shonn"
     },
@@ -263,7 +263,7 @@
       "name": "aux",
       "id": "01qGOasKf4X1RHteMtvYvF",
       "url": "https://open.spotify.com/playlist/01qGOasKf4X1RHteMtvYvF",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
       "count": 153,
       "owner": "Shonn"
     },
@@ -271,7 +271,7 @@
       "name": "ylia",
       "id": "3VZfsZHACsxwq6sM2ye1qV",
       "url": "https://open.spotify.com/playlist/3VZfsZHACsxwq6sM2ye1qV",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84e1d229b2d88b4e7b49a66bc5",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84e1d229b2d88b4e7b49a66bc5",
       "count": 11,
       "owner": "Shonn"
     }
