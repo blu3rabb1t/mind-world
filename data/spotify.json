@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T19:17:58.088Z",
+  "updated": "2026-12-08T00:32:43.683Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -14,16 +14,16 @@
       "image": "https://i.scdn.co/image/ab676161000051740654e511623cba4e0e9e2f0c"
     },
     {
-      "name": "One Direction",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/4AK6F7OLvEQ5QYCBNiQWHq",
-      "image": "https://i.scdn.co/image/289c7f686f5b78ceeb224453cf9a15697a678a79"
-    },
-    {
       "name": "Ariana Grande",
       "genre": "",
       "url": "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR",
       "image": "https://i.scdn.co/image/ab6761610000517468412f2d0177a9ebc265ff58"
+    },
+    {
+      "name": "One Direction",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/4AK6F7OLvEQ5QYCBNiQWHq",
+      "image": "https://i.scdn.co/image/289c7f686f5b78ceeb224453cf9a15697a678a79"
     },
     {
       "name": "Yel",
@@ -85,13 +85,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
-      "name": "Take A Chance With Me",
-      "artist": "NIKI",
-      "id": "21acb66djKRlDPJOXRBCkc",
-      "url": "https://open.spotify.com/track/21acb66djKRlDPJOXRBCkc",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
-    },
-    {
       "name": "Ever Seen",
       "artist": "beabadoobee",
       "id": "505HhtdgN8lynQcJQCcIiD",
@@ -106,18 +99,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
-      "name": "Second Chance",
-      "artist": "SABAI, Hoang, Rosie Darling",
-      "id": "7dTScJkjAfRxymKi47skEl",
-      "url": "https://open.spotify.com/track/7dTScJkjAfRxymKi47skEl",
-      "image": "https://i.scdn.co/image/ab67616d00001e0292cca9def83eeb36c43f6c80"
-    },
-    {
-      "name": "Bags",
-      "artist": "Clairo",
-      "id": "1wicceeNVtcnym2YjiOmyj",
-      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
-      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+      "name": "Take A Chance With Me",
+      "artist": "NIKI",
+      "id": "21acb66djKRlDPJOXRBCkc",
+      "url": "https://open.spotify.com/track/21acb66djKRlDPJOXRBCkc",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
     },
     {
       "name": "Darling U",
@@ -131,6 +117,20 @@
       "artist": "邹沛沛",
       "id": "1t4D0oPge7VFg3SNCouFV1",
       "url": "https://open.spotify.com/track/1t4D0oPge7VFg3SNCouFV1",
+      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
+    },
+    {
+      "name": "Bags",
+      "artist": "Clairo",
+      "id": "1wicceeNVtcnym2YjiOmyj",
+      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+    },
+    {
+      "name": "月下灰",
+      "artist": "邹沛沛",
+      "id": "1GOWss4qb7kNRQK0vd3dYG",
+      "url": "https://open.spotify.com/track/1GOWss4qb7kNRQK0vd3dYG",
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     }
   ],
@@ -150,13 +150,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e021df393f4cf29c80c04456f77"
     },
     {
-      "name": "Nicole",
-      "artist": "NIKI",
-      "id": "0Cu6JzzodKQ5Lzccubu5zj",
-      "url": "https://open.spotify.com/album/0Cu6JzzodKQ5Lzccubu5zj",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
-    },
-    {
       "name": "This Is How Tomorrow Moves",
       "artist": "beabadoobee",
       "id": "5oT7xqbRbQCevZ0XC5aBFu",
@@ -164,11 +157,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e027d9a2e7835a178df7b0153aa"
     },
     {
-      "name": "Second Chance",
-      "artist": "SABAI, Hoang, Rosie Darling",
-      "id": "1aMBWaKHw8QjhGeiZ8Cmqt",
-      "url": "https://open.spotify.com/album/1aMBWaKHw8QjhGeiZ8Cmqt",
-      "image": "https://i.scdn.co/image/ab67616d00001e0292cca9def83eeb36c43f6c80"
+      "name": "Nicole",
+      "artist": "NIKI",
+      "id": "0Cu6JzzodKQ5Lzccubu5zj",
+      "url": "https://open.spotify.com/album/0Cu6JzzodKQ5Lzccubu5zj",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
     },
     {
       "name": "Immunity",
@@ -191,8 +184,8 @@
       "name": "wave to earth - the pieces world tour 2026 setlist",
       "id": "231mhcJvlqHFs3JhJS51pO",
       "url": "https://open.spotify.com/playlist/231mhcJvlqHFs3JhJS51pO",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72cf862adb7f9d7c1b043ff41f6",
-      "count": 22,
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f862adb7f9d7c1b043ff41f6",
+      "count": 21,
       "owner": "aghi_nfs"
     },
     {
@@ -231,7 +224,7 @@
       "name": "dream",
       "id": "5oyiGOtTX3MBRalM3hMjZg",
       "url": "https://open.spotify.com/playlist/5oyiGOtTX3MBRalM3hMjZg",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
       "count": 23,
       "owner": "Shonn"
     },
@@ -247,7 +240,7 @@
       "name": "+268",
       "id": "0mcXUlhoo6j5622Urn5l0N",
       "url": "https://open.spotify.com/playlist/0mcXUlhoo6j5622Urn5l0N",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8443c61a3de25ad615cc789d90",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8443c61a3de25ad615cc789d90",
       "count": 27,
       "owner": "yeoni"
     },
@@ -271,7 +264,7 @@
       "name": "ylia",
       "id": "3VZfsZHACsxwq6sM2ye1qV",
       "url": "https://open.spotify.com/playlist/3VZfsZHACsxwq6sM2ye1qV",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84e1d229b2d88b4e7b49a66bc5",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84e1d229b2d88b4e7b49a66bc5",
       "count": 11,
       "owner": "Shonn"
     }
