@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T22:25:54.255Z",
+  "updated": "2026-12-10T01:32:09.997Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -14,12 +14,6 @@
       "image": "https://i.scdn.co/image/ab676161000051740654e511623cba4e0e9e2f0c"
     },
     {
-      "name": "Ariana Grande",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR",
-      "image": "https://i.scdn.co/image/ab6761610000517468412f2d0177a9ebc265ff58"
-    },
-    {
       "name": "One Direction",
       "genre": "",
       "url": "https://open.spotify.com/artist/4AK6F7OLvEQ5QYCBNiQWHq",
@@ -30,6 +24,12 @@
       "genre": "",
       "url": "https://open.spotify.com/artist/6vz9KUVgEo1gXIobqiwJ15",
       "image": "https://i.scdn.co/image/ab67616100005174a9804db8400ffcc3372a0c2e"
+    },
+    {
+      "name": "Ariana Grande",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR",
+      "image": "https://i.scdn.co/image/ab6761610000517468412f2d0177a9ebc265ff58"
     },
     {
       "name": "Bruno Mars",
@@ -44,22 +44,22 @@
       "image": "https://i.scdn.co/image/ab67616100005174f8ea4df82da2c0112ab6ef76"
     },
     {
-      "name": "Taylor Swift",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02",
-      "image": "https://i.scdn.co/image/ab6761610000517412184bdd29403de54cb9d9c7"
-    },
-    {
       "name": "WENDY",
       "genre": "",
       "url": "https://open.spotify.com/artist/0FRUZvZNPzM3YJMABJxf2K",
       "image": "https://i.scdn.co/image/ab676161000051742819ebe6bfea401f64744b2c"
     },
     {
-      "name": "Charlie Puth",
+      "name": "beabadoobee",
       "genre": "",
-      "url": "https://open.spotify.com/artist/6VuMaDnrHyPL1p4EHjYLi7",
-      "image": "https://i.scdn.co/image/ab676161000051746721f541fb123145d4cb3ace"
+      "url": "https://open.spotify.com/artist/35l9BRT7MXmM8bv2WDQiyB",
+      "image": "https://i.scdn.co/image/ab676161000051748724b689605796e605b6b439"
+    },
+    {
+      "name": "NewJeans",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/6HvZYsbFfjnjFrWF950C9d",
+      "image": "https://i.scdn.co/image/ab67616100005174841bdcf28a956f3a384ffcf4"
     }
   ],
   "topTracks": [
@@ -106,18 +106,18 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
     },
     {
-      "name": "Bags",
-      "artist": "Clairo",
-      "id": "1wicceeNVtcnym2YjiOmyj",
-      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
-      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
-    },
-    {
       "name": "Darling U",
       "artist": "邹沛沛",
       "id": "1A8XG5XvHyjMIcguyxfHqX",
       "url": "https://open.spotify.com/track/1A8XG5XvHyjMIcguyxfHqX",
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
+    },
+    {
+      "name": "Bags",
+      "artist": "Clairo",
+      "id": "1wicceeNVtcnym2YjiOmyj",
+      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
     },
     {
       "name": "蜕",
@@ -127,11 +127,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
-      "name": "月下灰",
-      "artist": "邹沛沛",
-      "id": "1GOWss4qb7kNRQK0vd3dYG",
-      "url": "https://open.spotify.com/track/1GOWss4qb7kNRQK0vd3dYG",
-      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
+      "name": "Roses (feat. ROZES)",
+      "artist": "The Chainsmokers, ROZES",
+      "id": "6O6M7pJLABmfBRoGZMu76Y",
+      "url": "https://open.spotify.com/track/6O6M7pJLABmfBRoGZMu76Y",
+      "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
     }
   ],
   "albums": [
@@ -169,6 +169,13 @@
       "id": "0TIiUHKaFu347OToFlHjW2",
       "url": "https://open.spotify.com/album/0TIiUHKaFu347OToFlHjW2",
       "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+    },
+    {
+      "name": "The Chainsmokers- Japan Special Edition",
+      "artist": "The Chainsmokers",
+      "id": "3ShQFl9FladFKlonwPGZFc",
+      "url": "https://open.spotify.com/album/3ShQFl9FladFKlonwPGZFc",
+      "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
     }
   ],
   "playlists": [
@@ -208,7 +215,7 @@
       "name": "vibe",
       "id": "74Tf0jcOfsRcDyg0IT4VM0",
       "url": "https://open.spotify.com/playlist/74Tf0jcOfsRcDyg0IT4VM0",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
       "count": 44,
       "owner": "Shonn"
     },
@@ -232,7 +239,7 @@
       "name": "aux 2",
       "id": "3fTgvoK1F6gDNSCJCRFhtX",
       "url": "https://open.spotify.com/playlist/3fTgvoK1F6gDNSCJCRFhtX",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
       "count": 8,
       "owner": "Shonn"
     },
