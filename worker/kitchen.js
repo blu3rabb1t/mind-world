@@ -11,6 +11,8 @@
 //   POST /wall {col, ids}         choose which photos (col photo) or art (col art) hang in the room's frames, in order
 //   GET  /volley                  public: volleyball season stats (intramural wins, shirts collected, slunks)
 //   POST /volley {stats}          replace the volleyball season stats
+//   GET  /shelf                   public: bedroom trackers (collectible counts, Pokémon cards, closet wishlist)
+//   POST /shelf {shelf}           replace the bedroom trackers
 //   GET  /atlas                   public: the travel atlas (places visited, wishlist, trips)
 //   POST /atlas {atlas}           replace the travel atlas
 // Passphrase goes in the Authorization header as "Bearer <passphrase>".
@@ -19,6 +21,23 @@ import { findRecipe, findSpots, addRecipe, addSpots, str } from '../scripts/kitc
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+// Bedroom trackers: keep only known counters, short text and https links.
+const SHELF_COUNTS = ['smiski', 'hirono', 'dimoo', 'pop', 'duck'], SHELF_POKE = ['cards', 'graded', 'sealed'];
+const shNum = (v, max) => { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(max, v)) : 0; };
+const shMoney = (v, max) => v == null || v === '' || !Number.isFinite(+v) ? null : Math.max(0, Math.min(max, Math.round(+v * 100) / 100));
+const shUrl = u => typeof u === 'string' && u.trim().length <= 500 && /^https:\/\/[^\s"'<>]+$/i.test(u.trim()) ? u.trim() : '';
+const shList = L => (Array.isArray(L) ? L : []).filter(i => i && typeof i.n === 'string' && i.n.trim()).slice(0, 100).map(i => ({
+  id: typeof i.id === 'string' && /^[a-z0-9]{4,20}$/.test(i.id) ? i.id : Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+  n: i.n.trim().slice(0, 80), p: shMoney(i.p, 1e6), u: shUrl(i.u), d: !!i.d }));
+function cleanShelf(o) {
+  const c = (o && o.counts) || {}, p = (o && o.poke) || {};
+  return {
+    counts: Object.fromEntries(SHELF_COUNTS.map(k => [k, shNum(c[k], 9999)])),
+    poke: { ...Object.fromEntries(SHELF_POKE.map(k => [k, shNum(p[k], 99999)])), value: shMoney(p.value, 1e8), link: shUrl(p.link), at: typeof p.at === 'string' ? p.at.slice(0, 30) : '' },
+    wish: shList(o && o.wish), chase: shList(o && o.chase), updated: new Date().toISOString(),
+  };
+}
+
 export class KitchenStore extends DurableObject {
   async fetch(req) {
     const env = this.env, st = this.ctx.storage, url = new URL(req.url);
@@ -26,6 +45,7 @@ export class KitchenStore extends DurableObject {
     let data = (await st.get('data')) || { recipes: [], spots: [] };
     if (url.pathname === '/kitchen') return json(data);
     if (url.pathname === '/atlas' && req.method === 'GET') return json({ atlas: (await st.get('atlas')) || null });
+    if (url.pathname === '/shelf' && req.method === 'GET') return json({ shelf: (await st.get('shelf')) || null });
     if (url.pathname === '/volley' && req.method === 'GET') return json({ stats: (await st.get('volley')) || null });
     if (url.pathname === '/photos') return json({ photos: (await st.get('photos')) || [], wall: (await st.get('wall')) || {} });
     const pm = /^\/photo\/([a-z0-9]{6,20})(-t)?$/.exec(url.pathname);
@@ -69,6 +89,12 @@ export class KitchenStore extends DurableObject {
       if (!col || !Array.isArray(body.ids)) return json({ error: 'Nothing to save.' }, 400);
       const ids = [...new Set(body.ids.filter(x => typeof x === 'string' && /^[a-z0-9]{6,20}$/.test(x)))].slice(0, 40);
       const wall = { ...((await st.get('wall')) || {}), [col]: ids }; await st.put('wall', wall); return json({ wall });
+    }
+    if (url.pathname === '/shelf') {
+      if (!body.shelf || typeof body.shelf !== 'object') return json({ error: 'Nothing to save.' }, 400);
+      const shelf = cleanShelf(body.shelf);
+      if (JSON.stringify(shelf).length > 60000) return json({ error: 'That is too much to save.' }, 400);
+      await st.put('shelf', shelf); return json({ shelf });
     }
     if (url.pathname === '/volley') {
       const s = body.stats;
@@ -126,8 +152,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const path = new URL(req.url).pathname;
     let res;
-    if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path === '/atlas' || path === '/volley' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
-    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove', '/wall', '/atlas', '/volley'].includes(path)) {
+    if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path === '/atlas' || path === '/volley' || path === '/shelf' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
+    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove', '/wall', '/atlas', '/volley', '/shelf'].includes(path)) {
       if (allowed.length && !allowed.includes(origin)) res = Response.json({ error: 'Not allowed from this site.' }, { status: 403 });
       else res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
     } else res = Response.json({ error: 'Not found.' }, { status: 404 });
