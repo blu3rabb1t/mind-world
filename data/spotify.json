@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T01:32:09.997Z",
+  "updated": "2026-12-11T04:26:34.055Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -14,16 +14,16 @@
       "image": "https://i.scdn.co/image/ab676161000051740654e511623cba4e0e9e2f0c"
     },
     {
-      "name": "One Direction",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/4AK6F7OLvEQ5QYCBNiQWHq",
-      "image": "https://i.scdn.co/image/289c7f686f5b78ceeb224453cf9a15697a678a79"
-    },
-    {
       "name": "Yel",
       "genre": "",
       "url": "https://open.spotify.com/artist/6vz9KUVgEo1gXIobqiwJ15",
       "image": "https://i.scdn.co/image/ab67616100005174a9804db8400ffcc3372a0c2e"
+    },
+    {
+      "name": "One Direction",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/4AK6F7OLvEQ5QYCBNiQWHq",
+      "image": "https://i.scdn.co/image/289c7f686f5b78ceeb224453cf9a15697a678a79"
     },
     {
       "name": "Ariana Grande",
@@ -32,10 +32,10 @@
       "image": "https://i.scdn.co/image/ab6761610000517468412f2d0177a9ebc265ff58"
     },
     {
-      "name": "Bruno Mars",
+      "name": "beabadoobee",
       "genre": "",
-      "url": "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
-      "image": "https://i.scdn.co/image/ab67616100005174c7688aad1bf03986934d7e26"
+      "url": "https://open.spotify.com/artist/35l9BRT7MXmM8bv2WDQiyB",
+      "image": "https://i.scdn.co/image/ab676161000051748724b689605796e605b6b439"
     },
     {
       "name": "William Black",
@@ -44,22 +44,22 @@
       "image": "https://i.scdn.co/image/ab67616100005174f8ea4df82da2c0112ab6ef76"
     },
     {
+      "name": "Bruno Mars",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
+      "image": "https://i.scdn.co/image/ab67616100005174c7688aad1bf03986934d7e26"
+    },
+    {
       "name": "WENDY",
       "genre": "",
       "url": "https://open.spotify.com/artist/0FRUZvZNPzM3YJMABJxf2K",
       "image": "https://i.scdn.co/image/ab676161000051742819ebe6bfea401f64744b2c"
     },
     {
-      "name": "beabadoobee",
+      "name": "IU",
       "genre": "",
-      "url": "https://open.spotify.com/artist/35l9BRT7MXmM8bv2WDQiyB",
-      "image": "https://i.scdn.co/image/ab676161000051748724b689605796e605b6b439"
-    },
-    {
-      "name": "NewJeans",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/6HvZYsbFfjnjFrWF950C9d",
-      "image": "https://i.scdn.co/image/ab67616100005174841bdcf28a956f3a384ffcf4"
+      "url": "https://open.spotify.com/artist/3HqSLMAZ3g3d5poNaI7GOU",
+      "image": "https://i.scdn.co/image/ab67616100005174617ede1145fa0b7d1076129a"
     }
   ],
   "topTracks": [
@@ -85,6 +85,13 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
+      "name": "后退",
+      "artist": "邹沛沛, 邢益豪",
+      "id": "1ZZYoqjO0SpsMMYhgW0LRT",
+      "url": "https://open.spotify.com/track/1ZZYoqjO0SpsMMYhgW0LRT",
+      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
+    },
+    {
       "name": "Ever Seen",
       "artist": "beabadoobee",
       "id": "505HhtdgN8lynQcJQCcIiD",
@@ -92,11 +99,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e027d9a2e7835a178df7b0153aa"
     },
     {
-      "name": "后退",
-      "artist": "邹沛沛, 邢益豪",
-      "id": "1ZZYoqjO0SpsMMYhgW0LRT",
-      "url": "https://open.spotify.com/track/1ZZYoqjO0SpsMMYhgW0LRT",
-      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
+      "name": "Bags",
+      "artist": "Clairo",
+      "id": "1wicceeNVtcnym2YjiOmyj",
+      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
     },
     {
       "name": "Take A Chance With Me",
@@ -113,25 +120,18 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
-      "name": "Bags",
-      "artist": "Clairo",
-      "id": "1wicceeNVtcnym2YjiOmyj",
-      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
-      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
-    },
-    {
-      "name": "蜕",
-      "artist": "邹沛沛",
-      "id": "1t4D0oPge7VFg3SNCouFV1",
-      "url": "https://open.spotify.com/track/1t4D0oPge7VFg3SNCouFV1",
-      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
-    },
-    {
       "name": "Roses (feat. ROZES)",
       "artist": "The Chainsmokers, ROZES",
       "id": "6O6M7pJLABmfBRoGZMu76Y",
       "url": "https://open.spotify.com/track/6O6M7pJLABmfBRoGZMu76Y",
       "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
+    },
+    {
+      "name": "Monster",
+      "artist": "William Black, baby blue",
+      "id": "4d6X5w7et41MCKgOsdQynR",
+      "url": "https://open.spotify.com/track/4d6X5w7et41MCKgOsdQynR",
+      "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     }
   ],
   "albums": [
@@ -157,13 +157,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e027d9a2e7835a178df7b0153aa"
     },
     {
-      "name": "Nicole",
-      "artist": "NIKI",
-      "id": "0Cu6JzzodKQ5Lzccubu5zj",
-      "url": "https://open.spotify.com/album/0Cu6JzzodKQ5Lzccubu5zj",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
-    },
-    {
       "name": "Immunity",
       "artist": "Clairo",
       "id": "0TIiUHKaFu347OToFlHjW2",
@@ -171,11 +164,25 @@
       "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
     },
     {
+      "name": "Nicole",
+      "artist": "NIKI",
+      "id": "0Cu6JzzodKQ5Lzccubu5zj",
+      "url": "https://open.spotify.com/album/0Cu6JzzodKQ5Lzccubu5zj",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d3997a4c208ac08dafff374f"
+    },
+    {
       "name": "The Chainsmokers- Japan Special Edition",
       "artist": "The Chainsmokers",
       "id": "3ShQFl9FladFKlonwPGZFc",
       "url": "https://open.spotify.com/album/3ShQFl9FladFKlonwPGZFc",
       "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
+    },
+    {
+      "name": "The Shadow Realm",
+      "artist": "William Black",
+      "id": "6APpd11qDPfXsVAWoEL2Or",
+      "url": "https://open.spotify.com/album/6APpd11qDPfXsVAWoEL2Or",
+      "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     }
   ],
   "playlists": [
@@ -223,7 +230,7 @@
       "name": "autumn",
       "id": "622nrsnYjpGzLM8qQe8zwi",
       "url": "https://open.spotify.com/playlist/622nrsnYjpGzLM8qQe8zwi",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84baab71c8c268f50d82e9a1d9",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84baab71c8c268f50d82e9a1d9",
       "count": 20,
       "owner": "Shonn"
     },
@@ -263,7 +270,7 @@
       "name": "aux",
       "id": "01qGOasKf4X1RHteMtvYvF",
       "url": "https://open.spotify.com/playlist/01qGOasKf4X1RHteMtvYvF",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
       "count": 153,
       "owner": "Shonn"
     },
