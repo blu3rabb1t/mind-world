@@ -2054,7 +2054,7 @@ function volleyDecor(g,c,hw,hd){const lx=hw-1.5,lz=hd-1.4;add(g,RB(2*hw-1.6,.04,
 /* volleyball: season stats on a courtside flip scoreboard, team photos pinned to a cork board */
 const VKEY='mind-volley-v1',VMAX=9999,VKEYS=['wins','shirts','slunks'];
 const vClean=o=>{const r={};for(const k of VKEYS){const n=Math.round(+(o&&o[k]));r[k]=Number.isFinite(n)?Math.max(0,Math.min(VMAX,n)):0}return r};
-let vStats=vClean(null),vNew=false,vMsg='',vT=0;try{const v=JSON.parse(localStorage.getItem(VKEY));if(v)vStats=vClean(v)}catch(e){}
+let vStats=vClean(null),vNew=false,vDirty=false,vMsg='',vT=0;try{const v=JSON.parse(localStorage.getItem(VKEY));if(v)vStats=vClean(v)}catch(e){}
 const vBoards=[];
 function vPaint(x,w,h,col,items){x.clearRect(0,0,w,h);x.fillStyle='#1b1917';x.fillRect(0,0,w,h);const pw=(w-80)/3;
  items.forEach(([k,label],i)=>{const px=20+i*(pw+20);x.fillStyle='#262320';x.fillRect(px,20,pw,h-40);x.fillStyle='#100f0e';x.fillRect(px+18,36,pw-36,h-156);
@@ -2604,7 +2604,7 @@ KV.vstats={pop:true,title:'Season <em>stats</em>',sub:'Intramural wins, shirts c
 function vPush(){clearTimeout(vT);if(!helper||!kpass||!vNew)return;vT=setTimeout(async()=>{const m=()=>{const e=document.getElementById('vsMsg');if(e)e.textContent=vMsg};vMsg='Saving';m();
  try{const j=await kCall('/volley',{stats:vStats});if(j.stats){vStats=vClean(j.stats);vRefresh()}vMsg='Saved'}catch(err){vMsg=err.message;if(!kpass)kRedraw()}m()},500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vs]');if(!b||!KPop.isOpen||(helper&&!kpass))return;const k=b.dataset.vs,d=+b.dataset.d;if(!VKEYS.includes(k))return;
- vStats[k]=Math.max(0,Math.min(VMAX,vStats[k]+d));try{localStorage.setItem(VKEY,JSON.stringify(vStats))}catch(err){}vRefresh();vPush();
+ vStats[k]=Math.max(0,Math.min(VMAX,vStats[k]+d));vDirty=true;try{localStorage.setItem(VKEY,JSON.stringify(vStats))}catch(err){}vRefresh();vPush();
  const card=b.closest('.vs-card'),n=card.querySelector('.vs-n'),lo=card.querySelector('[data-d="-1"]'),hi=card.querySelector('[data-d="1"]');n.textContent=vStats[k];lo.disabled=vStats[k]<=0;hi.disabled=vStats[k]>=VMAX;
  if(b.disabled)(b===lo?hi:lo).focus({preventScroll:true});
  if(n.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)n.animate([{transform:`translateY(${d>0?6:-6}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'})});
@@ -2653,7 +2653,7 @@ const KPop=(()=>{const root=document.createElement('div');root.className='calpop
  return api})();
 async function kCall(path,body){const r=await fetch(helper+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+kpass},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(r.status===401){kpass='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}}if(!r.ok&&!(j.recipes&&j.errors))throw new Error(j.error||(j.errors&&j.errors[0])||'The helper did not answer. Try again.');return j}
 fetch('data/kitchen.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{kStatic=kClean(d,false);kMerge()}).catch(()=>{});
-fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();fetch(helper+'/volley',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!('stats' in d))return;vNew=true;if(d.stats){vStats=vClean(d.stats);try{localStorage.setItem(VKEY,JSON.stringify(vStats))}catch{}vRefresh()}kRedraw()}).catch(()=>{});fetch(helper+'/photos').then(r=>r.ok?r.json():null).then(d=>{if(d){const w=d.wall||{};for(const c of['photo','art','volley'])wallPick[c]=Array.isArray(w[c])?w[c].filter(x=>typeof x==='string'):[];aSetLive(d.photos);kRedraw()}}).catch(()=>{});return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
+fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();fetch(helper+'/volley',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!('stats' in d))return;vNew=true;if(vDirty)vPush();else if(d.stats){vStats=vClean(d.stats);try{localStorage.setItem(VKEY,JSON.stringify(vStats))}catch{}vRefresh()}kRedraw()}).catch(()=>{});fetch(helper+'/photos').then(r=>r.ok?r.json():null).then(d=>{if(d){const w=d.wall||{};for(const c of['photo','art','volley'])wallPick[c]=Array.isArray(w[c])?w[c].filter(x=>typeof x==='string'):[];aSetLive(d.photos);kRedraw()}}).catch(()=>{});return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-ks],[data-ku]')||!helper)return;e.preventDefault();if(kBusy)return;
  if(f.matches('[data-ku]')){const p=f.querySelector('input').value;if(!p)return;kpass=p;kBusy=true;kMsg='';kRedraw();
   try{await kCall('/check');try{localStorage.setItem('mind-kitchen-pass',kpass)}catch{}kMsg='';kOpen=false}catch(err){kpass='';kMsg=err.message}kBusy=false;kRedraw(kpass?'[data-ks] input':'[data-ku] input');return}
