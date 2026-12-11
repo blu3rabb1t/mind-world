@@ -455,6 +455,14 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .kp-rec h3{font:400 34px/1.05 var(--display);margin:0 0 6px}.kp-rec .rc-sum{margin:0 0 6px;color:#cfc6bb}.kp-rec .rc-meta{margin:0 0 18px}
 .kp-rec h4{font:600 12px var(--ui);color:var(--muted);margin:0 0 10px}.kp-rec aside{padding:18px;border-radius:14px;background:rgba(255,240,225,.035);align-self:start}
 .kp-rec .rc-steps{margin:0}.kp-rec .rc-src{margin-top:16px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.vs-card{display:grid;justify-items:center;gap:10px;padding:20px 16px 16px;border-radius:14px;background:rgba(255,240,225,.04);animation:fadeUp .4s var(--out) both;animation-delay:calc(var(--i)*40ms)}
+.vs-l{font:600 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.vs-n{font:400 64px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+.vs-btns{display:flex;gap:10px}
+.vs-b{width:48px;height:44px;border:0;border-radius:12px;background:rgba(255,240,225,.07);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .16s var(--out)}
+.vs-b svg{width:20px;height:20px}.vs-b:hover{background:rgba(255,240,225,.13)}.vs-b:active{transform:scale(.94)}.vs-b:disabled{opacity:.35;cursor:default;transform:none}
+.vs-b:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .kp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .kp-card{display:grid;gap:6px;text-align:left;padding:16px;border:0;border-radius:14px;background:rgba(255,240,225,.04);color:var(--ink);font:inherit;min-height:120px;align-content:start;transition:background .2s,transform .16s var(--out);animation:fadeUp .4s var(--out) both;animation-delay:calc(min(var(--i),12)*30ms)}
 .kp-card:hover{background:rgba(255,240,225,.08)}.kp-card:active{transform:scale(.98)}
@@ -909,11 +917,10 @@ const MIND={
   {type:'list',title:'Drums',prop:'drums',items:[['Playing for','1 year'],['Working on','Placeholder groove']]},
   {type:'list',title:'Guitar',prop:'guitar',items:[['Playing for','2 years'],['Working on','Placeholder song']]},
   {type:'list',title:'Piano',prop:'piano',items:[['Playing for','6 months'],['Working on','Placeholder piece']]}]},
- {id:'volleyball',name:'Volleyball',color:'#cab569',side:'S',at:-8,w:8,depth:15,decor:'volley',blurb:'My position, my team, and what I am training.',
-  slots:[{x:0,z:-6.75,r:0},{x:-3.75,z:3.2,r:Math.PI/2},{x:3.75,z:-1,r:-Math.PI/2}],widgets:[
-  {type:'stats',title:'Volleyball',prop:'volleyball',items:[['Position','Outside hitter'],['Seasons','2'],['Plays','Weekends']]},
-  {type:'tags',title:'Teams I follow',prop:'pennant',items:['Team one','Team two','Team three']},
-  {type:'progress',title:'Training goals',prop:'locker',items:[['Serve accuracy',70],['Vertical jump',55],['Passing',65]]}]},
+ {id:'volleyball',name:'Volleyball',color:'#cab569',side:'S',at:-8,w:8,depth:15,decor:'volley',blurb:'My intramural record, my shirt collection, my slunks, and my team.',
+  slots:[{x:0,z:-6.75,r:0},{x:-3.75,z:3.2,r:Math.PI/2}],widgets:[
+  {type:'vstats',title:'Season stats',prop:'scoreboard',items:[['wins','Intramural wins','win','wins'],['shirts','Shirts collected','shirt','shirts'],['slunks','Slunks','slunk','slunks']]},
+  {type:'vteam',title:'Team photos',prop:'teamwall'}]},
  {id:'climbing',name:'Rock climbing',color:'#8eb8f6',side:'S',at:0,w:8,depth:15,decor:'climb',solidBack:true,blurb:'Bouldering and climbing: goals, gear and sends.',
   slots:[{x:0,z:-6.75,r:0},{x:-3.75,z:-2,r:Math.PI/2},{x:-3.75,z:3.6,r:Math.PI/2}],widgets:[
   {type:'progress',title:'Climbing goals',prop:'climbwall',items:[['V4 projects',60],['Lead climbing',30],['Sessions this month',75]]},
@@ -1959,7 +1966,7 @@ const recipeTex=cvs(256,180,(x,w,h)=>{x.fillStyle='#f1eadc';x.fillRect(0,0,w,h);
  x.fillStyle='#b4583e';x.fillRect(16,16,96,64);x.fillStyle='#e2b86a';x.beginPath();x.arc(64,48,20,0,7);x.fill();
  x.fillStyle='#3a3631';x.fillRect(16,92,80,6);for(let i=0;i<6;i++)x.fillRect(16,108+i*11,60+((i*23)%36),3);
  x.fillRect(144,18,88,7);for(let i=0;i<11;i++)x.fillRect(144,36+i*12,56+((i*31)%40),3);noise(x,w,h,8)});
-const wallSlots={photo:[],art:[]};
+const wallSlots={photo:[],art:[],volley:[]};
 function beliTex(w){const draw=(x,W,H)=>{x.fillStyle='#efe6d6';x.fillRect(0,0,W,H);const ink='#2a2420',acc='#b9543f',mut='#8a7d70';
  x.fillStyle=mut;x.font='500 20px "Geist Mono",monospace';x.textAlign='center';x.fillText('MY BELI · TOP 3',W/2,46);
  const cw=W/3,fit=(t,mw)=>{if(x.measureText(t).width<=mw)return t;while(t.length>1&&x.measureText(t+'…').width>mw)t=t.slice(0,-1);return t.trimEnd()+'…'};
@@ -2042,7 +2049,40 @@ function volleyDecor(g,c,hw,hd){const lx=hw-1.5,lz=hd-1.4;add(g,RB(2*hw-1.6,.04,
  const ln=new T.MeshBasicMaterial({color:'#efe6d6'});for(const[x,z,w,d]of[[0,-lz,2*lx,.08],[0,lz,2*lx,.08],[-lx,0,.08,2*lz],[lx,0,.08,2*lz],[0,-lz+2.45,2*lx,.08],[0,-.2,2*lx,.06]])add(g,new T.BoxGeometry(w,.02,d),ln,x,.05,z).castShadow=false;
  const rk=new T.Group();rk.position.set(-hw+1.1,0,hd-2.9);g.add(rk);solid.push(rk);add(rk,RB(1.3,.05,.7),blackM,0,.5,0);add(rk,RB(1.3,.05,.7),blackM,0,1.1,0);for(const[x,z]of[[-.62,-.32],[.62,-.32],[-.62,.32],[.62,.32]])add(rk,new T.CylinderGeometry(.025,.025,1.1,6),blackM,x,.55,z);
  for(let k=0;k<6;k++)add(rk,new T.SphereGeometry(.2,16,12),m(['#efe6d6','#e2c25c','#6f93b8'][k%3]),-.42+(k%3)*.42,.73+(k>2?.6:0),0);
- add(g,RB(2.2,.45,.5),oak,hw-1.5,.4,hd-1.6);for(const x of[-.9,.9])add(g,RB(.08,.4,.4),blackM,hw-1.5+x,.2,hd-1.6);add(g,RB(.9,.08,.4),fab('#8a8f94'),hw-1.7,.66,hd-1.6).rotation.y=.1}
+ add(g,RB(2.2,.45,.5),oak,hw-1.5,.4,hd-1.6);for(const x of[-.9,.9])add(g,RB(.08,.4,.4),blackM,hw-1.5+x,.2,hd-1.6);add(g,RB(.9,.08,.4),fab('#8a8f94'),hw-1.7,.66,hd-1.6).rotation.y=.1;
+ const lk=new T.Group();lk.position.set(hw-.25,0,-1);lk.rotation.y=-Math.PI/2;g.add(lk);solid.push(lk);P.locker(lk,c)}
+/* volleyball: season stats on a courtside flip scoreboard, team photos pinned to a cork board */
+const VKEY='mind-volley-v1',VMAX=9999,VKEYS=['wins','shirts','slunks'];
+const vClean=o=>{const r={};for(const k of VKEYS){const n=Math.round(+(o&&o[k]));r[k]=Number.isFinite(n)?Math.max(0,Math.min(VMAX,n)):0}return r};
+let vStats=vClean(null),vNew=false,vMsg='',vT=0;try{const v=JSON.parse(localStorage.getItem(VKEY));if(v)vStats=vClean(v)}catch(e){}
+const vBoards=[];
+function vPaint(x,w,h,col,items){x.clearRect(0,0,w,h);x.fillStyle='#1b1917';x.fillRect(0,0,w,h);const pw=(w-80)/3;
+ items.forEach(([k,label],i)=>{const px=20+i*(pw+20);x.fillStyle='#262320';x.fillRect(px,20,pw,h-40);x.fillStyle='#100f0e';x.fillRect(px+18,36,pw-36,h-156);
+  x.fillStyle='rgba(255,255,255,.06)';x.fillRect(px+18,36+(h-156)/2-2,pw-36,4);
+  x.fillStyle='#f4ead6';x.textAlign='center';x.textBaseline='middle';const n=String(vStats[k]);x.font=`700 ${n.length>3?110:150}px Figtree, system-ui, sans-serif`;x.fillText(n,px+pw/2,36+(h-156)/2+6);
+  x.fillStyle=col;x.font='700 46px Figtree, system-ui, sans-serif';x.fillText(label.toUpperCase(),px+pw/2,h-62)})}
+function vRefresh(){for(const b of vBoards){vPaint(b.tex.image.getContext('2d'),b.tex.image.width,b.tex.image.height,b.col,b.items);b.tex.needsUpdate=true}}
+if(document.fonts)document.fonts.load('700 100px Figtree').then(vRefresh,()=>{});
+Object.assign(P,{
+ scoreboard(g,c,w){P.volleyball(g,c);const items=[['wins','Wins'],['shirts','Shirts'],['slunks','Slunks']];
+  const tb=new T.Group();tb.position.set(0,0,1.5);g.add(tb);add(tb,RB(3.6,.08,.8),oak,0,.92,0);for(const x of[-1.65,1.65])for(const z of[-.3,.3])add(tb,new T.CylinderGeometry(.035,.035,.9,8),blackM,x,.45,z);
+  add(tb,RB(3.5,.5,.04),m(c.color,{roughness:.7}),0,.62,.38);
+  const tex=cvs(1024,360,(x,cw,ch)=>vPaint(x,cw,ch,c.color,items));tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping;tex.encoding=T.sRGBEncoding;vBoards.push({tex,col:c.color,items});
+  add(tb,RB(3.3,1.24,.14),blackM,0,1.6,0);add(tb,new T.PlaneGeometry(3.16,1.1),new T.MeshStandardMaterial({map:tex,emissive:'#ffffff',emissiveMap:tex,emissiveIntensity:.4,roughness:.5}),0,1.6,.075).castShadow=false;
+  for(const x of[-1.1,0,1.1])add(tb,new T.CylinderGeometry(.03,.03,1.1,10),brass,x,2.24,.02).rotation.z=Math.PI/2;
+  add(tb,RB(.34,.05,.24),m('#efe6d6'),1.4,.98,.18).rotation.y=.3;add(tb,new T.CylinderGeometry(.012,.012,.3,6),m('#d9883f'),1.2,.97,.2).rotation.z=Math.PI/2;
+  return[1.9,5.6]},
+ teamwall(g,c){const sh=new T.Shape();sh.moveTo(-.3,0);sh.lineTo(.3,0);sh.lineTo(0,-.7);sh.lineTo(-.3,0);const pg=new T.ShapeGeometry(sh);
+  [c.color,'#6f93b8','#efe6d6',c.color,'#6f93b8'].forEach((col,i)=>add(g,pg,new T.MeshStandardMaterial({color:col,side:T.DoubleSide}),-1.4+i*.7,4.75-Math.abs(i-2)*.06,.06));
+  add(g,new T.BoxGeometry(3.6,.03,.03),m('#5a4a45'),0,4.78,.06);
+  add(g,RB(2.9,1.95,.08),oak,0,3.1,.04);add(g,RB(2.7,1.75,.04),m('#b48a5c',{map:TX.fabric,roughness:.95}),0,3.1,.08);
+  [[-.85,3.45,.62,.46,-.06],[.05,3.55,.5,.62,.04],[.9,3.4,.56,.42,.08],[-.55,2.62,.5,.38,.05],[.5,2.62,.62,.46,-.05]].forEach(([x,y,w,h,r],i)=>{const f=new T.Group();f.position.set(x,y,.11);f.rotation.z=r;g.add(f);
+   add(f,new T.PlaneGeometry(w+.08,h+.2),m('#f6f1e8'),0,-.04,0).castShadow=false;const mt=new T.MeshStandardMaterial({map:PT[i%PT.length],roughness:.6});add(f,new T.PlaneGeometry(w,h),mt,0,0,.003).castShadow=false;wallSlots.volley.push({mt,w,h,orig:mt.map});
+   add(f,new T.SphereGeometry(.035,10,8),m(['#c9483f','#6f93b8','#e2c25c'][i%3],{roughness:.3}),0,h/2+.02,.02)});
+  const st=new T.Group();st.position.set(.95,0,.4);g.add(st);add(st,RB(1.1,.06,.6),oak,0,.62,0);for(const x of[-.48,.48])add(st,RB(.06,.6,.55),blackM,x,.3,0);
+  ['#efe6d6',c.color,'#6f93b8','#2b2a28','#c9483f','#efe6d6'].forEach((col,k)=>{const t=add(st,RB(.72,.07,.46),fab(col),((k*37)%5-2)*.012,.69+k*.072,0);t.rotation.y=((k*53)%7-3)*.02});
+  return[2.4,5]},
+ });
 function climbDecor(g,c,hw,hd){ const hb=new T.Group();hb.position.set(-hw+.1,0,3.6);hb.rotation.y=Math.PI/2;g.add(hb);add(hb,RB(1.6,.4,.18),oak,0,5.4,.1);for(let k=0;k<3;k++)add(hb,RB(1.4,.03,.08),m('#5a4430'),0,5.3+k*.1,.19).castShadow=false;
  const pad=new T.Group();pad.position.set(-1.8,0,4.2);pad.rotation.y=.4;g.add(pad);solid.push(pad);add(pad,RB(2,.5,1.3),fab('#3e4f6e'),0,.25,0);add(pad,RB(2.02,.06,1.32),fab('#26231f'),0,.5,0)}
 function gearProp(g,c){add(g,RB(2.8,1.8,.06),m('#cdb48f',{map:TX.grain}),0,3.2,.04);for(let i=0;i<8;i++)for(let j=0;j<5;j++)add(g,new T.CylinderGeometry(.015,.015,.02,6),m('#5a4430'),-1.2+i*.34,2.5+j*.35,.08).rotation.x=Math.PI/2;
@@ -2418,7 +2458,7 @@ const W={
 function openAtlas(o,c,w,pi){const pl=c.widgets.find(x=>x.type==='places'),bl=c.widgets.find(x=>x.prop==='worldmap'),q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=1.6;q.project(camera);
  prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();
  Atlas.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,tab:w.prop==='worldmap'?'wish':w.prop==='suitcase'?'trips':'visited',place:pi!=null&&pl&&pl.places[pi]?pl.places[pi].name:null,seed:{places:pl?pl.places:[],wish:bl?bl.items:[]},onClose:()=>host.focus()})}
-function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if(KV[w.type]&&(c.id==='kitchen'||KV[w.type].gallery)){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=2;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();KPop.open(w,c,{x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight});return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
+function openItem(o,pi){const c=o.userData.c,w=c.widgets[o.userData.wi];if(c.id==='travel'&&window.Atlas&&(w.type==='places'||w.prop==='worldmap'||w.prop==='suitcase')){openAtlas(o,c,w,pi);return}if(KV[w.type]&&(c.id==='kitchen'||KV[w.type].gallery||KV[w.type].pop)){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=2;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();KPop.open(w,c,{x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight});return}if(w.type==='calendar'&&window.CalPop){const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=3;q.project(camera);prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();CalPop.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,sample:w.events,onClose:()=>host.focus()});return}item=o;place=pi??null;focus=true;route=[];prompt.classList.add('hide');tip.classList.add('hide');
  if(o.userData.globe&&place!=null){const p=w.places[place],ph=(p.lon+180)*Math.PI/180;o.userData.spinTo=Math.PI/2-ph}
  drawer.style.setProperty('--c',c.color);$('#dTitle').textContent=w.title||'';$('#dBlurb').textContent=c.name;
  const others=picks.filter(p=>p.userData.c===c&&p!==o);
@@ -2510,13 +2550,14 @@ const KV={
   if(!G)return ksBar('spots')+W.list(w)+'<p class="kp-note">Sample spots. Real places from Google Maps appear here when I search.</p>';
   return ksBar('spots')+`<div class="kp-spots">${G.map(g=>`<section><h4>${esc(g.asked)}${g._live&&kpass?`<button class="ks-x" data-kx="spots" data-id="${esc(g.id)}">Remove</button>`:''}</h4><ul class="spots">${g.places.map(p=>`<li><div><strong>${esc(p.name)}</strong><span>${[p.kind,p.price].filter(Boolean).map(esc).join(' · ')}</span><small>${esc(p.address)}</small></div>
    <div class="sp-r">${p.rating!=null?`<b>${(+p.rating).toFixed(1)}</b><em>${p.reviews!=null?`${(+p.reviews).toLocaleString('en-US')} reviews`:''}</em>`:''}${/^https:\/\/(maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)/.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Map</a>`:''}</div></li>`).join('')}</ul></section>`).join('')}</div>`}}};
-let album=null,aLive=[],aYear='all',aIdx=null,aBusy=false,aMsg='',aCol='travel',wallPick={photo:[],art:[],travel:[]},aPick=null;const wallHooks=[];
-const colOf=p=>['photo','art'].includes(p.col)?p.col:'travel';
+let album=null,aLive=[],aYear='all',aIdx=null,aBusy=false,aMsg='',aCol='travel',wallPick={photo:[],art:[],travel:[],volley:[]},aPick=null;const wallHooks=[];
+const colOf=p=>['photo','art','volley'].includes(p.col)?p.col:'travel';
 fetch('data/photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.photos)){album=d.photos.filter(p=>p&&/^album\/[\w\/-]+\.webp$/.test(p.src)&&/^album\/[\w\/-]+\.webp$/.test(p.thumb)&&/^\d{4}$/.test(p.year)&&p.place);wallHooks.forEach(f=>f())}}).catch(()=>{});
 const SAMPLE=(rows)=>rows.map(([year,place,caption,a,b],i)=>({id:'s'+i,year,place,caption,a,b}));
 const GAL={
  travel:{noun:'Place',ph:'Place, like Tokyo, Japan',sample:SAMPLE([['2026','Tokyo, Japan','Late-night ramen','#c96f4a','#3a1f2b'],['2026','Tokyo, Japan','Shibuya crossing','#4f78b8','#1d2440'],['2026','Kyoto, Japan','Temple morning','#7fae6e','#24361f'],['2025','Las Vegas, NV','The Strip','#d9a05b','#3b2416'],['2025','Las Vegas, NV','Desert drive','#e2b07a','#6b3d2a'],['2024','Houston, TX','Chinatown boba run','#c98aa8','#3b2333']]),empty:'Sample photos for now. My own travel photos appear here once I add them.'},
  photo:{noun:'Place',ph:'Where you took it, like Houston, TX',sample:SAMPLE([['2026','Houston, TX','Night city','#3f5a8a','#121a2c'],['2026','Houston, TX','Golden hour','#e2a35b','#5a2f1e'],['2025','Kyoto, Japan','Street portrait','#9a7f6a','#2a201b'],['2025','Kyoto, Japan','Rain on the river','#6f8fa3','#1d2a33'],['2024','Galveston, TX','Pier at dusk','#c98a7a','#2d2236']]),empty:'Sample shots for now. My own photography appears here once I add it.'},
+ volley:{noun:'Event',ph:'Event, like Spring intramurals',sample:SAMPLE([['2026','Spring intramurals','Championship night','#cab569','#3a2f1a'],['2026','Spring intramurals','Team huddle','#6f93b8','#1d2633'],['2026','Spring intramurals','Shirt day','#e8dcc4','#5f4a2e'],['2025','Fall intramurals','First win','#c9483f','#2d1a18'],['2025','Fall intramurals','Post-game food','#d9a05b','#3b2416']]),empty:'Sample photos for now. Pictures of me and my team appear here once I add them.'},
  art:{noun:'Medium',ph:'Medium, like Oil or Sketchbook',sample:SAMPLE([['2026','Oil','Still life with lemons','#d9b45a','#4a3a1a'],['2026','Sketchbook','Hands study','#cfc6b8','#4a443c'],['2025','Watercolor','Bayou in spring','#8fb3a0','#25402f'],['2025','Ink','City lines','#bdb6aa','#1e1c1a']]),empty:'Sample pieces for now. My own art appears here once I add it.'}};
 const aSetLive=L=>{aLive=(Array.isArray(L)?L:[]).filter(p=>p&&/^[a-z0-9]{6,20}$/.test(p.id)&&/^\d{4}$/.test(p.year)&&p.place).map(p=>({...p,src:helper+'/photo/'+p.id,thumb:helper+'/photo/'+p.id+'-t',_live:true}));wallHooks.forEach(f=>f())};
 const aAll=(col=aCol)=>{const L=[...(album||[]),...aLive].filter(p=>colOf(p)===col);return L.length?L.sort((a,b)=>b.year.localeCompare(a.year)||a.place.localeCompare(b.place)||String(a.added||'').localeCompare(String(b.added||''))):null};
@@ -2525,6 +2566,7 @@ const aList=()=>{const L=aAll()||GAL[aCol].sample;return aYear==='all'?L:L.filte
 const aImg=(p,big)=>p.src?`<img src="${esc(big?p.src:p.thumb)}" alt="${esc(p.caption||p.place)}" loading="lazy" decoding="async"${p.w&&p.h?` width="${+p.w}" height="${+p.h}"`:''}>`:`<i class="al-fake" style="--a:${p.a};--b:${p.b}" role="img" aria-label="${esc(p.caption)}"></i>`;
 function aUpload(){if(!helper)return'';const msg=`<p class="ks-msg" role="status">${esc(aMsg)}</p>`,G=GAL[aCol];
  if(!kpass)return kOpen?ksBar('photo'):`<div class="kp-tools"><button class="ks-open" data-kopen>Add photos <span>just for me</span></button></div>`;
+ if(aCol==='volley'&&!vNew)return`<p class="kp-note" style="margin:0 0 16px">To add team photos from here, run <b>Deploy kitchen search helper</b> once in GitHub Actions. Until then, drop them in <b>photos-inbox/volleyball/&lt;year&gt;/&lt;event&gt;/</b>.</p><div class="kp-tools"><button class="ks-lock" data-klock>Lock</button></div>`;
  const places=[...new Set((aAll()||[]).map(p=>p.place))];
  return`<form class="al-up" data-aup><label class="al-file"><input type="file" name="f" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.jfif,.png,.webp" multiple required${aBusy?' disabled':''}><span>Choose photos</span></label>
   <input name="year" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" value="${new Date().getFullYear()}" aria-label="Year" required${aBusy?' disabled':''}>
@@ -2547,13 +2589,26 @@ const gallery=(col,title,sub)=>({gallery:col,title,sub,body:()=>{aCol=col;const 
   for(const pl of [...new Set(Y.map(p=>p.place))].sort()){const P=Y.filter(p=>p.place===pl);h+=`<h4>${esc(pl)}<small>${P.length} ${col==='art'?(P.length===1?'piece':'pieces'):(P.length===1?'photo':'photos')}</small></h4><div class="al-grid">${P.map(p=>`<button class="al-ph${aPick&&aPick.includes(p.id)?' picked':''}${!aPick&&wallPick[col].includes(p.id)?' onwall':''}" ${aPick?`data-apick="${esc(p.id)}" aria-pressed="${aPick.includes(p.id)}"`:`data-aidx="${L.indexOf(p)}"`} data-n="${aPick&&aPick.includes(p.id)?aPick.indexOf(p.id)+1:''}" style="--i:${Math.min(i++,14)}" aria-label="${esc((p.caption||'Photo')+', '+p.place+', '+p.year)}">${aImg(p)}${p.caption?`<span>${esc(p.caption)}</span>`:''}</button>`).join('')}</div>`}
   h+=`</section>`}
  return h+(aAll()?'':`<p class="kp-note">${G.empty}</p>`)}});
-const texL=new T.TextureLoader();texL.setCrossOrigin('anonymous');const wallDone={photo:'',art:''};const wallMax=col=>wallSlots[col].length;
-function applyWalls(){for(const col of['photo','art']){const all=[...(album||[]),...aLive].filter(p=>colOf(p)===col),pk=wallPick[col].map(id=>all.find(p=>p.id===id)).filter(Boolean),L=pk.length?pk:aNewest(col),S=wallSlots[col].slice().sort((a,b)=>b.w*b.h-a.w*a.h),key=(pk.length?'p:':'n:')+L.slice(0,S.length).map(p=>p.id).join();if(key===wallDone[col])continue;wallDone[col]=key;
+const texL=new T.TextureLoader();texL.setCrossOrigin('anonymous');const wallDone={photo:'',art:'',volley:''};const wallMax=col=>wallSlots[col].length;
+function applyWalls(){for(const col of['photo','art','volley']){const all=[...(album||[]),...aLive].filter(p=>colOf(p)===col),pk=wallPick[col].map(id=>all.find(p=>p.id===id)).filter(Boolean),L=pk.length?pk:aNewest(col),S=wallSlots[col].slice().sort((a,b)=>b.w*b.h-a.w*a.h),key=(pk.length?'p:':'n:')+L.slice(0,S.length).map(p=>p.id).join();if(key===wallDone[col])continue;wallDone[col]=key;
  S.forEach((sl,i)=>{const p=L[i];if(!p){if(sl.mt.map!==sl.orig){const old=sl.mt.map;sl.mt.map=sl.orig;sl.mt.needsUpdate=true;if(old&&!PT.includes(old))old.dispose()}return}texL.load(p.src,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=4;const ia=t.image.width/t.image.height,fa=sl.w/sl.h;if(ia>fa){t.repeat.set(fa/ia,1);t.offset.set((1-fa/ia)/2,0)}else{t.repeat.set(1,ia/fa);t.offset.set(0,(1-ia/fa)/2)}
   const old=sl.mt.map;sl.mt.map=t;sl.mt.needsUpdate=true;if(old&&!PT.includes(old))old.dispose()})})}}
 wallHooks.push(applyWalls);
 KV.album=gallery('travel','Photo <em>album</em>','My trips, by year and place');
 KV.photography=gallery('photo','My <em>photography</em>','Shots I have taken, by year and place');
+const PM=d=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${d>0?'M10 4.5v11M4.5 10h11':'M4.5 10h11'}"/></svg>`;
+KV.vstats={pop:true,title:'Season <em>stats</em>',sub:'Intramural wins, shirts collected, and slunks',body:w=>{const edit=!helper||!!kpass;
+ const bar=!helper?'':kpass?`<div class="kp-tools"><p class="ks-msg" role="status" id="vsMsg">${esc(vMsg)}</p><button class="ks-lock" data-klock>Lock</button></div>`:kOpen?ksBar('vs'):`<div class="kp-tools"><button class="ks-open" data-kopen>Update stats <span>just for me</span></button></div>`;
+ return bar+`<div class="vs">${w.items.map(([k,label,one],i)=>{const n=vStats[k];return`<div class="vs-card" style="--i:${i}"><span class="vs-l">${esc(label)}</span><b class="vs-n" data-vn="${k}">${n}</b>${edit?`<div class="vs-btns"><button class="vs-b" data-vs="${k}" data-d="-1" aria-label="One less ${esc(one)}"${n<=0?' disabled':''}>${PM(-1)}</button><button class="vs-b" data-vs="${k}" data-d="1" aria-label="One more ${esc(one)}"${n>=VMAX?' disabled':''}>${PM(1)}</button></div>`:''}</div>`}).join('')}</div>`
+  +(helper&&kpass&&!vNew?`<p class="kp-note">Saved on this device for now. Run <b>Deploy kitchen search helper</b> once in GitHub Actions so visitors see these numbers too.</p>`:!helper?`<p class="kp-note">Saved in this browser.</p>`:'')}};
+function vPush(){clearTimeout(vT);if(!helper||!kpass||!vNew)return;vT=setTimeout(async()=>{const m=()=>{const e=document.getElementById('vsMsg');if(e)e.textContent=vMsg};vMsg='Saving';m();
+ try{const j=await kCall('/volley',{stats:vStats});if(j.stats){vStats=vClean(j.stats);vRefresh()}vMsg='Saved'}catch(err){vMsg=err.message;if(!kpass)kRedraw()}m()},500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vs]');if(!b||!KPop.isOpen||(helper&&!kpass))return;const k=b.dataset.vs,d=+b.dataset.d;if(!VKEYS.includes(k))return;
+ vStats[k]=Math.max(0,Math.min(VMAX,vStats[k]+d));try{localStorage.setItem(VKEY,JSON.stringify(vStats))}catch(err){}vRefresh();vPush();
+ const card=b.closest('.vs-card'),n=card.querySelector('.vs-n'),lo=card.querySelector('[data-d="-1"]'),hi=card.querySelector('[data-d="1"]');n.textContent=vStats[k];lo.disabled=vStats[k]<=0;hi.disabled=vStats[k]>=VMAX;
+ if(b.disabled)(b===lo?hi:lo).focus({preventScroll:true});
+ if(n.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)n.animate([{transform:`translateY(${d>0?6:-6}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'})});
+KV.vteam=gallery('volley','Team <em>photos</em>','Me and my team, by year and event');
 KV.art=gallery('art','My <em>art</em>','Things I have made, by year and medium');
 document.addEventListener('change',e=>{const i=e.target.closest('.al-file input');if(i)i.nextElementSibling.textContent=i.files.length?`${i.files.length} ${i.files.length===1?'photo':'photos'} chosen`:'Choose photos'});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-aup]')||!helper||!kpass)return;e.preventDefault();if(aBusy)return;
@@ -2598,7 +2653,7 @@ const KPop=(()=>{const root=document.createElement('div');root.className='calpop
  return api})();
 async function kCall(path,body){const r=await fetch(helper+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+kpass},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(r.status===401){kpass='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}}if(!r.ok&&!(j.recipes&&j.errors))throw new Error(j.error||(j.errors&&j.errors[0])||'The helper did not answer. Try again.');return j}
 fetch('data/kitchen.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{kStatic=kClean(d,false);kMerge()}).catch(()=>{});
-fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();fetch(helper+'/photos').then(r=>r.ok?r.json():null).then(d=>{if(d){const w=d.wall||{};for(const c of['photo','art'])wallPick[c]=Array.isArray(w[c])?w[c].filter(x=>typeof x==='string'):[];aSetLive(d.photos);kRedraw()}}).catch(()=>{});return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
+fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();fetch(helper+'/volley',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!('stats' in d))return;vNew=true;if(d.stats){vStats=vClean(d.stats);try{localStorage.setItem(VKEY,JSON.stringify(vStats))}catch{}vRefresh()}kRedraw()}).catch(()=>{});fetch(helper+'/photos').then(r=>r.ok?r.json():null).then(d=>{if(d){const w=d.wall||{};for(const c of['photo','art','volley'])wallPick[c]=Array.isArray(w[c])?w[c].filter(x=>typeof x==='string'):[];aSetLive(d.photos);kRedraw()}}).catch(()=>{});return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-ks],[data-ku]')||!helper)return;e.preventDefault();if(kBusy)return;
  if(f.matches('[data-ku]')){const p=f.querySelector('input').value;if(!p)return;kpass=p;kBusy=true;kMsg='';kRedraw();
   try{await kCall('/check');try{localStorage.setItem('mind-kitchen-pass',kpass)}catch{}kMsg='';kOpen=false}catch(err){kpass='';kMsg=err.message}kBusy=false;kRedraw(kpass?'[data-ks] input':'[data-ku] input');return}
