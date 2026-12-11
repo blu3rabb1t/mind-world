@@ -6,9 +6,11 @@
 //   POST /remove {kind, id}       remove a recipe ("recipe") or a spots search ("spots")
 //   GET  /photos                  public: travel album photos added from the site
 //   GET  /photo/<id> , /photo/<id>-t   public: a photo and its thumbnail
-//   POST /photo  (form data)      add a photo: col (travel, photo or art), year, place, caption, big, thumb (already shrunk in the browser)
+//   POST /photo  (form data)      add a photo: col (travel, photo, art or volley), year, place, caption, big, thumb (already shrunk in the browser)
 //   POST /photo-remove {id}       remove a photo
 //   POST /wall {col, ids}         choose which photos (col photo) or art (col art) hang in the room's frames, in order
+//   GET  /volley                  public: volleyball season stats (intramural wins, shirts collected, slunks)
+//   POST /volley {stats}          replace the volleyball season stats
 //   GET  /atlas                   public: the travel atlas (places visited, wishlist, trips)
 //   POST /atlas {atlas}           replace the travel atlas
 // Passphrase goes in the Authorization header as "Bearer <passphrase>".
@@ -24,6 +26,7 @@ export class KitchenStore extends DurableObject {
     let data = (await st.get('data')) || { recipes: [], spots: [] };
     if (url.pathname === '/kitchen') return json(data);
     if (url.pathname === '/atlas' && req.method === 'GET') return json({ atlas: (await st.get('atlas')) || null });
+    if (url.pathname === '/volley' && req.method === 'GET') return json({ stats: (await st.get('volley')) || null });
     if (url.pathname === '/photos') return json({ photos: (await st.get('photos')) || [], wall: (await st.get('wall')) || {} });
     const pm = /^\/photo\/([a-z0-9]{6,20})(-t)?$/.exec(url.pathname);
     if (pm) { const b = await st.get((pm[2] ? 'pt:' : 'pb:') + pm[1]); if (!b) return json({ error: 'Not found.' }, 404);
@@ -55,7 +58,7 @@ export class KitchenStore extends DurableObject {
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), w = Math.min(4000, Math.max(1, +f.get('w') || 0)), h = Math.min(4000, Math.max(1, +f.get('h') || 0));
       await st.put('pb:' + id, { type: tb, data: await big.arrayBuffer() });
       await st.put('pt:' + id, { type: tt, data: await thumb.arrayBuffer() });
-      const col = ['photo', 'art'].includes(f.get('col')) ? f.get('col') : 'travel';
+      const col = ['photo', 'art', 'volley'].includes(f.get('col')) ? f.get('col') : 'travel';
       list.push({ id, col, year, place, caption, w, h, added: new Date().toISOString() });
       await st.put('photos', list); await st.put(upKey, ups + 1);
       return json({ photos: list });
@@ -66,6 +69,13 @@ export class KitchenStore extends DurableObject {
       if (!col || !Array.isArray(body.ids)) return json({ error: 'Nothing to save.' }, 400);
       const ids = [...new Set(body.ids.filter(x => typeof x === 'string' && /^[a-z0-9]{6,20}$/.test(x)))].slice(0, 40);
       const wall = { ...((await st.get('wall')) || {}), [col]: ids }; await st.put('wall', wall); return json({ wall });
+    }
+    if (url.pathname === '/volley') {
+      const s = body.stats;
+      if (!s || typeof s !== 'object') return json({ error: 'Nothing to save.' }, 400);
+      const n = v => { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(9999, v)) : 0; };
+      const stats = { wins: n(s.wins), shirts: n(s.shirts), slunks: n(s.slunks), updated: new Date().toISOString() };
+      await st.put('volley', stats); return json({ stats });
     }
     if (url.pathname === '/atlas') {
       const a = body.atlas;
@@ -116,8 +126,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const path = new URL(req.url).pathname;
     let res;
-    if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path === '/atlas' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
-    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove', '/wall', '/atlas'].includes(path)) {
+    if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path === '/atlas' || path === '/volley' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
+    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove', '/wall', '/atlas', '/volley'].includes(path)) {
       if (allowed.length && !allowed.includes(origin)) res = Response.json({ error: 'Not allowed from this site.' }, { status: 403 });
       else res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
     } else res = Response.json({ error: 'Not found.' }, { status: 404 });

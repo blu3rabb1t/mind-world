@@ -15,7 +15,7 @@ Everything lives in the `MIND` object near the top of the script in `index.html`
 
 Widget types: `stats`, `list`, `progress`, `timeline`, `tags`, `quote`, `now` (now playing), `note`, `places` (globe pins), `calendar`, `resume`.
 
-Props: `desk`, `board`, `shelf`, `frame`, `records`, `guitar`, `drums`, `piano`, `poster`, `speaker`, `covers`, `locker`, `pennant`, `volleyball`, `hoop`, `climbwall`, `globe`, `worldmap`, `suitcase`, `tv`, `neon`, `calendar`, `workstation`.
+Props: `desk`, `board`, `shelf`, `frame`, `records`, `guitar`, `drums`, `piano`, `poster`, `speaker`, `covers`, `locker`, `pennant`, `volleyball`, `scoreboard`, `teamwall`, `hoop`, `climbwall`, `globe`, `worldmap`, `suitcase`, `tv`, `neon`, `calendar`, `workstation`.
 
 ## Look and feel
 
@@ -108,4 +108,13 @@ Add to them the same two ways as the travel album:
 To choose what hangs in the frames, open either pop-out, unlock with your passphrase and tap **Choose for the wall**. Tap photos in the order you want (the first ones get the biggest frames), then **Save wall**. Frames you don't fill keep the placeholder art. Save with nothing picked to go back to showing your newest.
 
 JPEG (`.jpg`, `.jpeg`, `.jfif`), PNG and WebP all work. On iPhone the site's picker hands over JPEG automatically.
+
+## Volleyball stats and team photos
+
+The Volleyball room has two things to click:
+
+- **Season stats**, the scoreboard behind the net: intramural wins, shirts collected and slunks. Open it, tap **Update stats**, enter your passphrase, and use the minus and plus buttons. The numbers are kept by the helper, so visitors see them on the scoreboard too (they can't change them). Without the helper they are saved in your browser only.
+- **Team photos**, the cork board on the wall: pictures of you and your team, by year and event. Add them from the site (**Add photos**, same passphrase), or through GitHub into `photos-inbox/volleyball/<year>/<event>/`, for example `photos-inbox/volleyball/2026/Spring intramurals/finals.jpg`. Your newest five are pinned to the board.
+
+After pulling this change, run **Actions > Deploy kitchen search helper** once so the helper learns to keep the stats and team photos.
 
