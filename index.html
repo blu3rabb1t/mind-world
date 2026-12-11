@@ -463,6 +463,24 @@ blockquote{font:400 26px/1.25 var(--display)}blockquote cite{font:400 13px var(-
 .vs-b{width:48px;height:44px;border:0;border-radius:12px;background:rgba(255,240,225,.07);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .16s var(--out)}
 .vs-b svg{width:20px;height:20px}.vs-b:hover{background:rgba(255,240,225,.13)}.vs-b:active{transform:scale(.94)}.vs-b:disabled{opacity:.35;cursor:default;transform:none}
 .vs-b:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.wl-sum{margin:0 0 10px;font:500 13px var(--ui);color:var(--muted)}
+.wl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.wl-i{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,240,225,.04);animation:fadeUp .4s var(--out) both;animation-delay:calc(var(--i)*30ms)}
+.wl-ck{width:28px;height:28px;border:1.5px solid rgba(255,240,225,.25);border-radius:8px;background:none;color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;transition:background .2s,border-color .2s,transform .16s var(--out)}
+span.wl-ck{cursor:default}.wl-ck svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:opacity .18s,transform .22s var(--out)}.wl-i.done .wl-ck svg{opacity:1;transform:none}button.wl-ck:active{transform:scale(.92)}.wl-ck:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.wl-i.done .wl-ck{background:var(--c);border-color:var(--c);color:#161412}
+.wl-t{display:grid;gap:2px;min-width:0}.wl-t b{font-weight:500;overflow-wrap:anywhere}.wl-t span{font:500 13px var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.wl-i.done .wl-t b{text-decoration:line-through;text-decoration-color:rgba(255,240,225,.4);color:var(--muted)}
+.wl-a{font:600 12px var(--ui);color:var(--c);text-decoration:none;padding:6px 10px;border-radius:999px;background:rgba(255,240,225,.06)}.wl-a:hover{background:rgba(255,240,225,.12)}
+.wl-add{display:grid;grid-template-columns:2fr 1fr 2fr auto;gap:8px;margin:0 0 16px}
+.wl-add input{min-width:0;padding:10px 12px;border:0;border-radius:10px;background:rgba(255,240,225,.06);color:var(--ink);font:inherit;font-size:16px}
+.wl-add input:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+.pk-set{grid-template-columns:1fr 2fr auto}
+@media (max-width:560px){.wl-add,.pk-set{grid-template-columns:1fr 1fr}.wl-add input[name="n"],.wl-add input[name="u"],.pk-set input[name="l"]{grid-column:1/-1}.wl-i{grid-template-columns:auto 1fr auto}.wl-i .ks-x{grid-column:2/-1;justify-self:start}}
+.pk-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px;border-radius:14px;background:rgba(255,240,225,.04);margin:0 0 14px}
+.pk-hero>div{display:grid;gap:6px}.pk-v{font:400 44px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}.pk-hero small{color:var(--muted);font-size:13px}
+.pk-go{display:inline-flex;align-items:center;gap:6px;text-decoration:none}.pk-go svg{width:16px;height:16px}
+.pk-h{font:600 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
 .kp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .kp-card{display:grid;gap:6px;text-align:left;padding:16px;border:0;border-radius:14px;background:rgba(255,240,225,.04);color:var(--ink);font:inherit;min-height:120px;align-content:start;transition:background .2s,transform .16s var(--out);animation:fadeUp .4s var(--out) both;animation-delay:calc(min(var(--i),12)*30ms)}
 .kp-card:hover{background:rgba(255,240,225,.08)}.kp-card:active{transform:scale(.98)}
@@ -935,11 +953,12 @@ const MIND={
   {type:'spots',title:'Favourite food spots',prop:'foodmap',items:[['Taco place','Al pastor, always'],['Ramen shop','Spicy miso'],['Corner bakery','Morning croissant'],['Pizza spot','Late-night slice']]},
   {type:'tags',title:'Always in my fridge',prop:'fridge',items:['Hot sauce','Eggs','Fruit','Leftovers','Iced coffee']},
   {type:'recipes',title:'Recipes I make',prop:'recipestand',items:[['Garlic butter pasta','20 min'],['Chicken tacos','35 min'],['Sunday pancakes','25 min'],['Ramen, upgraded','15 min']]}]},
- {id:'bedroom',name:'Bedroom',color:'#e49cc4',side:'E',at:6,w:12,depth:14,decor:'bedroom',blurb:'Where I recharge: my closet, my plushies, my plans.',
-  slots:[{x:5.75,z:-2.4,r:-Math.PI/2},{x:5.75,z:2.6,r:-Math.PI/2},{x:-5.75,z:0,r:Math.PI/2}],widgets:[
-  {type:'list',title:'My closet',prop:'closet',items:[['Go-to fit','Hoodie, jeans, white sneakers'],['Favourite piece','Placeholder jacket'],['Style','Comfy and clean']]},
-  {type:'list',title:'Plushie crew',prop:'plushies',items:[['Bear','The original, since forever'],['Bunny','Won at a fair'],['Dino','A gift from a friend']]},
-  {type:'tags',title:'Dream board',prop:'dreamboard',items:['Graduate','Travel more','Build something big','Learn to surf']}]},
+ {id:'bedroom',name:'Bedroom',color:'#e49cc4',side:'E',at:6,w:12,depth:14,decor:'bedroom',blurb:'Where I recharge: my collections, my Pokémon cards, my closet wishlist, my plans.',
+  slots:[{x:5.75,z:-2.4,r:-Math.PI/2},{x:-5.75,z:4.65,r:Math.PI/2},{x:-5.75,z:0,r:Math.PI/2},{x:.9,z:3.4,r:-.25}],widgets:[
+  {type:'wishlist',title:'Closet wishlist',prop:'closet'},
+  {type:'collect',title:'My collection',prop:'figshelf',items:[['smiski','Smiskis','Smiski'],['hirono','Hironos','Hirono'],['dimoo','Dimoos','Dimoo'],['pop','Pop figures','Pop figure'],['duck','Rubber ducks','rubber duck']]},
+  {type:'tags',title:'Dream board',prop:'dreamboard',items:['Graduate','Travel more','Build something big','Learn to surf']},
+  {type:'pokemon',title:'Pokémon cards',prop:'cardshelf',items:[['cards','Cards','card'],['graded','Graded slabs','graded slab'],['sealed','Sealed products','sealed product']]}]},
  {id:'art',name:'Photo & art',color:'#abc077',side:'W',at:6,w:12,depth:14,decor:'art',blurb:'Photos I have taken and things I am making.',
   slots:[{x:-5.75,z:-2.3,r:Math.PI/2},{x:3.6,z:-4.4,r:-Math.PI/2-.5},{x:2.4,z:3.2,r:-.6}],widgets:[
   {type:'photography',title:'My photography',prop:'gallery'},
@@ -2036,7 +2055,7 @@ function bedroomDecor(g,c,hw,hd){rug(g,-2.8,0,5.6,6.4,3);
  add(b,new T.SphereGeometry(.18,16,12),ceramic,.5,1.13,2.4).scale.set(1,.8,1);
  sneakers(g,-.9,1.9,1.4);const bk=new T.Group();bk.position.set(hw-1.1,0,hd-1.2);g.add(bk);add(bk,new T.CylinderGeometry(.42,.36,.8,20,1,true),m('#b59b77',{map:TX.fabric,side:T.DoubleSide}),0,.4,0);for(let k=0;k<3;k++)add(bk,RB(.5,.12,.4),fab(['#8d8f94','#3e3c3a','#c9b9a6'][k]),(k-1)*.12,.7+k*.06,(k%2)*.1).rotation.set(.3*k,k,.2);
  const mr=new T.Group();mr.position.set(hw-.3,0,5.4);mr.rotation.set(0,-Math.PI/2,0);g.add(mr);const fr=add(mr,RB(1.1,3.2,.08),blackM,0,1.6,0);fr.rotation.x=-.08;add(fr,new T.PlaneGeometry(.96,3.06),m('#9aa6ad',{metalness:1,roughness:.08}),0,0,.045);
- blob(g,-hw+.9,-hd+.9,0,.85);lamp(g,hw-1,-hd+1);art(g,-hw+.22,3.4,4.6,Math.PI/2,9,.8,1);
+ blob(g,-hw+.9,-hd+.9,0,.85);lamp(g,hw-1,-hd+1);
  /* the extra room: a window seat under the window, a reading chair, a bench at the foot of the bed */
  const ws=new T.Group();ws.position.set(.4,0,-hd+.55);g.add(ws);solid.push(ws);add(ws,RB(3.8,.7,.9),walnut,0,.35,0);add(ws,RB(3.7,.18,.86),fab('#ebe6de'),0,.79,0);
  [['#9a5b45',-1.4,.1],['#6f7a68',-.8,-.12],['#e49cc4',1.3,.15],['#d8cdbd',.7,-.08]].forEach(([col,x,r])=>{const p=add(ws,RB(.55,.5,.16),fab(col),x,1.12,-.3);p.rotation.set(-.25,r,r*.4)});
@@ -2128,6 +2147,65 @@ Object.assign(P,{gear:gearProp,
  dreamboard(g,c){add(g,RB(2.9,1.7,.06),m('#b58a5c',{map:TX.grain,roughness:.9}),0,4.5,.04);add(g,RB(3.0,1.8,.04),walnut,0,4.5,.01);
   [[-1,4.8,.08,0],[-.35,4.25,-.1,2],[.35,4.75,.05,5],[1,4.3,-.06,3],[-1.05,4.05,.12,1]].forEach(([x,y,r,i])=>{const p=add(g,RB(.5,.58,.02),paper,x,y,.09);p.rotation.z=r;add(p,new T.PlaneGeometry(.42,.42),new T.MeshStandardMaterial({map:PT[i]}),0,.05,.012)});
   add(g,new T.CylinderGeometry(.008,.008,2.6,4),m('#5a4430'),0,5.15,.1).rotation.z=Math.PI/2;for(let k=0;k<9;k++)add(g,new T.SphereGeometry(.035,8,6),warm,-1.2+k*.3,5.15-Math.sin(k)*.03,.12).castShadow=false;return[4.4,4.6]}});
+/* bedroom: a lit glass cabinet of blind-box figures and rubber ducks, a Pokémon card corner, closet wishlist tags */
+function smiski(g,x,y,z,s=1,ry=0){const f=new T.Group();f.position.set(x,y,z);f.scale.setScalar(s);f.rotation.y=ry;g.add(f);const gm=m('#d6e6b4',{emissive:'#b9e08c',emissiveIntensity:.45,roughness:.6});
+ add(f,new T.SphereGeometry(.06,14,10),gm,0,.07,0).scale.set(1,1.25,.9);add(f,new T.SphereGeometry(.058,14,10),gm,0,.18,.01);for(const s2 of[-1,1])add(f,new T.SphereGeometry(.022,8,6),gm,s2*.05,.1,.04)}
+function hirono(g,x,y,z,s=1,col='#8a9bb0',ry=0){const f=new T.Group();f.position.set(x,y,z);f.scale.setScalar(s);f.rotation.y=ry;g.add(f);const skin=m('#f0dccb',{roughness:.5}),d=m('#1c1a19',{roughness:.3});
+ add(f,new T.CylinderGeometry(.045,.06,.13,14),m(col,{roughness:.7}),0,.065,0);add(f,new T.SphereGeometry(.07,16,12),skin,0,.19,0);
+ add(f,new T.SphereGeometry(.075,16,10,0,Math.PI*2,0,Math.PI*.5),m('#3a2c25',{roughness:.8}),0,.2,-.008).rotation.x=-.25;for(const s2 of[-1,1])add(f,new T.SphereGeometry(.009,6,6),d,s2*.025,.185,.066)}
+function dimoo(g,x,y,z,s=1,col='#f2d2dc',ry=0){const f=new T.Group();f.position.set(x,y,z);f.scale.setScalar(s);f.rotation.y=ry;g.add(f);const skin=m('#f6e6da',{roughness:.5}),hair=m('#e6eef8',{roughness:.9}),d=m('#2a2f3f',{roughness:.2});
+ add(f,new T.CylinderGeometry(.04,.055,.1,14),m(col,{roughness:.7}),0,.05,0);add(f,new T.SphereGeometry(.085,18,14),skin,0,.18,0);
+ for(const[hx,hy,hz,r]of[[0,.25,-.01,.06],[-.06,.23,-.02,.045],[.06,.23,-.02,.045],[-.035,.27,.03,.04],[.04,.27,.025,.04],[0,.21,-.06,.055]])add(f,new T.SphereGeometry(r,12,10),hair,hx,hy,hz);
+ for(const s2 of[-1,1])add(f,new T.SphereGeometry(.018,10,8),d,s2*.032,.17,.074)}
+function duck(g,x,y,z,s=1,ry=0){const f=new T.Group();f.position.set(x,y,z);f.scale.setScalar(s);f.rotation.y=ry;g.add(f);const yl=m('#f2c53d',{roughness:.35});
+ add(f,new T.SphereGeometry(.1,18,14),yl,0,.075,0).scale.set(1,.75,1.25);add(f,new T.SphereGeometry(.06,16,12),yl,0,.17,.06);add(f,new T.SphereGeometry(.035,10,8),yl,0,.11,-.12).scale.set(1,1,1.4);
+ add(f,new T.SphereGeometry(.03,10,8),m('#e8843a',{roughness:.4}),0,.155,.115).scale.set(1.3,.5,1.2);for(const s2 of[-1,1])add(f,new T.SphereGeometry(.009,6,6),blackM,s2*.025,.185,.105)}
+function popFig(g,x,y,z,s=1,col='#4f5a66',hair='#2a2420',ry=0){const f=new T.Group();f.position.set(x,y,z);f.scale.setScalar(s);f.rotation.y=ry;g.add(f);
+ add(f,RB(.09,.11,.07),m(col,{roughness:.6}),0,.055,0);add(f,RB(.16,.14,.14),m('#f0dccb',{roughness:.5}),0,.18,0);add(f,RB(.17,.045,.15),m(hair,{roughness:.8}),0,.265,-.005);
+ for(const s2 of[-1,1])add(f,new T.SphereGeometry(.017,8,6),blackM,s2*.038,.18,.07)}
+function popBox(g,x,y,z,col,fig,hair){const b=new T.Group();b.position.set(x,y,z);g.add(b);const bm=m(col,{roughness:.55});
+ add(b,RB(.3,.42,.02),bm,0,.21,-.1);for(const s2 of[-1,1])add(b,RB(.02,.42,.22),bm,s2*.14,.21,0);add(b,RB(.3,.04,.22),bm,0,.02,0);add(b,RB(.3,.06,.22),bm,0,.39,0);add(b,RB(.3,.06,.02),m('#f3eee4'),0,.07,.11).castShadow=false;
+ popFig(b,0,.04,-.02,.95,fig,hair);add(b,new T.PlaneGeometry(.26,.28),glassM,0,.22,.111).castShadow=false}
+let cardTexes=null;
+function cardTex(i){if(!cardTexes){const pal=[['#e9a23b','#f6e27a'],['#4f8fd0','#b8dcf2'],['#5aa269','#c9e6a8'],['#c94f56','#f2b8a0'],['#8f6cc4','#d9c8f0'],['#3fa3a0','#bfe8e0'],['#d06a9a','#f6c8de']];
+  cardTexes=pal.map(([a,b],k)=>cvs(128,178,(x,w,h)=>{x.fillStyle='#f0cf47';x.fillRect(0,0,w,h);x.fillStyle='#fbf6e6';x.fillRect(8,8,w-16,h-16);const gr=x.createLinearGradient(0,24,0,96);gr.addColorStop(0,b);gr.addColorStop(1,a);
+   x.fillStyle=gr;x.fillRect(14,26,w-28,70);x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(w/2+((k*17)%20-10),62,18+(k%3)*4,0,7);x.fill();x.fillStyle=a;x.fillRect(14,14,60,8);x.fillRect(w-40,14,26,8);
+   x.fillStyle='#bdb3a0';for(let r=0;r<4;r++)x.fillRect(16,106+r*14,(w-32)*(.9-((r+k)%3)*.2),5);x.fillStyle=a;x.fillRect(16,h-22,26,6)}))}
+ return cardTexes[i%cardTexes.length]}
+Object.assign(P,{
+ figshelf(g,c){const W=2.6,glow=m('#fff1dc',{emissive:'#ffe4c0',emissiveIntensity:1.2}),back=m('#3b2a33',{roughness:.9});
+  add(g,RB(W,.95,.55),walnut,0,.475,.3);for(const x of[-.65,.65])add(g,RB(.03,.04,.3),brass,x,.6,.58).castShadow=false;add(g,RB(W+.04,.05,.58),oak,0,.97,.3);
+  for(const x of[-W/2+.03,W/2-.03])add(g,RB(.06,2.1,.55),walnut,x,2.05,.3);add(g,RB(W,.06,.58),walnut,0,3.1,.3);add(g,RB(W-.1,2.1,.03),back,0,2.05,.04);
+  for(const y of[1.68,2.38])add(g,RB(W-.1,.025,.5),glassC,0,y,.3).castShadow=false;
+  for(const y of[1.64,2.34,3.05])add(g,RB(W-.2,.015,.02),glow,0,y,.52).castShadow=false;
+  {const pl=new T.PointLight(0xffe0bd,.5,3.2,2);pl.position.set(0,2.6,.9);g.add(pl)}
+  const gf=add(g,new T.PlaneGeometry(W-.1,2.1),glassM,0,2.05,.575);gf.castShadow=false;add(g,RB(.03,.3,.04),brass,.02,2.05,.6).castShadow=false;
+  /* bottom shelf: boxed Pop figures and one out of its box */
+  [['#2f5d8a','#c9483f','#2a2420'],['#c9483f','#efe6d6','#e2c25c'],['#2b2a28','#6f93b8','#8a5a3a']].forEach(([b,f,h],i)=>popBox(g,-.95+i*.38,1.0,.3,b,f,h));popFig(g,.3,1.0,.32,1.1,'#7f9a4a','#3a2c25',-.2);popFig(g,.62,1.0,.3,1,c.color,'#1c1a19',.15);
+  smiski(g,1.0,1.0,.3,1.1,-.3);
+  /* middle shelf: Smiskis glowing in a row, then Hironos */
+  [-1.05,-.85,-.65,-.45].forEach((x,i)=>smiski(g,x,1.7,.28+(i%2)*.05,1,(i-1.5)*.3));[['#8a9bb0',-.15],['#c9a882',.1],['#6f7a68',.35],['#b0565a',.6]].forEach(([col,x],i)=>hirono(g,x,1.7,.3,1.05,col,(i-1.5)*.15));
+  smiski(g,.95,1.7,.3,1.2,.4);
+  /* top shelf: Dimoos */
+  [['#f2d2dc',-.9],['#cfe0f2',-.55],['#f6e3b4',-.2],['#d8cdee',.15],['#f2d2dc',.5]].forEach(([col,x],i)=>dimoo(g,x,2.4,.3,1.05,col,(i-2)*.12));duck(g,.95,2.4,.32,.9,-.4);
+  /* rubber ducks on top of the cabinet and a big one on the floor */
+  [-1.05,-.78,-.5,-.2,.12,.45,.8,1.08].forEach((x,i)=>duck(g,x,3.13,.3+((i*7)%3)*.04,.75+((i*5)%4)*.12,(i%3-1)*.4));duck(g,.85,0,.95,2.4,-.5);
+  return[2,5.2]},
+ cardshelf(g,c){/* a glass-topped display table: cards laid out under the glass, a binder and booster box on top, a pouf to sit on */
+  const W=2,D=1.05,H=.82;for(const[x,z]of[[-W/2+.1,-D/2+.1],[W/2-.1,-D/2+.1],[-W/2+.1,D/2-.1],[W/2-.1,D/2-.1]])add(g,new T.CylinderGeometry(.035,.03,H-.1,10),blackM,x,(H-.1)/2,z);
+  add(g,RB(W,.06,D),walnut,0,H-.12,0);for(const s2 of[-1,1]){add(g,RB(W,.12,.05),walnut,0,H-.04,s2*(D/2-.025));add(g,RB(.05,.12,D),walnut,s2*(W/2-.025),H-.04,0)}
+  add(g,RB(W-.1,.015,D-.1),m('#26324a',{map:TX.fabric,roughness:1}),0,H-.085,0).castShadow=false;
+  for(let r=0;r<2;r++)for(let k=0;k<6;k++){const p=add(g,new T.PlaneGeometry(.2,.28),new T.MeshStandardMaterial({map:cardTex(r*6+k),roughness:.4}),-.75+k*.3,H-.074,-.2+r*.4);p.rotation.set(-Math.PI/2,0,((k+r)%3-1)*.04);p.castShadow=false}
+  add(g,RB(W-.06,.012,D-.06),glassC,0,H+.01,0).castShadow=false;
+  /* on the glass: an open binder, a booster box and a graded slab on a little stand */
+  const bd=new T.Group();bd.position.set(.45,H+.02,.05);bd.rotation.y=-.18;g.add(bd);const cov=m('#c9483f',{roughness:.6});
+  for(const s2 of[-1,1]){add(bd,RB(.36,.025,.48),cov,s2*.19,.012,0);for(let r=0;r<3;r++)for(let k=0;k<3;k++){const p=add(bd,new T.PlaneGeometry(.095,.13),new T.MeshStandardMaterial({map:cardTex(r*3+k+(s2>0?2:0)),roughness:.4}),s2*.19+(k-1)*.11,.027,(r-1)*.15);p.rotation.x=-Math.PI/2;p.castShadow=false}}
+  add(bd,new T.CylinderGeometry(.016,.016,.48,8),m('#c9cdd2',{metalness:.7,roughness:.3}),0,.025,0).rotation.x=Math.PI/2;
+  const bb=new T.Group();bb.position.set(-.55,H+.02,-.18);bb.rotation.y=.3;g.add(bb);add(bb,RB(.42,.2,.3),m('#2f5d8a',{roughness:.5}),0,.1,0);add(bb,new T.PlaneGeometry(.34,.13),new T.MeshStandardMaterial({map:cardTex(0),roughness:.5}),0,.11,.151).castShadow=false;add(bb,RB(.43,.035,.31),m('#e2c25c'),0,.185,0);
+  const sl=new T.Group();sl.position.set(-.1,H+.02,-.3);sl.rotation.set(-.12,.05,0);g.add(sl);add(sl,RB(.16,.03,.08),blackM,0,.015,0);add(sl,RB(.2,.32,.02),m('#e8eef2',{roughness:.15,metalness:.1}),0,.18,0);add(sl,new T.PlaneGeometry(.17,.05),m('#c9483f'),0,.3,.011).castShadow=false;add(sl,new T.PlaneGeometry(.16,.22),new T.MeshStandardMaterial({map:cardTex(3),roughness:.35}),0,.15,.011).castShadow=false;
+  for(let k=0;k<5;k++)add(g,RB(.12,.008,.16),glassC,-.25+k*.01,H+.025+k*.009,.3).rotation.y=(k%3-1)*.1;
+  add(g,new T.CylinderGeometry(.32,.34,.38,24),fab('#e49cc4'),0,.19,D/2+.55);add(g,new T.CylinderGeometry(.3,.3,.03,24),fab('#d48fb4'),0,.39,D/2+.55);
+  return[1.1,3.6]}});
 function artDecor(g,c,hw,hd){rug(g,.6,.2,5.6,5.6,2);
  /* framed pieces on the east wall: they show my newest uploads */
  for(const[z,y,w,h,lit=1]of[[2.3,3.1,1.2,1.5],[4.2,3.4,1.0,1.0],[4.2,2.0,1.0,.75],[.6,2.7,1.1,.85],[5.95,3.35,.8,1.0,0],[5.95,2.05,.8,.6,0]]){const fr=new T.Group();fr.position.set(hw-.25,y,z);fr.rotation.y=-Math.PI/2;g.add(fr);add(fr,RB(w+.16,h+.16,.06),blackM,0,0,.03);add(fr,new T.PlaneGeometry(w+.04,h+.04),paper,0,0,.064);const mt=new T.MeshStandardMaterial({map:PT[(z*3|0)%6],roughness:.8});add(fr,new T.PlaneGeometry(w-.08,h-.08),mt,0,0,.066);wallSlots.art.push({mt,w:w-.08,h:h-.08,orig:mt.map});
@@ -2609,6 +2687,49 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vs]');if(!
  if(b.disabled)(b===lo?hi:lo).focus({preventScroll:true});
  if(n.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)n.animate([{transform:`translateY(${d>0?6:-6}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'})});
 KV.vteam=gallery('volley','Team <em>photos</em>','Me and my team, by year and event');
+/* bedroom: collectible counts, Pokémon cards (linked to my Collectr portfolio) and the closet wishlist.
+   The helper keeps one copy for every visitor; without it they are saved in this browser. */
+const SKEY='mind-shelf-v1',SC=['smiski','hirono','dimoo','pop','duck'],PC=['cards','graded','sealed'];
+const sNum=(v,max)=>{v=Math.round(+v);return Number.isFinite(v)?Math.max(0,Math.min(max,v)):0};
+const sMoney=(v,max)=>{if(v==null||v==='')return null;v=+String(v).replace(/[$,\s]/g,'');return Number.isFinite(v)?Math.max(0,Math.min(max,Math.round(v*100)/100)):null};
+const sUrl=u=>{u=typeof u==='string'?u.trim():'';if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return u.length<=500&&/^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(u)?u:''};
+const sId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const sList=L=>(Array.isArray(L)?L:[]).filter(i=>i&&typeof i.n==='string'&&i.n.trim()).slice(0,100).map(i=>({id:/^[a-z0-9]{4,20}$/.test(i.id)?i.id:sId(),n:i.n.trim().slice(0,80),p:sMoney(i.p,1e6),u:sUrl(i.u),d:!!i.d}));
+const sClean=o=>{const c=(o&&o.counts)||{},p=(o&&o.poke)||{};return{counts:Object.fromEntries(SC.map(k=>[k,sNum(c[k],9999)])),
+ poke:{...Object.fromEntries(PC.map(k=>[k,sNum(p[k],99999)])),value:sMoney(p.value,1e8),link:sUrl(p.link),at:typeof p.at==='string'?p.at.slice(0,30):''},wish:sList(o&&o.wish),chase:sList(o&&o.chase)}};
+let shelf=sClean(null),sNew=false,sDirty=false,sMsg='',sT=0;try{const v=JSON.parse(localStorage.getItem(SKEY));if(v)shelf=sClean(v)}catch(e){}
+const sEdit=()=>!helper||!!kpass,money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function sSave(){sDirty=true;try{localStorage.setItem(SKEY,JSON.stringify(shelf))}catch(e){}sPush()}
+function sPush(){clearTimeout(sT);if(!helper||!kpass||!sNew)return;sT=setTimeout(async()=>{const m=()=>{const e=document.getElementById('shMsg');if(e)e.textContent=sMsg};sMsg='Saving';m();
+ try{await kCall('/shelf',{shelf});sMsg='Saved'}catch(err){sMsg=err.message;if(!kpass)kRedraw()}m()},500)}
+function sLoad(){fetch(helper+'/shelf',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!('shelf' in d))return;sNew=true;if(sDirty)sPush();else if(d.shelf){shelf=sClean(d.shelf);try{localStorage.setItem(SKEY,JSON.stringify(shelf))}catch{}}kRedraw()}).catch(()=>{})}
+const sBar=label=>!helper?'':kpass?`<div class="kp-tools"><p class="ks-msg" role="status" id="shMsg">${esc(sMsg)}</p><button class="ks-lock" data-klock>Lock</button></div>`:kOpen?ksBar('sh'):`<div class="kp-tools"><button class="ks-open" data-kopen>${label} <span>just for me</span></button></div>`;
+const sFoot=()=>helper&&kpass&&!sNew?`<p class="kp-note">Saved on this device for now. Run <b>Deploy kitchen search helper</b> once in GitHub Actions so visitors see this too.</p>`:!helper?`<p class="kp-note">Saved in this browser.</p>`:'';
+const sCounters=(items,grp,max)=>{const edit=sEdit(),V=shelf[grp];return`<div class="vs">${items.map(([k,label,one],i)=>{const n=V[k];return`<div class="vs-card" style="--i:${i}"><span class="vs-l">${esc(label)}</span><b class="vs-n">${n}</b>${edit?`<div class="vs-btns"><button class="vs-b" data-sc="${grp}" data-k="${k}" data-d="-1" data-max="${max}" aria-label="One less ${esc(one)}"${n<=0?' disabled':''}>${PM(-1)}</button><button class="vs-b" data-sc="${grp}" data-k="${k}" data-d="1" data-max="${max}" aria-label="One more ${esc(one)}"${n>=max?' disabled':''}>${PM(1)}</button></div>`:''}</div>`}).join('')}</div>`};
+const CK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>';
+function sListHTML(key,o){const edit=sEdit(),L=shelf[key].slice().sort((a,b)=>a.d-b.d),left=L.filter(i=>!i.d),sum=left.reduce((t,i)=>t+(i.p||0),0);
+ let h=L.length?`<p class="wl-sum">${left.length} ${o.left}${sum?` · ${money(sum)}`:''}${L.length>left.length?` · ${L.length-left.length} ${o.got}`:''}</p><ul class="wl">${L.map((i,n)=>`<li class="wl-i${i.d?' done':''}" style="--i:${Math.min(n,12)}">${edit?`<button class="wl-ck" data-wck="${key}" data-id="${i.id}" aria-pressed="${i.d}" aria-label="${esc(i.n)}: ${i.d?o.undo:o.mark}">${CK}</button>`:`<span class="wl-ck" aria-hidden="true">${i.d?CK:''}</span>`}
+  <div class="wl-t"><b>${esc(i.n)}</b>${i.p!=null?`<span>${money(i.p)}</span>`:''}</div>${i.u?`<a class="wl-a" href="${esc(i.u)}" target="_blank" rel="noopener noreferrer">${o.link}</a>`:''}${edit?`<button class="ks-x" data-wrm="${key}" data-id="${i.id}" aria-label="Remove ${esc(i.n)}">Remove</button>`:''}</li>`).join('')}</ul>`:`<p class="kp-note" style="margin:0 0 12px">${o.empty}</p>`;
+ if(edit&&shelf[key].length<100)h+=`<form class="wl-add" data-wadd="${key}"><input name="n" maxlength="80" placeholder="${esc(o.ph)}" aria-label="${esc(o.what)}" required><input name="p" inputmode="decimal" maxlength="12" placeholder="Price" aria-label="Price"><input name="u" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="500" placeholder="Link (optional)" aria-label="Link"><button class="btn">Add</button></form>`;
+ return h}
+KV.wishlist={pop:true,title:'Closet <em>wishlist</em>',sub:'Clothes I want to buy',body:()=>sBar('Edit list')+sListHTML('wish',{left:'to buy',got:'bought',mark:'mark bought',undo:'mark not bought',link:'Shop',ph:'Item, like a cream knit cardigan',what:'Clothing item',empty:'Nothing on the list right now.'})+sFoot()};
+KV.collect={pop:true,title:'My <em>collection</em>',sub:'Smiskis, Hironos, Dimoos, Pop figures and rubber ducks',body:w=>sBar('Update counts')+sCounters(w.items,'counts',9999)+sFoot()};
+KV.pokemon={pop:true,title:'Pokémon <em>cards</em>',sub:'My collection, tracked in Collectr',body:w=>{const p=shelf.poke,edit=sEdit();
+ return sBar('Update cards')+`<div class="pk-hero"><div><span class="vs-l">Collection value</span><b class="pk-v">${p.value!=null?money(p.value):'Not set yet'}</b><small>${p.at&&fdate(p.at)?`From Collectr, updated ${fdate(p.at)}`:'From my Collectr portfolio'}</small></div>
+  <a class="btn pk-go" href="${esc(p.link||'https://getcollectr.com/')}" target="_blank" rel="noopener noreferrer">${p.link?'See my Collectr':'Collectr'}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg></a></div>`
+  +(edit?`<form class="wl-add pk-set" data-pkset><input name="v" inputmode="decimal" maxlength="14" value="${p.value!=null?p.value:''}" placeholder="Value from Collectr" aria-label="Collection value from Collectr"><input name="l" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="500" value="${esc(p.link)}" placeholder="Collectr share link" aria-label="Collectr share link"><button class="btn">Save</button></form><p class="kp-note" style="margin:-4px 0 16px">Collectr has no public feed, so copy the value from the app. For the link: Collectr, Settings, turn on portfolio sharing, copy the link.</p>`:'')
+  +sCounters(w.items,'poke',99999)+`<h4 class="pk-h">Chase cards</h4>`+sListHTML('chase',{left:'still hunting',got:'pulled',mark:'mark got it',undo:'mark still hunting',link:'Listing',ph:'Card, like Umbreon VMAX alt art',what:'Card',empty:'No chase cards listed yet.'})+sFoot()}};
+document.addEventListener('click',e=>{if(!KPop.isOpen||!sEdit())return;let b=e.target.closest('[data-sc]');
+ if(b){const g=b.dataset.sc,k=b.dataset.k,d=+b.dataset.d,max=+b.dataset.max;if(!(g==='counts'?SC:g==='poke'?PC:[]).includes(k))return;shelf[g][k]=Math.max(0,Math.min(max,shelf[g][k]+d));sSave();
+  const card=b.closest('.vs-card'),n=card.querySelector('.vs-n'),lo=card.querySelector('[data-d="-1"]'),hi=card.querySelector('[data-d="1"]');n.textContent=shelf[g][k];lo.disabled=shelf[g][k]<=0;hi.disabled=shelf[g][k]>=max;
+  if(b.disabled)(b===lo?hi:lo).focus({preventScroll:true});
+  if(n.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)n.animate([{transform:`translateY(${d>0?6:-6}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'});return}
+ b=e.target.closest('[data-wck],[data-wrm]');if(!b)return;const key=b.dataset.wck||b.dataset.wrm;if(key!=='wish'&&key!=='chase')return;const L=shelf[key],i=L.findIndex(x=>x.id===b.dataset.id);if(i<0)return;
+ if(b.dataset.wck){L[i].d=!L[i].d;sSave();kRedraw(`[data-wck="${key}"][data-id="${L[i].id}"]`)}else{L.splice(i,1);sSave();kRedraw(`[data-wadd="${key}"] input`)}});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.matches('[data-wadd],[data-pkset]'))return;e.preventDefault();if(!KPop.isOpen||!sEdit())return;const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+ if(f.matches('[data-pkset]')){const val=sMoney(v('v'),1e8),l=v('l');if(l&&!sUrl(l)){sMsg='That link does not look right.';kRedraw('[data-pkset] input[name="l"]');return}
+  if(val!==shelf.poke.value)shelf.poke.at=new Date().toISOString();shelf.poke.value=val;shelf.poke.link=sUrl(l);sSave();kRedraw();return}
+ const key=f.dataset.wadd;if((key!=='wish'&&key!=='chase')||!v('n')||shelf[key].length>=100)return;shelf[key].push({id:sId(),n:v('n').slice(0,80),p:sMoney(v('p'),1e6),u:sUrl(v('u')),d:false});sSave();kRedraw(`[data-wadd="${key}"] input`)});
 KV.art=gallery('art','My <em>art</em>','Things I have made, by year and medium');
 document.addEventListener('change',e=>{const i=e.target.closest('.al-file input');if(i)i.nextElementSibling.textContent=i.files.length?`${i.files.length} ${i.files.length===1?'photo':'photos'} chosen`:'Choose photos'});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-aup]')||!helper||!kpass)return;e.preventDefault();if(aBusy)return;
@@ -2653,7 +2774,7 @@ const KPop=(()=>{const root=document.createElement('div');root.className='calpop
  return api})();
 async function kCall(path,body){const r=await fetch(helper+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+kpass},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(r.status===401){kpass='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}}if(!r.ok&&!(j.recipes&&j.errors))throw new Error(j.error||(j.errors&&j.errors[0])||'The helper did not answer. Try again.');return j}
 fetch('data/kitchen.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{kStatic=kClean(d,false);kMerge()}).catch(()=>{});
-fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();fetch(helper+'/volley',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!('stats' in d))return;vNew=true;if(vDirty)vPush();else if(d.stats){vStats=vClean(d.stats);try{localStorage.setItem(VKEY,JSON.stringify(vStats))}catch{}vRefresh()}kRedraw()}).catch(()=>{});fetch(helper+'/photos').then(r=>r.ok?r.json():null).then(d=>{if(d){const w=d.wall||{};for(const c of['photo','art','volley'])wallPick[c]=Array.isArray(w[c])?w[c].filter(x=>typeof x==='string'):[];aSetLive(d.photos);kRedraw()}}).catch(()=>{});return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
+fetch('data/kitchen-helper.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const u=d&&typeof d.url==='string'?d.url.replace(/\/+$/,''):'';if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u))return;helper=u;kRedraw();sLoad();fetch(helper+'/volley',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!('stats' in d))return;vNew=true;if(vDirty)vPush();else if(d.stats){vStats=vClean(d.stats);try{localStorage.setItem(VKEY,JSON.stringify(vStats))}catch{}vRefresh()}kRedraw()}).catch(()=>{});fetch(helper+'/photos').then(r=>r.ok?r.json():null).then(d=>{if(d){const w=d.wall||{};for(const c of['photo','art','volley'])wallPick[c]=Array.isArray(w[c])?w[c].filter(x=>typeof x==='string'):[];aSetLive(d.photos);kRedraw()}}).catch(()=>{});return fetch(helper+'/kitchen').then(r=>r.ok?r.json():null).then(d=>{kLive=kClean(d,true);kMerge();kRedraw()})}).catch(()=>{});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-ks],[data-ku]')||!helper)return;e.preventDefault();if(kBusy)return;
  if(f.matches('[data-ku]')){const p=f.querySelector('input').value;if(!p)return;kpass=p;kBusy=true;kMsg='';kRedraw();
   try{await kCall('/check');try{localStorage.setItem('mind-kitchen-pass',kpass)}catch{}kMsg='';kOpen=false}catch(err){kpass='';kMsg=err.message}kBusy=false;kRedraw(kpass?'[data-ks] input':'[data-ku] input');return}

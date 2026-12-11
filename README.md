@@ -118,3 +118,13 @@ The Volleyball room has two things to click:
 
 After pulling this change, run **Actions > Deploy kitchen search helper** once so the helper learns to keep the stats and team photos.
 
+
+## Bedroom collections, Pokémon cards and closet wishlist
+
+The Bedroom has three trackers, unlocked with the same passphrase as the kitchen search:
+
+- **My collection**, the lit glass cabinet: counts of Smiskis, Hironos, Dimoos, Pop figures and rubber ducks. Tap **Update counts** and use the minus and plus buttons.
+- **Pokémon cards**, the card table: your collection value, a button to your Collectr portfolio, counts of cards, graded slabs and sealed products, and a list of chase cards you can check off. Collectr has no public API, so copy the value from the app when you want to update it. For the link, open Collectr, go to **Settings**, turn on portfolio sharing and copy the link.
+- **Closet wishlist**, the closet: clothes you want to buy, each with an optional price and shop link. Check items off when you buy them, or remove them.
+
+Everything is kept by the helper so visitors see it too (they can't change it). Without the helper it is saved in your browser only. After pulling this change, run **Actions > Deploy kitchen search helper** once so the helper learns to keep them.
