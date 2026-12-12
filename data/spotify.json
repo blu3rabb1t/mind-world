@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T04:26:34.055Z",
+  "updated": "2026-12-12T04:14:01.563Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -56,10 +56,10 @@
       "image": "https://i.scdn.co/image/ab676161000051742819ebe6bfea401f64744b2c"
     },
     {
-      "name": "IU",
+      "name": "wave to earth",
       "genre": "",
-      "url": "https://open.spotify.com/artist/3HqSLMAZ3g3d5poNaI7GOU",
-      "image": "https://i.scdn.co/image/ab67616100005174617ede1145fa0b7d1076129a"
+      "url": "https://open.spotify.com/artist/5069JTmv5ZDyPeZaCCXiCg",
+      "image": "https://i.scdn.co/image/ab6761610000517411fa75d331351ecfc2e93faf"
     }
   ],
   "topTracks": [
@@ -85,6 +85,13 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
+      "name": "Bags",
+      "artist": "Clairo",
+      "id": "1wicceeNVtcnym2YjiOmyj",
+      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+    },
+    {
       "name": "后退",
       "artist": "邹沛沛, 邢益豪",
       "id": "1ZZYoqjO0SpsMMYhgW0LRT",
@@ -99,11 +106,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e027d9a2e7835a178df7b0153aa"
     },
     {
-      "name": "Bags",
-      "artist": "Clairo",
-      "id": "1wicceeNVtcnym2YjiOmyj",
-      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
-      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+      "name": "Monster",
+      "artist": "William Black, baby blue",
+      "id": "4d6X5w7et41MCKgOsdQynR",
+      "url": "https://open.spotify.com/track/4d6X5w7et41MCKgOsdQynR",
+      "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     },
     {
       "name": "Take A Chance With Me",
@@ -125,13 +132,6 @@
       "id": "6O6M7pJLABmfBRoGZMu76Y",
       "url": "https://open.spotify.com/track/6O6M7pJLABmfBRoGZMu76Y",
       "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
-    },
-    {
-      "name": "Monster",
-      "artist": "William Black, baby blue",
-      "id": "4d6X5w7et41MCKgOsdQynR",
-      "url": "https://open.spotify.com/track/4d6X5w7et41MCKgOsdQynR",
-      "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     }
   ],
   "albums": [
@@ -150,6 +150,13 @@
       "image": "https://i.scdn.co/image/ab67616d00001e021df393f4cf29c80c04456f77"
     },
     {
+      "name": "Immunity",
+      "artist": "Clairo",
+      "id": "0TIiUHKaFu347OToFlHjW2",
+      "url": "https://open.spotify.com/album/0TIiUHKaFu347OToFlHjW2",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+    },
+    {
       "name": "This Is How Tomorrow Moves",
       "artist": "beabadoobee",
       "id": "5oT7xqbRbQCevZ0XC5aBFu",
@@ -157,11 +164,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e027d9a2e7835a178df7b0153aa"
     },
     {
-      "name": "Immunity",
-      "artist": "Clairo",
-      "id": "0TIiUHKaFu347OToFlHjW2",
-      "url": "https://open.spotify.com/album/0TIiUHKaFu347OToFlHjW2",
-      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+      "name": "The Shadow Realm",
+      "artist": "William Black",
+      "id": "6APpd11qDPfXsVAWoEL2Or",
+      "url": "https://open.spotify.com/album/6APpd11qDPfXsVAWoEL2Or",
+      "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     },
     {
       "name": "Nicole",
@@ -176,13 +183,6 @@
       "id": "3ShQFl9FladFKlonwPGZFc",
       "url": "https://open.spotify.com/album/3ShQFl9FladFKlonwPGZFc",
       "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
-    },
-    {
-      "name": "The Shadow Realm",
-      "artist": "William Black",
-      "id": "6APpd11qDPfXsVAWoEL2Or",
-      "url": "https://open.spotify.com/album/6APpd11qDPfXsVAWoEL2Or",
-      "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     }
   ],
   "playlists": [
@@ -222,7 +222,7 @@
       "name": "vibe",
       "id": "74Tf0jcOfsRcDyg0IT4VM0",
       "url": "https://open.spotify.com/playlist/74Tf0jcOfsRcDyg0IT4VM0",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
       "count": 44,
       "owner": "Shonn"
     },
@@ -230,7 +230,7 @@
       "name": "autumn",
       "id": "622nrsnYjpGzLM8qQe8zwi",
       "url": "https://open.spotify.com/playlist/622nrsnYjpGzLM8qQe8zwi",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84baab71c8c268f50d82e9a1d9",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84baab71c8c268f50d82e9a1d9",
       "count": 20,
       "owner": "Shonn"
     },
@@ -262,7 +262,7 @@
       "name": "relax",
       "id": "3AGzNUY098M1CLRmngXxvA",
       "url": "https://open.spotify.com/playlist/3AGzNUY098M1CLRmngXxvA",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
       "count": 71,
       "owner": "Shonn"
     },
@@ -270,8 +270,8 @@
       "name": "aux",
       "id": "01qGOasKf4X1RHteMtvYvF",
       "url": "https://open.spotify.com/playlist/01qGOasKf4X1RHteMtvYvF",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
-      "count": 153,
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
+      "count": 154,
       "owner": "Shonn"
     },
     {
