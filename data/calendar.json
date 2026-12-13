@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:47:31.616Z",
+ "updated": "2026-12-13T05:55:53.156Z",
  "mode": "titles",
  "tz": "America/Chicago",
  "calendars": [
@@ -21,13 +21,6 @@
   }
  ],
  "events": [
-  {
-   "start": "2026-12-05T10:00",
-   "end": "2026-12-05T12:00",
-   "allDay": false,
-   "cal": 0,
-   "title": "Vb runs"
-  },
   {
    "start": "2026-12-07T22:00",
    "end": "2026-12-08T00:00",
