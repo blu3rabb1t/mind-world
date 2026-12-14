@@ -1102,15 +1102,10 @@ function vibeExtras(g,c,hw,hd){const id=c.id;
   const n=new T.Group();n.position.set(-hw+.25,4.3,-3.2);n.rotation.y=Math.PI/2;g.add(n);const amber=m('#ffc68a',{emissive:'#ffa858',emissiveIntensity:1.4});
   for(let k=0;k<9;k++){const hgt=.15+Math.abs(Math.sin(k*1.7))*.5;add(n,RB(.07,hgt,.05),amber,-.6+k*.15,0,.05).castShadow=false}
   for(let k=0;k<3;k++){const cr=new T.Group();cr.position.set(1.4+k*.95,0,hd-1.1);cr.rotation.y=(k-1)*.08;g.add(cr);add(cr,RB(.8,.6,.8),k%2?walnut:oak,0,.3,0);for(let j=0;j<10;j++)add(cr,RB(.7,.66,.012),m(['#2a2826','#b4583e','#e2b86a','#4a5a3a','#d9c7a6'][(j+k)%5]),0,.42,-.32+j*.07).rotation.x=(j-5)*.02}
-  /* living moss wall with a record ledge above it */
-  const mw=new T.Group();mw.position.set(-hw+.22,0,.4);mw.rotation.y=Math.PI/2;g.add(mw);add(mw,RB(2.8,1.9,.08),walnut,0,2.45,0);
-  const mossC=['#4d6b3a','#5f7d45','#3f5a32','#6f8a4a','#7d8f55'];for(let k=0;k<90;k++){const x=-1.25+((k*37)%25)/10,y=1.62+((k*53)%17)/10;add(mw,new T.SphereGeometry(.09+((k*7)%5)*.025,8,6),m(mossC[k%5],{roughness:.95}),x,y,.08).scale.set(1,1,.5)}
-  for(let k=0;k<5;k++){const x=-1.1+k*.55,fern=new T.Group();fern.position.set(x,1.7+(k%2)*1.2,.14);mw.add(fern);for(let j=0;j<5;j++){const f=add(fern,new T.SphereGeometry(.14,8,4),m('#6f8f4f',{roughness:.7}),Math.cos(j*1.25)*.12,Math.sin(j*1.25)*.12,0);f.scale.set(1.6,.35,.4);f.rotation.z=j*1.25}}
-  add(mw,RB(2.8,.06,.22),oak,0,3.62,.1);for(let k=0;k<4;k++){const sl=add(mw,RB(.6,.6,.02),new T.MeshStandardMaterial({map:VB.PT[k],roughness:.7}),-1.05+k*.7,3.96,.1);sl.rotation.x=-.08}
-  /* acoustic guitar on a stand */
-  const gt=new T.Group();gt.position.set(4.4,0,-5.4);gt.rotation.y=-.5;g.add(gt);const gw=m('#c08a52',{map:TX.grain,roughness:.4});
-  add(gt,new T.CylinderGeometry(.5,.5,.22,32),gw,0,.75,0).rotation.x=Math.PI/2;add(gt,new T.CylinderGeometry(.38,.38,.22,32),gw,0,1.35,0).rotation.x=Math.PI/2;add(gt,new T.CylinderGeometry(.13,.13,.23,20),m('#1c1a19'),0,1.12,.01).rotation.x=Math.PI/2;
-  add(gt,RB(.12,1.3,.06),walnut,0,2.2,0);add(gt,RB(.2,.3,.06),walnut,0,2.95,0);for(const x of[-.3,.3])add(gt,new T.CylinderGeometry(.02,.03,.9,6),blackM,x,.45,-.15).rotation.x=.25;gt.rotation.x=-.12;solid.push(gt);
+  /* sage pegboard with shelves, pegs and headphones, rebuilt from a reference picture with img2threejs */
+  {const pb=SPOTSET.pegboard({w:2.4,h:2.9});pb.position.set(-hw+.21,1.25,.4);pb.rotation.y=Math.PI/2;g.add(pb)}
+  /* acoustic guitar on its stand, rebuilt from a reference picture with img2threejs */
+  {const gt=SPOTSET.guitar();gt.scale.setScalar(1.2);gt.position.set(4.4,0,-5.4);gt.rotation.y=-.5;g.add(gt);solid.push(gt)}
   /* low table with sleeves and cassettes, floor cushions around it */
   const lt2=new T.Group();lt2.position.set(1.2,0,2.4);g.add(lt2);solid.push(lt2);add(lt2,RB(1.8,.08,1),walnut,0,.42,0);for(const[x,z]of[[-.8,-.4],[.8,-.4],[-.8,.4],[.8,.4]])add(lt2,new T.CylinderGeometry(.04,.04,.4,8),walnut,x,.2,z);
   for(let k=0;k<3;k++){const s=add(lt2,RB(.6,.012,.6),new T.MeshStandardMaterial({map:VB.PT[(k+3)%6]}),-.45+k*.42,.47+k*.012,(k-1)*.1);s.rotation.y=(k-1)*.3}
@@ -1633,6 +1628,96 @@ const BEDSET=(T=>{
   for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+W/2)/W,(p.getY(i)+D/2)/D);ge.rotateX(-Math.PI/2);
   const r=mk(g,ge,new T.MeshStandardMaterial({map:tx,roughness:1}),0,.0,0);r.castShadow=false;g.userData.parts={rug:r};return g}
  return{bed,nightstand,wallShelf,loungeChair,wardrobe,sideboard,gradientRug,blobRug,blob,drape}})(THREE);
+/* Spotify room pieces rebuilt from reference pictures with img2threejs: topographic swirl rug, sage pegboard with shelves,
+   walnut floor-standing speakers, slouchy velvet beanbag, natural acoustic guitar on an A-frame stand */
+const SPOTSET=(T=>{
+ let sd=29;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const cvs=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o||{}));
+ const mk=(g,ge,mat,x=0,y=0,z=0)=>{const o=new T.Mesh(ge,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ const RB=(w,h,d,r)=>r&&T.RoundedBoxGeometry?new T.RoundedBoxGeometry(w,h,d,3,Math.min(r,Math.min(w,h,d)/2-1e-4)):new T.BoxGeometry(w,h,d);
+ const sg=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e);
+ const grainV=cvs(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let k=0;k<70;k++){x.strokeStyle='#3a2210';x.globalAlpha=.05+rnd()*.14;x.lineWidth=.5+rnd()*1.6;const o=rnd()*w;x.beginPath();for(let s=0;s<=h;s+=16)x.lineTo(o+Math.sin(s*.02+k)*3+(rnd()-.5)*2,s);x.stroke()}x.globalAlpha=1});
+
+ /* ---- swirl rug: cream wool cut to an irregular lobed outline, black topographic bands around an off-centre eye ---- */
+ function swirlRug(o={}){const W=o.w||6.2,D=o.d||4.6,g=new T.Group();
+  const R=a=>1+.13*Math.sin(3*a+.4)+.09*Math.sin(5*a+1.1)+.06*Math.sin(7*a+2.3)+.035*Math.sin(11*a+.7);
+  const sh=new T.Shape();for(let k=0;k<=180;k++){const a=k/180*Math.PI*2,r=R(a)/1.2,x=W/2*sg(Math.cos(a),.7)*r,y=D/2*sg(Math.sin(a),.7)*r;k?sh.lineTo(x,y):sh.moveTo(x,y)}
+  const N=512,tx=cvs(N,N,(x,w,h)=>{const im=x.createImageData(w,h),d=im.data,cx=.58,cy=.42;
+   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=i/w*2-1,v=j/h*2-1,a=Math.atan2(v,u),rr=Math.hypot(sg(u,1/.7),sg(v,1/.7))*1.2/R(a);
+    const p=u*.5+.5,q=v*.5+.5,wx=p+.06*Math.sin(q*9+1)+.03*Math.sin(q*23),wy=q+.06*Math.sin(p*8+2)+.03*Math.sin(p*19);
+    const e=Math.hypot(wx-cx,(wy-cy)*1.15),f=.55*e+.45*Math.max(0,1-rr)*-.5+.02*Math.sin(p*31+q*17)+.25,band=(f*30)%1;
+    const black=rr<.9&&band<.44&&e>.015,k=(j*w+i)*4,n=(rnd()-.5)*14;const c=black?[22,20,18]:[232,222,200];d[k]=c[0]+n;d[k+1]=c[1]+n;d[k+2]=c[2]+n;d[k+3]=255}
+   x.putImageData(im,0,0)});tx.encoding=T.sRGBEncoding;tx.wrapS=tx.wrapT=T.ClampToEdgeWrapping;
+  const ge=new T.ExtrudeGeometry(sh,{depth:.04,bevelEnabled:true,bevelThickness:.012,bevelSize:.025,bevelSegments:2,curveSegments:180}),p=ge.attributes.position,uv=ge.attributes.uv;
+  for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+W/2)/W,(p.getY(i)+D/2)/D);ge.rotateX(-Math.PI/2);
+  const r=mk(g,ge,new T.MeshStandardMaterial({map:tx,roughness:1}));r.castShadow=false;g.userData.parts={rug:r};return g}
+
+ /* ---- pegboard: sage panel drilled on a grid, birch shelves on dowel brackets, birch pegs; front +z, back at z=0 ---- */
+ function pegboard(o={}){const W=o.w||2.3,H=o.h||2.9,g=new T.Group(),parts={shelves:[],pegs:[]};
+  const sage=o.color||'#6d7c4c',birch=M('#d9b48a',{roughness:.55}),cream=M('#efe9df',{roughness:.4}),pitch=.26,nx=Math.floor((W-.2)/pitch),ny=Math.floor((H-.2)/pitch);
+  const tx=cvs(512,Math.round(512*H/W),(x,w,h)=>{x.fillStyle=sage;x.fillRect(0,0,w,h);for(let k=0;k<4000;k++){x.fillStyle=`rgba(${rnd()<.5?'255,255,255':'0,0,0'},.04)`;x.fillRect(rnd()*w,rnd()*h,2,2)}
+   x.fillStyle='#1d2116';for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){x.beginPath();x.arc((.1+(W-.2)*i/nx)/W*w,(.1+(H-.2)*j/ny)/H*h,.032/W*w,0,7);x.fill()}});tx.encoding=T.sRGBEncoding;
+  parts.board=mk(g,RB(W,H,.05,.012),[M(sage),M(sage),M(sage),M(sage),new T.MeshStandardMaterial({map:tx,roughness:.75}),M(sage)],0,H/2,.025);
+  const hole=(i,j)=>new T.Vector2(-W/2+.1+(W-.2)*i/nx,H-.1-(H-.2)*j/ny);
+  const shelf=(i0,i1,j,dep)=>{const a=hole(i0,j),b=hole(i1,j),w=b.x-a.x+.24,s=new T.Group();s.position.set((a.x+b.x)/2,a.y,.05);g.add(s);parts.shelves.push(s);mk(s,RB(w,.05,dep,.01),birch,0,.025,dep/2);
+   for(const x of[a.x,b.x])mk(s,RB(.05,.12,dep*.7,.01),birch,x-(a.x+b.x)/2,-.05,dep*.35);return s};
+  const peg=(i,j,len=.2)=>{const h=hole(i,j),p=mk(g,new T.CylinderGeometry(.035,.03,len,12),birch,h.x,h.y,.05+len/2);p.rotation.x=Math.PI/2;mk(g,new T.SphereGeometry(.04,10,8),birch,h.x,h.y,.05+len);parts.pegs.push(p);return p};
+  /* top: small shelf with a ceramic stack; middle: shelf with a speaker and vases; bottom: long shelf with books and a frame */
+  const s1=shelf(0,2,1,.3);mk(s1,new T.CylinderGeometry(.09,.08,.1,18),M('#b07a52',{roughness:.5}),-.05,.1,.15);mk(s1,new T.CylinderGeometry(.1,.1,.12,18),cream,-.05,.21,.15);mk(s1,new T.CylinderGeometry(.08,.09,.1,18),cream,-.05,.32,.15);
+  const s2=shelf(1,4,4,.3);mk(s2,RB(.24,.16,.16,.05),cream,-.25,.13,.15);mk(s2,RB(.12,.3,.08,.02),cream,.15,.2,.14);mk(s2,new T.CylinderGeometry(.015,.015,.12,8),M('#ffffff'),.15,.4,.14);mk(s2,RB(.16,.18,.08,.03),cream,.02,.14,.14);
+  const s3=shelf(0,nx-1,7,.36);const bc=['#f1ede6','#e8e2d8','#d9d2c6','#8f8478','#f1ede6','#cfc6b8','#e8e2d8'];for(let k=0;k<7;k++)mk(s3,RB(.075+(k%3)*.01,.42-(k%3)*.03,.28,.005),M(bc[k],{roughness:.7}),-W/2+.38+k*.09,.26-(k%3)*.015,.17);
+  {const f=new T.Group();f.position.set(.35,.05,.2);f.rotation.x=-.1;s3.add(f);mk(f,RB(.4,.48,.03,.006),M('#b88a5c',{roughness:.5}),0,.24,0);mk(f,new T.PlaneGeometry(.32,.4),M('#f3eee4'),0,.24,.017);mk(f,new T.CircleGeometry(.06,16),M('#d9a36a'),.05,.3,.018)}
+  mk(s3,new T.CylinderGeometry(.06,.02,.08,14),M('#8a9a90',{metalness:.4,roughness:.4}),.75,.29,.17);mk(s3,new T.CylinderGeometry(.018,.025,.2,8),M('#8a9a90',{metalness:.4,roughness:.4}),.75,.15,.17);
+  peg(nx-1,0);peg(nx,3);peg(1,nx>7?9:ny-1);peg(4,ny-1);peg(nx-1,ny-1);
+  /* headphones hanging on a lower peg */
+  {const hp=hole(4,ny-1),h=new T.Group();h.position.set(hp.x,hp.y-.02,.2);g.add(h);mk(h,new T.TorusGeometry(.17,.018,8,24,Math.PI),M('#e9e5de',{roughness:.4}),0,-.17,0).rotation.z=Math.PI;for(const s of[-1,1])mk(h,new T.CylinderGeometry(.07,.07,.05,16),M('#e9e5de',{roughness:.4}),s*.17,-.2,0).rotation.z=Math.PI/2;parts.headphones=h}
+  g.userData.parts=parts;return g}
+
+ /* ---- floor-standing speaker: walnut tower, black grille over the upper front, black lower baffle, steel outrigger plate; front +z ---- */
+ function towerSpeaker(o={}){const W=o.w||.62,H=o.h||2.7,D=o.d||.78,g=new T.Group(),parts={};
+  const wal=M(o.wood||'#6b3518',{map:grainV,roughness:.45}),blk=M('#141414',{roughness:.6}),cloth=M('#1a1a1a',{roughness:1}),st=M('#9a9a9c',{metalness:.85,roughness:.3});
+  parts.plate=mk(g,RB(W+.16,.04,D+.12,.01),st,0,.02,D/2);mk(g,new T.BoxGeometry(W-.2,.05,D-.2),blk,0,.065,D/2);
+  parts.cabinet=mk(g,RB(W,H,D,.012),wal,0,.09+H/2,D/2);
+  parts.baffle=mk(g,new T.BoxGeometry(W-.07,H-.07,.012),blk,0,.09+H/2,D+.002);
+  parts.grille=mk(g,RB(W-.09,H*.66,.03,.01),cloth,0,.09+H-.05-H*.33,D+.014);
+  mk(g,new T.CylinderGeometry(.11,.08,.06,24),M('#2a2a2a',{roughness:.6}),0,.09+H*.4,.0).rotation.x=Math.PI/2;
+  g.userData.parts=parts;return g}
+
+ /* ---- beanbag: slouchy round velvet sack, flat base, a sunk seat at the front and a rolled back; front +z ---- */
+ function beanbag(o={}){const g=new T.Group(),W=o.w||1.7,H=o.h||1.5,D=o.d||1.6;
+  const vel=cvs(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let k=0;k<220;k++){const r=4+rnd()*30;x.fillStyle=`rgba(0,0,0,${.03+rnd()*.07})`;x.beginPath();x.ellipse(rnd()*w,rnd()*h,r,r*.6,rnd()*3,0,7);x.fill()}});
+  const ge=new T.SphereGeometry(1,64,40),p=ge.attributes.position;
+  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const a=Math.atan2(x,z);
+   let X=x*W/2,Z=z*D/2,Y=y*H/2;if(y<-.7)Y=-.7*H/2-(y+.7)*.12*H/2;
+   const dz=(z-.25)/.8,dx=x/.72,d=Math.max(0,1-(dx*dx+dz*dz));Y-=H*.34*Math.pow(d,1.1)*Math.max(0,y);
+   if(z<0)Y+=H*.1*(-z)*Math.max(0,y);Y+=H*.03*Math.sin(a*6+1)*d*Math.max(0,y);X*=1+.04*Math.sin(y*5+a*3);Z*=1+.04*Math.sin(y*4-a*2);
+   p.setXYZ(i,X,Y+H/2*.7+.02,Z)}ge.computeVertexNormals();
+  const b=mk(g,ge,M(o.color||'#2d2d2f',{map:vel,roughness:.75}));g.userData.parts={bag:b};g.userData.radius=Math.max(W,D)/2;return g}
+
+ /* ---- acoustic guitar: natural spruce figure-eight body, tan binding, dark soundhole and rosette, rosewood board with frets, brown headstock and tuners, on a black A-frame stand ---- */
+ function guitar(o={}){const g=new T.Group(),G=new T.Group();g.add(G);const parts={};
+  const top=M('#d0a24a',{roughness:.45}),side=M('#bf9048',{roughness:.45}),brown=M('#6a3d22',{roughness:.4}),rose=M('#3a2418',{roughness:.5}),dark=M('#140f0c',{roughness:.8}),silver=M('#d8d8d8',{metalness:.9,roughness:.25}),bk=M('#141414',{roughness:.45});
+  const hw=y=>{const lo=Math.sqrt(Math.max(0,.25-(y-0)**2)),up=Math.sqrt(Math.max(0,.144-(y-.68)**2)),k=.12,s=Math.log(Math.exp(lo/k)+Math.exp(up/k))*k;return Math.max(lo,up,Math.min(s,.33+(y>.25&&y<.45?0:1)))};
+  const sh=new T.Shape(),N=80,ys=[];for(let k=0;k<=N;k++)ys.push(-.5+1.56*k/N);
+  ys.forEach((y,k)=>{const x=Math.max(.001,Math.min(hw(y),k===0||k===N?.0:9));k?sh.lineTo(x,y):sh.moveTo(0,-.5)});[...ys].reverse().forEach(y=>sh.lineTo(-Math.max(.001,hw(y)),y));
+  const bg=new T.ExtrudeGeometry(sh,{depth:.2,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2,curveSegments:8});bg.translate(0,0,-.1);
+  parts.body=mk(G,bg,[top,side]);const fz=.113;
+  mk(G,new T.CircleGeometry(.13,32),dark,0,.42,fz);parts.rosette=mk(G,new T.RingGeometry(.14,.17,40),M('#8a6a44',{roughness:.5}),0,.42,fz);
+  mk(G,RB(.3,.05,.035,.01),rose,0,-.22,fz+.015);mk(G,new T.BoxGeometry(.2,.008,.012),M('#f3eee4'),0,-.2,fz+.034);
+  /* neck, fretboard with frets, headstock and tuners */
+  const nl=1.05,ny=1.0;parts.neck=mk(G,RB(.11,nl,.07,.02),brown,0,ny+nl/2,-.0);const fb=mk(G,new T.BoxGeometry(.105,nl+.25,.015),rose,0,ny+nl/2-.12,.043);
+  for(let k=0;k<16;k++){const y=ny+nl-.02-(nl+.2)*(1-Math.pow(2,-k/12))*1.55;if(y<.62)break;mk(G,new T.BoxGeometry(.105,.006,.006),silver,0,y,.053)}
+  mk(G,new T.BoxGeometry(.11,.012,.015),M('#f3eee4'),0,ny+nl,.045);
+  const hs=new T.Group();hs.position.set(0,ny+nl,0);hs.rotation.x=-.2;G.add(hs);parts.headstock=hs;mk(hs,RB(.16,.36,.05,.015),brown,0,.19,0);
+  for(const s of[-1,1])for(let k=0;k<3;k++){const y=.08+k*.1;mk(hs,new T.CylinderGeometry(.012,.012,.08,8),silver,s*.11,y,0).rotation.z=Math.PI/2;mk(hs,RB(.04,.045,.02,.006),M('#bdbdbd',{metalness:.8,roughness:.3}),s*.165,y,0)}
+  for(let k=0;k<6;k++){const x=(k-2.5)*.014,a=new T.Vector3(x*1.6,-.2,fz+.036),b=new T.Vector3(x,ny+nl,.058),s=mk(G,new T.CylinderGeometry(.0018,.0018,a.distanceTo(b),4),silver,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);s.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());s.castShadow=false}
+  /* stand: a black cradle and two splayed feet; the guitar rests in it leaning back */
+  G.position.set(0,.62,0);G.rotation.x=-.12;
+  const st=new T.Group();g.add(st);parts.stand=st;for(const s of[-1,1]){const f=mk(st,RB(.06,.5,.08,.02),bk,s*.22,.22,-.02);f.rotation.z=s*.5;mk(st,RB(.08,.05,.5,.02),bk,s*.33,.025,0)}
+  mk(st,RB(.6,.06,.12,.02),bk,0,.12,.1);for(const s of[-1,1])mk(st,RB(.05,.12,.06,.015),bk,s*.25,.17,.14);
+  g.userData.parts=parts;return g}
+ return{swirlRug,pegboard,towerSpeaker,beanbag,guitar}})(THREE);
 /* ===== Living room setups, rebuilt with img2threejs from two reference pictures (style references only; all art below is drawn in code).
    buildGamingDesk: white desk on two drawer pedestals, purple LEDs, hexagon wall lights, ultrawide monitor, mic arm, console, PC tower, racing chair, shelves, pegboard, plants.
    buildTVWall: four book-matched marble slabs with a warm halo, black slat band, floating walnut console, lit walnut shelving tower, stepped plinth, money tree and decor.
@@ -2007,7 +2092,7 @@ const P={
   add(g,new T.BoxGeometry(1.2,1.1,.8),ink,.9,.55,.45);add(g,new T.BoxGeometry(1,.75,.04),lit(c.color),.9,.55,.86);return[1.9,4.6]},
  poster(g,c){[[-1.1,3.2,1.2,1.7,c.color],[.4,3.5,1,1.3,'#e2b86a'],[1.4,2.9,.8,1.1,'#c9783f'],[.3,2.3,1.1,.7,'#d9c7a6']].forEach(([x,y,w,h,col])=>{add(g,new T.BoxGeometry(w,h,.04),m(col),x,y,.03);add(g,new T.CircleGeometry(Math.min(w,h)*.28,24),cream,x,y+h*.1,.06)});
   {const sb=buildSideboard(T,2.6,1.05,.72,.32);sb.position.set(0,0,.38);g.add(sb)}return[3,4.6]},
- speaker(g,c){for(const x of[-1.3,1.3]){add(g,new T.BoxGeometry(.9,2.2,.8),ink,x,1.1,.45);for(const[y,r]of[[1.6,.28],[.8,.36]])add(g,new T.CylinderGeometry(r,r,.06,20),lit(c.color),x,y,.86).rotation.x=Math.PI/2}
+ speaker(g,c){/* walnut floor-standing speakers, rebuilt from a reference picture with img2threejs */for(const x of[-1.3,1.3]){const sp=SPOTSET.towerSpeaker({h:2.6});sp.position.set(x,0,.05);g.add(sp)}
   add(g,new T.BoxGeometry(1.4,1.8,.04),m('#fff9ee'),0,3.2,.03);for(let i=0;i<5;i++)add(g,new T.BoxGeometry(1-((i*3)%4)*.12,.05,.02),m('#8a90a6'),0,3.7-i*.25,.06);return[2.6,4.8]},
  covers(g,c){const cols=['#6f8a4a','#c9783f','#e2b86a','#3a4a2e','#d9c7a6','#8a4a2a','#efe6d6','#4a5a3a','#b4583e'];
   for(let i=0;i<9;i++){const x=(i%3-1)*1.1,y=4-Math.floor(i/3)*1.1;add(g,new T.BoxGeometry(.95,.95,.06),m(cols[i]),x,y,.05);add(g,new T.CircleGeometry(.2+(i%3)*.06,20),m(cols[(i+4)%9]),x,y,.09)}
@@ -2136,8 +2221,10 @@ function rugTex2(i){if(VB&&VB.rug)return rugTex(VB.rug[0],VB.rug[1]);const pal=[
 function rug(g,x,z,w,d,i){const r=add(g,new T.BoxGeometry(w,.04,d),new T.MeshStandardMaterial({map:rugTex2(i),roughness:1}),x,.02,z);r.castShadow=false;return r}
 function cozyRoom(g,c,hw,hd){const own={kitchen:kitchenDecor,bedroom:bedroomDecor,art:artDecor}[c.decor];if(own)return own(g,c,hw,hd);
  const sp=c.decor==='volley'||c.decor==='climb',seed=Math.abs(c.at|0)+c.name.length;
- if(!sp){rug(g,0,.6,6.6,4.8,seed);beanbag(g,-hw+2.1,-hd+2.4,(VB&&VB.chair)||['#6b4a36','#4f5549','#5a4e44','#4a4652'][seed%4],.6);sideTable(g,-hw+3.6,-hd+1.5);
-  cushion(g,1.6,-hd+2.6,'#cbbfae');if(c.id!=='travel'){laptop(g,.5,.04,1.4,-.4);mug(g,1.1,.04,1.9)}hoodieOn(g,-hw+2.1,.98,-hd+2.5,.6);sneakers(g,hw-1.6,hd-.9,.3);headphones(g,-hw+3.6,1.06,-hd+1.4)}
+ if(!sp){if(c.id==='spotify'){/* swirl rug and two velvet beanbags, rebuilt from reference pictures with img2threejs */const sr=SPOTSET.swirlRug({w:6.6,d:4.8});sr.position.set(0,0,.6);g.add(sr);
+   for(const[x,z]of[[-2.9,-4.1],[-.6,-4.6]]){const bb=SPOTSET.beanbag();bb.name='beanbag';bb.position.set(x,0,z);bb.rotation.y=Math.atan2(-x,-z+.6);g.add(bb);solid.push(bb)}}
+  else{rug(g,0,.6,6.6,4.8,seed);beanbag(g,-hw+2.1,-hd+2.4,(VB&&VB.chair)||['#6b4a36','#4f5549','#5a4e44','#4a4652'][seed%4],.6)}const stx=c.id==='spotify'?-1.75:-hw+3.6,stz=c.id==='spotify'?-5.95:-hd+1.5;sideTable(g,stx,stz);
+  cushion(g,1.6,-hd+2.6,'#cbbfae');if(c.id!=='travel'){laptop(g,.5,.04,1.4,-.4);mug(g,1.1,.04,1.9)}if(c.id!=='spotify')hoodieOn(g,-hw+2.1,.98,-hd+2.5,.6);sneakers(g,hw-1.6,hd-.9,.3);headphones(g,stx,1.06,stz-.1)}
  else{sneakers(g,-2,4,0);for(let i=0;i<3;i++)add(g,new T.CylinderGeometry(.12,.12,.4,14),m(['#5b6b73','#a8553f','#3f4a3c'][i],{roughness:.3,metalness:.4}),-1+i*.35,.2,5.4);hoodieOn(g,1,.05,4.8,.4)}
  blob(g,-hw+.9,-hd+.9);lamp(g,hw-1,-hd+1);tube(g,-hw+.25,hd-.25);
  shelfDeco(g,-hw+.02,4.9,0,Math.PI/2);if(!sp){art(g,-hw+.22,3.3,hd-1.6,Math.PI/2,seed+1,1,1.3);art(g,-hw+.22,3.7,hd-3.1,Math.PI/2,seed+3,.7,.9)}
