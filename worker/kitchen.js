@@ -11,7 +11,7 @@
 //   POST /wall {col, ids}         choose which photos (col photo) or art (col art) hang in the room's frames, in order
 //   GET  /volley                  public: volleyball season stats (intramural wins, shirts collected, slunks)
 //   POST /volley {stats}          replace the volleyball season stats
-//   GET  /shelf                   public: bedroom trackers (collectible counts, Pokémon cards, closet wishlist)
+//   GET  /shelf                   public: bedroom trackers (collectible counts, closet wishlist)
 //   POST /shelf {shelf}           replace the bedroom trackers
 //   GET  /atlas                   public: the travel atlas (places visited, wishlist, trips)
 //   POST /atlas {atlas}           replace the travel atlas
@@ -22,7 +22,7 @@ import { findRecipe, findSpots, addRecipe, addSpots, str } from '../scripts/kitc
 const today = () => new Date().toISOString().slice(0, 10);
 
 // Bedroom trackers: keep only known counters, short text and https links.
-const SHELF_COUNTS = ['smiski', 'hirono', 'dimoo', 'pop', 'duck'], SHELF_POKE = ['cards', 'graded', 'sealed'];
+const SHELF_COUNTS = ['smiski', 'hirono', 'dimoo', 'pop', 'duck'];
 const shNum = (v, max) => { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(max, v)) : 0; };
 const shMoney = (v, max) => v == null || v === '' || !Number.isFinite(+v) ? null : Math.max(0, Math.min(max, Math.round(+v * 100) / 100));
 const shUrl = u => typeof u === 'string' && u.trim().length <= 500 && /^https:\/\/[^\s"'<>]+$/i.test(u.trim()) ? u.trim() : '';
@@ -30,12 +30,8 @@ const shList = L => (Array.isArray(L) ? L : []).filter(i => i && typeof i.n === 
   id: typeof i.id === 'string' && /^[a-z0-9]{4,20}$/.test(i.id) ? i.id : Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
   n: i.n.trim().slice(0, 80), p: shMoney(i.p, 1e6), u: shUrl(i.u), d: !!i.d }));
 function cleanShelf(o) {
-  const c = (o && o.counts) || {}, p = (o && o.poke) || {};
-  return {
-    counts: Object.fromEntries(SHELF_COUNTS.map(k => [k, shNum(c[k], 9999)])),
-    poke: { ...Object.fromEntries(SHELF_POKE.map(k => [k, shNum(p[k], 99999)])), value: shMoney(p.value, 1e8), link: shUrl(p.link), at: typeof p.at === 'string' ? p.at.slice(0, 30) : '' },
-    wish: shList(o && o.wish), chase: shList(o && o.chase), updated: new Date().toISOString(),
-  };
+  const c = (o && o.counts) || {};
+  return { counts: Object.fromEntries(SHELF_COUNTS.map(k => [k, shNum(c[k], 9999)])), wish: shList(o && o.wish), updated: new Date().toISOString() };
 }
 
 export class KitchenStore extends DurableObject {
