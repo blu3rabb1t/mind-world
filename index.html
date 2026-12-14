@@ -968,7 +968,7 @@ const SIDES={N:0,W:Math.PI/2,E:-Math.PI/2,S:Math.PI};
 const comps=MIND.compartments,home=MIND.home;
 
 /* ===== Renderer, scene, lights ===== */
-const host=$('#world'),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+const host=$('#world'),renderer=new T.WebGLRenderer({antialias:!(T.EffectComposer&&T.UnrealBloomPass&&T.RenderPass),powerPreference:'high-performance'});/* with bloom on, the scene is drawn into the composer's own multisampled target, so a multisampled canvas would only add a wasted full-screen resolve each frame */
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputEncoding=T.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;host.appendChild(renderer.domElement);
 const scene=new T.Scene();if(/[?&]debug/.test(location.search))window.__mw={renderer,scene,T,get picks(){return picks},open:(o,i)=>openItem(o,i)};scene.background=new T.Color('#141312');scene.fog=new T.Fog('#26231f',55,300);
@@ -2689,12 +2689,17 @@ realify();
  scene.traverse(o=>{if(o.isMesh)after++});window.__batch=[before,after]})();
 const bgCache={},bgFor=r=>bgCache[r.color]||(bgCache[r.color]=(()=>{const c=new T.Color('#4a4452').lerp(new T.Color(r.color),.18),e=new T.Color('#1c1a20').lerp(new T.Color(r.color),.05);
  const t=cvs(512,512,(x,w,h)=>{const gr=x.createRadialGradient(w*.55,h*.55,0,w*.55,h*.55,w*.75);gr.addColorStop(0,'#'+c.getHexString());gr.addColorStop(1,'#'+e.getHexString());x.fillStyle=gr;x.fillRect(0,0,w,h)});t.encoding=T.sRGBEncoding;return t})());
-function enter(r,instant){if(r===view)return;closeItem();view=r;renderer.shadowMap.needsUpdate=true;const iso=r!==null;
- outside.forEach(o=>o.visible=!iso);hemi.intensity=iso?.78:.42;sun.intensity=iso?.62:.8;scene.userData.iso=iso;scene.fog=iso?null:houseFog;scene.background=iso?bgFor(r):new T.Color('#141312').convertSRGBToLinear();
+function showOnly(r){const iso=r!==null;outside.forEach(o=>o.visible=!iso);scene.fog=iso?null:houseFog;
  for(const sg of sgs){const side=sg.userData.side;sg.visible=!iso||(r===home?side!=='S':r.side===side);
   for(const ch of sg.children){const room=comps.find(c=>c.g===ch);ch.visible=!iso||(r===home?!room:ch===r.g)}}
  for(const ch of hg.children)if(!ch.userData.side)ch.visible=!iso||r===home||ch.userData.owner===r;
- plinths.forEach(p=>p.visible=iso&&p.userData.owner===r);
+ plinths.forEach(p=>p.visible=iso&&p.userData.owner===r)}
+/* every room lights the scene with a different set of lamps, and three.js builds new shaders for each new set, which froze the first step into each room for a moment.
+   So while the page sits idle, quietly build each room's shaders ahead of time, one room per idle slot; the visible room is put back before the next frame draws */
+function warmViews(){const todo=[null,...ROOMS],ric=window.requestIdleCallback||(f=>setTimeout(f,60));
+ const next=()=>{if(!todo.length)return;ric(()=>{const r=todo.shift();if(r!==view){const rt=renderer.getRenderTarget();try{showOnly(r);/* compile for the target the scene really draws into, so the shaders match */if(composer)renderer.setRenderTarget(composer.readBuffer);renderer.compile(scene,camera)}catch(e){}renderer.setRenderTarget(rt);showOnly(view)}next()},{timeout:1500})};next()}
+function enter(r,instant){if(r===view)return;closeItem();view=r;renderer.shadowMap.needsUpdate=true;const iso=r!==null;
+ hemi.intensity=iso?.78:.42;sun.intensity=iso?.62:.8;scene.userData.iso=iso;scene.background=iso?bgFor(r):new T.Color('#141312').convertSRGBToLinear();showOnly(r);
  if(!iso){ctrT.copy(houseC).setY(0);base={yaw:cam.yaw,lim:99,min:34,max:150};cam.pitch=.95;cam.dist=portrait()?140:100}
  else{const isH=r===home,w=isH?2*L:r.w,d=isH?2*L:r.depth;
   if(isH){ctrT.set(0,.4,0);base.yaw=.34}else{r.g.getWorldPosition(ctrT);ctrT.y=.4;const f=r.g.localToWorld(V(0,0,1)).sub(r.g.getWorldPosition(new T.Vector3()));base.yaw=Math.atan2(f.x,f.z)+.34}
@@ -2821,14 +2826,16 @@ map.addEventListener('click',e=>{if(!map.k||!started)return;const r=map.getBound
 /* ===== Loop ===== */
 const v=new T.Vector3(),look=new T.Vector3(0,1.4,0),lookT=new T.Vector3(),camT=new T.Vector3(),tmp=new T.Vector3(),clock=new T.Clock();let vo=0,mapDirty=0;
 /* adaptive resolution: drop the pixel ratio a step when frames run long, raise it again when there is headroom */
-const maxPR=renderer.getPixelRatio();let prT=0,prN=0,prSum=0,fN=0;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;let shT=0;
+const maxPR=renderer.getPixelRatio();let prT=0,prN=0,prSum=0,fN=0,prBad=99,prBadT=0;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;let shT=0;
 const popOpen=()=>{try{return !!((window.CalPop&&CalPop.isOpen)||KPop.isOpen)}catch(e){return false}};
 function tunePR(raw){if(document.hidden||raw>.25)return;prSum+=raw;prN++;prT+=raw;if(prT<1.2)return;const avg=prSum/prN;prT=prSum=prN=0;const pr=renderer.getPixelRatio();
- let np=pr;if(avg>1/38&&pr>1)np=Math.max(1,pr-.25);else if(avg<1/57&&pr<maxPR)np=Math.min(maxPR,pr+.25);if(np!==pr){renderer.setPixelRatio(np);if(composer)composer.setPixelRatio(np)}}
+ let np=pr;const now=performance.now();if(avg>1/38&&pr>1){np=Math.max(1,pr-.25);prBad=pr;prBadT=now}
+ /* don't climb straight back to a sharpness that just ran slow: that see-sawed every couple of seconds, and each change resizes every buffer, which itself drops a frame */
+ else if(avg<1/57&&pr<maxPR&&(pr+.25<prBad-.01||now-prBadT>30000))np=Math.min(maxPR,pr+.25);if(np!==pr){renderer.setPixelRatio(np);if(composer)composer.setPixelRatio(np)}}
 function frame(){const raw=clock.getDelta(),dt=Math.min(raw,.05),t=clock.elapsedTime;if(window.Atlas&&Atlas.covering){requestAnimationFrame(frame);return}
  /* a pop-out covers the scene: keep it alive but draw it at a quarter rate */
  if(popOpen()&&(fN++%4)){requestAnimationFrame(frame);return}
- tunePR(raw);shT-=dt;if(shT<=0){renderer.shadowMap.needsUpdate=true;shT=.3}/* the sun's shadows only change when something moves, so refresh them a few times a second instead of every frame */
+ tunePR(raw);shT-=dt;if(shT<=0){if(view!==null)renderer.shadowMap.needsUpdate=true;shT=.3}/* in the whole-house view nothing that casts a shadow moves, and redrawing ~800 shadow casters there made a small hitch three times a second, so the overview redraws them only when the view changes *//* the sun's shadows only change when something moves, so refresh them a few times a second instead of every frame */
  if(!started&&!item)cam.yaw=base.yaw+Math.sin(t*.25)*.22;
  const turn=(keys.KeyQ?1:0)-(keys.KeyE?1:0);if(turn)cam.yaw=clamp(cam.yaw+turn*dt*1.2,base.yaw-base.lim,base.yaw+base.lim);
  for(const a of anims)a(t,dt);
@@ -2932,7 +2939,7 @@ const texL=new T.TextureLoader();texL.setCrossOrigin('anonymous');const wallDone
 function applyWalls(){for(const col of['photo','art','volley']){const all=[...(album||[]),...aLive].filter(p=>colOf(p)===col),pk=wallPick[col].map(id=>all.find(p=>p.id===id)).filter(Boolean),L=pk.length?pk:aNewest(col),S=wallSlots[col].slice().sort((a,b)=>b.w*b.h-a.w*a.h),key=(pk.length?'p:':'n:')+L.slice(0,S.length).map(p=>p.id).join();if(key===wallDone[col])continue;wallDone[col]=key;
  S.forEach((sl,i)=>{const p=L[i];if(!p){if(sl.mt.map!==sl.orig){const old=sl.mt.map;sl.mt.map=sl.orig;sl.mt.needsUpdate=true;if(old&&!PT.includes(old))old.dispose()}return}texL.load(p.src,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=4;const ia=t.image.width/t.image.height,fa=sl.w/sl.h;if(ia>fa){t.repeat.set(fa/ia,1);t.offset.set((1-fa/ia)/2,0)}else{t.repeat.set(1,ia/fa);t.offset.set(0,(1-ia/fa)/2)}
   const old=sl.mt.map;sl.mt.map=t;sl.mt.needsUpdate=true;if(old&&!PT.includes(old))old.dispose()})})}}
-wallHooks.push(applyWalls);
+wallHooks.push(applyWalls,()=>{renderer.shadowMap.needsUpdate=true});
 KV.album=gallery('travel','Photo <em>album</em>','My trips, by year and place');
 KV.photography=gallery('photo','My <em>photography</em>','Shots I have taken, by year and place');
 const PM=d=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${d>0?'M10 4.5v11M4.5 10h11':'M4.5 10h11'}"/></svg>`;
@@ -3038,7 +3045,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-kope
  if(t.matches('[data-kopen]')){kOpen=true;kMsg='';kRedraw('[data-ku] input');return}
  if(t.matches('[data-klock]')){kpass='';kOpen=false;kMsg='';try{localStorage.removeItem('mind-kitchen-pass')}catch{}kRedraw();return}
  if(kBusy)return;kBusy=true;t.disabled=true;try{const j=await kCall('/remove',{kind:t.dataset.kx,id:t.dataset.id});kLive=kClean(j,true);kMerge();kSel=null;kMsg=''}catch(err){kMsg=err.message}kBusy=false;kRedraw()});
-fromHash();$('#load').remove();frame();
+fromHash();$('#load').remove();frame();setTimeout(warmViews,1200);
 })();
 </script>
 </body>
