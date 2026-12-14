@@ -949,7 +949,7 @@ const MIND={
   {type:'tags',title:'Always in my fridge',prop:'fridge',items:['Hot sauce','Eggs','Fruit','Leftovers','Iced coffee']},
   {type:'recipes',title:'Recipes I make',prop:'recipestand',items:[['Garlic butter pasta','20 min'],['Chicken tacos','35 min'],['Sunday pancakes','25 min'],['Ramen, upgraded','15 min']]}]},
  {id:'bedroom',name:'Bedroom',color:'#e49cc4',side:'E',at:6,w:12,depth:14,decor:'bedroom',blurb:'Where I recharge: my collections, my closet wishlist, my plans.',
-  slots:[{x:5.75,z:-2.4,r:-Math.PI/2},{x:-5.75,z:4.65,r:Math.PI/2},{x:-5.75,z:0,r:Math.PI/2}],widgets:[
+  slots:[{x:5.75,z:-2.4,r:-Math.PI/2},{x:-5.75,z:4.65,r:Math.PI/2},{x:-5.62,z:0,r:Math.PI/2}],widgets:[
   {type:'wishlist',title:'Closet wishlist',prop:'closet'},
   {type:'collect',title:'My collection',prop:'figshelf',items:[['smiski','Smiskis','Smiski'],['hirono','Hironos','Hirono'],['dimoo','Dimoos','Dimoo'],['pop','Pop figures','Pop figure'],['duck','Rubber ducks','rubber duck']]},
   {type:'tags',title:'Dream board',prop:'dreamboard',items:['Graduate','Travel more','Build something big','Learn to surf']}]},
@@ -1090,7 +1090,7 @@ const VIBES={
  volleyball:{wall:'#d2c4ab',floor:'#d8b98a',trim:'#f1ead9',light:'#fff2e0',li:1.05,curtain:'#e8dcc4',rug:['#c9b28a','#5f7f96'],chair:'#6f93b8',art:'sport'},
  climbing:{wall:'#e6cfc0',wallMap:TX.brick,floor:'#8a8680',floorMap:TX.concrete,fr:.65,trim:'#1d1d1d',light:'#f4efe8',li:1,curtain:'#4a4a48',rug:['#3a3d40','#d9883f'],chair:'#3e4f6e',art:'photo'},
  kitchen:{wall:'#4e5643',floor:'#3a2618',floorMap:TX.terrazzo,fs:1.8,fr:.35,trim:'#2a2a24',light:'#ffe2bc',li:.95,curtain:'#c9b28a',rug:['#7a3a2e','#e2c49a'],art:'pop'},
- bedroom:{wall:'#544760',floor:'#9a8c9c',floorMap:TX.carpet,fr:1,trim:'#2a2430',light:'#ffc6a8',li:.8,curtain:'#9a8aa0',rug:['#6a5a70','#d9c0d4'],chair:'#8a7a90',art:'pastel'},
+ bedroom:{wall:'#2a2522',floor:'#8e7866',fr:.6,trim:'#141110',light:'#ffbf85',li:.75,curtain:'#7a6352',rug:['#8c8273','#cfc4b2'],chair:'#5e4a3c',art:'photo'},
  art:{wall:'#e6e1d8',floor:'#c4beb4',floorMap:TX.concrete,fr:.55,trim:'#d6d0c4',light:'#fff6ea',li:1.05,curtain:'#efe8dc',rug:['#2a2a2a','#d4cc9a'],chair:'#2a2a2a',art:'photo'}};
 for(const v of Object.values(VIBES))v.PT=artSet(v.art);
 function bulbs(g,pts,len=1.6){pts.forEach(([x,z,l],k)=>{const o=LIGHTS.glass(k%4,(l||len)/1.3);o.position.set(x,WH,z);o.scale.setScalar(1.3);g.add(o)})}
@@ -1152,7 +1152,11 @@ function vibeExtras(g,c,hw,hd){const id=c.id;
  if(id==='volleyball'){const sb=add(g,new T.CylinderGeometry(.3,.3,3.2,20),m('#e8dcc4',{roughness:.3}),-hw+.5,1.6,hd-1.6);sb.scale.set(1,1,.16);sb.rotation.set(0,Math.PI/2,.18);add(g,RB(.06,3.0,.04),m('#5f7f96'),-hw+.47,1.6,hd-1.6).rotation.z=.18;
   add(g,RB(1.4,.03,.7),fab('#d9883f'),-2.6,.04,3.2).rotation.y=.3}
  if(id==='climbing'){bulbs(g,[[-3,-3,1.6],[-1,0,2],[2,2.5,1.7],[3.5,-2,2.1]]);hangPlant(g,-hw+1.2,WH,hd-1.5,1.5,'bowl')}
- if(id==='bedroom'){for(let i=0;i<14;i++){const u=i/13;add(g,new T.SphereGeometry(.06,8,6),fairy,-hw+.3+.05,WH-.6-Math.sin(u*Math.PI*3)**2*.35,-2.6+u*5.2).castShadow=false}}
+ if(id==='bedroom'){/* walnut slat accent wall behind the bed with globe pendants over the nightstands, after the mood pictures */
+  const sl=new T.MeshStandardMaterial({color:'#3e2516',map:TX.grain,roughness:.55});add(g,new T.BoxGeometry(.02,WH-.05,6.3),m('#110e0c'),-hw+.21,(WH-.05)/2,0).castShadow=false;
+  for(let k=0;k<40;k++)add(g,new T.BoxGeometry(.08,WH-.12,.09),sl,-hw+.26,(WH-.12)/2,-3.12+k*.16);add(g,new T.BoxGeometry(.03,.03,6.2),warm,-hw+.33,WH-.25,0).castShadow=false;
+  bulbs(g,[[-hw+.95,-3.0,3.4],[-hw+.95,3.0,3.4]]);
+  for(let i=0;i<14;i++){const u=i/13;add(g,new T.SphereGeometry(.06,8,6),fairy,-hw+.3+.05,WH-.6-Math.sin(u*Math.PI*3)**2*.35,-2.6+u*5.2).castShadow=false}}
  if(id==='art'){{const tr=LIGHTS.track(6,4,true,.8);tr.scale.setScalar(1.25);tr.position.set(-hw+1.2,WH,-2.3);tr.rotation.y=Math.PI/2;g.add(tr)}const sl=new T.SpotLight(0xfff2e0,.6,10,.6,.6,2);sl.position.set(-hw+1.2,WH-.4,-2.3);sl.target.position.set(-hw,2.8,-2.3);g.add(sl,sl.target)}}
 
 let wallN=0;function wall(g,x1,z1,x2,z2,col,neon,y0=0,h=WH,isSolid=true){const j=(wallN++*.6180339887)%1,t=.4+j*.03,w=Math.abs(x2-x1)||t,d=Math.abs(z2-z1)||t;h+=j*.04;/* tiny height steps so overlapping wall tops never share a plane (no flicker where walls meet) */
@@ -1462,6 +1466,173 @@ const LIGHTS=(T=>{
   const gl=[Array.from({length:12},(_,i)=>{const f=.73+i/11*(Math.PI-.88);return[.3*Math.sin(f),-.426+.3*Math.cos(f)]}),[[.1,-.12],[.1,-.62],[.09,-.64]],[[.17,-.2],[.17,-.5],[.12,-.52],[.13,-.62]],[[.28,-.18],[.29,-.38],[.26,-.42],[.2,-.43]]][kind];
   add(P,lathe(gl),'smoke').castShadow=false;const fy=[-.42,-.36,-.38,-.3][kind];add(P,cyl(.02,.02,.06,8),'brass',0,fy+.12,0);const f=add(P,new T.SphereGeometry(.06,12,10),'filament',0,fy,0);f.scale.set(1,1.5,1);f.castShadow=false;return g}
  return{mushroom,globe,tripod,arc,ceiling,track,tubes,wavy,glass,mat}})(THREE);
+/* bedroom furniture rebuilt from reference pictures with img2threejs: upholstered channel bed, two-drawer wenge nightstand,
+   floating oak shelf with black slat bays, cream shell lounge chair on a walnut cradle, glass-front wardrobe with a vanity niche */
+const BEDSET=(T=>{
+ let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const cvs=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+ const weave=cvs(128,128,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let y=0;y<h;y+=2){x.fillStyle=`rgba(0,0,0,${.04+rnd()*.07})`;x.fillRect(0,y,w,1)}for(let i=0;i<w;i+=2){x.fillStyle=`rgba(0,0,0,${.02+rnd()*.05})`;x.fillRect(i,0,1,h)}});
+ const grain=(vert)=>cvs(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let k=0;k<70;k++){x.strokeStyle='#3a2210';x.globalAlpha=.05+rnd()*.14;x.lineWidth=.5+rnd()*1.6;const o=rnd()*(vert?w:h);x.beginPath();for(let s=0;s<=(vert?h:w);s+=16){const q=o+Math.sin(s*.02+k)*3+(rnd()-.5)*2;vert?x.lineTo(q,s):x.lineTo(s,q)}x.stroke()}x.globalAlpha=1});
+ const gH=grain(false),gV=grain(true);
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o||{}));
+ const F=(c,o)=>M(c,Object.assign({map:weave,roughness:1},o||{}));
+ const mk=(g,ge,mat,x=0,y=0,z=0)=>{const o=new T.Mesh(ge,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ const RB=(w,h,d,r)=>r&&T.RoundedBoxGeometry?new T.RoundedBoxGeometry(w,h,d,3,Math.min(r,Math.min(w,h,d)/2-1e-4)):new T.BoxGeometry(w,h,d);
+ const sg=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e);
+ /* superellipsoid: ex<1 squares the plan, ey<1 squares the sides; pillows are ex~.3, ey~1 (thin seams, full middle) */
+ function blob(w,h,d,ex,ey,seg=32){const ge=new T.SphereGeometry(1,seg,Math.round(seg*.6)),p=ge.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);p.setXYZ(i,w/2*sg(x,ex),h/2*sg(y,ey),d/2*sg(z,ex))}ge.computeVertexNormals();return ge}
+ /* cloth laid over a box of w x len at height top, hanging `hs` over both sides and `hf` over the far (+z) end, pooling on the floor */
+ function drape(w,len,top,hs,hf,amp=.04,seed=1){const nu=56,nv=48,su=w+2*hs,sv=len+hf,ge=new T.PlaneGeometry(1,1,nu,nv),p=ge.attributes.position;
+  for(let i=0;i<p.count;i++){const s=(p.getX(i))*su,t=(p.getY(i)+.5)*sv;const ds=Math.max(0,Math.abs(s)-w/2),dt=Math.max(0,t-len),dd=Math.hypot(ds,dt);
+   let y=top-dd*(ds&&dt?.92:1),x=Math.sign(s)*(Math.min(Math.abs(s),w/2)),z=Math.min(t,len),out=0;
+   if(y<.02){out=.02-y;y=.02}
+   const fold=Math.sin(t*5.3+seed)*Math.sin(s*2.1+seed*2);if(dd>0){const k=Math.min(1,dd/.3);x+=Math.sign(s)*(ds>0?(.04*k+out+Math.abs(Math.sin(t*4.1+seed))*.07*k):0);z+=dt>0?(.04*k+out+Math.abs(Math.sin(s*3.3+seed))*.08*k):0;
+    if(ds>0)z+=Math.sin(dd*4+t*2)*.025;else x+=Math.sin(dd*4+s*2)*.025}else y+=amp*(.5+.5*fold)+.015*Math.sin(s*9+t*7);
+   p.setXYZ(i,x,y,z)}ge.computeVertexNormals();return ge}
+
+ /* ---- bed: low upholstered platform on a recessed plinth, channel-tufted headboard; front (foot) faces +z, headboard back at z=-L/2 ---- */
+ function bed(o={}){const W=o.w||3.5,L=o.l||4.3,g=new T.Group(),parts={};
+  const uph=F(o.frame||'#1d1c1b'),sheet=F('#b3b0aa'),pil=F(o.pillow||'#c2bcb2'),acc=F(o.accent||'#3d3c1e'),acc2=F(o.accent2||'#2e2420'),duv=F(o.duvet||'#1f1a18',{side:T.DoubleSide}),thr=F(o.throw||'#a99a80',{side:T.DoubleSide}),plinth=M('#161514',{roughness:.7});
+  const hz=-L/2,base0=.16,baseT=.6,hbT=.32;
+  parts.plinth=mk(g,new T.BoxGeometry(W-.5,base0,L-.7),plinth,0,base0/2,.1);
+  parts.base=mk(g,RB(W,baseT-base0,L-hbT+.02,.07),uph,0,(base0+baseT)/2,hz+hbT+(L-hbT)/2-.01);
+  for(const s of[-1,1])mk(g,new T.BoxGeometry(.012,baseT-base0-.08,.012),M('#2b2a29'),s*(W/2+.001),(base0+baseT)/2,hz+hbT+(L-hbT)*.5);
+  mk(g,new T.BoxGeometry(.012,baseT-base0-.08,.012),M('#2b2a29'),0,(base0+baseT)/2,L/2+.001);
+  parts.mattress=mk(g,RB(W-.24,.3,L-hbT-.2,.1),sheet,0,baseT+.15,hz+hbT+(L-hbT)/2);
+  /* headboard: four vertical channels, each a soft rounded bolster */
+  const hb=new T.Group();g.add(hb);parts.headboard=hb;const HH=1.85,nc=4,cw=(W+.12)/nc;mk(hb,new T.BoxGeometry(W+.1,HH-.15,.12),uph,0,base0+(HH-.15)/2,hz+.07);
+  for(let k=0;k<nc;k++)mk(hb,RB(cw-.015,HH-base0,hbT-.04,.13),uph,-W/2-.06+cw*(k+.5),base0+(HH-base0)/2,hz+hbT/2+.02);
+  /* pillows: two big sleeping pillows leaning on the headboard, two accent cushions in front */
+  const top=baseT+.3;parts.pillows=[];
+  for(const s of[-1,1]){const p=mk(g,blob(1.45,.34,.78,.32,1),pil,s*.78,top+.33,hz+hbT+.32);p.rotation.set(1.15,s*.05,s*.03);parts.pillows.push(p)}
+  for(const[s,mat,r]of[[-1,acc,.12],[1,acc2,-.1]]){const p=mk(g,blob(.82,.22,.82,.3,1),mat,s*.62,top+.3,hz+hbT+.72);p.rotation.set(1.25,r,s*.08);parts.pillows.push(p)}
+  /* duvet over the lower two thirds, a cream knit throw across the foot */
+  const z0=hz+hbT+1.45,dl=L/2-z0;parts.duvet=mk(g,drape(W+.04,dl,top+.04,.58,.62,.05,1.3),duv,0,0,z0);
+  mk(g,new T.CylinderGeometry(.06,.06,W+.06,12),duv,0,top+.07,z0+.02).rotation.z=Math.PI/2;
+  parts.throw=mk(g,drape(W+.08,.8,top+.13,.45,0,.012,4),thr,0,0,L/2-1.15);
+  g.userData.parts=parts;g.userData.top=top+.05;return g}
+
+ /* ---- nightstand: dark wenge two-drawer cabinet, overhanging top, brushed pulls, plinth on glides; front +z ---- */
+ function nightstand(o={}){const w=o.w||1.05,h=o.h||.82,d=o.d||.82,g=new T.Group(),parts={};
+  const wen=M(o.color||'#1c1513',{map:gH,roughness:.55}),wenD=M('#0c0a09',{roughness:.6}),steel=M('#c9ccd0',{metalness:.85,roughness:.28}),chrome=M('#d8dadc',{metalness:.9,roughness:.2});
+  const pb=.1,tt=.06;for(const x of[-1,1])for(const z of[-1,1])mk(g,new T.CylinderGeometry(.045,.05,.05,16),chrome,x*(w/2-.13),.025,z*(d/2-.13));
+  parts.plinth=mk(g,RB(w-.02,.05,d-.01,.01),wen,0,.075,0);
+  parts.carcass=mk(g,RB(w-.07,h-tt-pb,d-.06,.012),wen,0,pb+(h-tt-pb)/2,-.02);
+  mk(g,new T.BoxGeometry(w-.09,.012,d-.08),wenD,0,h-tt-.004,-.02);
+  parts.top=mk(g,RB(w+.02,tt,d+.02,.005),wen,0,h-tt/2,.0);
+  const fh=(h-tt-pb-.05)/2;parts.drawers=[];
+  for(let k=0;k<2;k++){const y=pb+.02+fh/2+k*(fh+.012),dr=new T.Group();dr.position.set(0,y,d/2-.03);g.add(dr);parts.drawers.push(dr);
+   mk(dr,RB(w-.11,fh-.01,.04,.008),wen,0,0,0);mk(dr,new T.BoxGeometry(.2,.022,.012),wenD,0,-.012,.022);
+   mk(dr,RB(.24,.05,.035,.006),steel,0,.005,.04);for(const s of[-1,1])mk(dr,new T.BoxGeometry(.02,.03,.03),steel,s*.1,.005,.025)}
+  g.userData.parts=parts;g.userData.top=h;return g}
+
+ /* ---- floating wall shelf: five staggered oak boards, black rod bays alternating left/right between them; back at z=0, front +z ---- */
+ function wallShelf(o={}){const W=o.w||3,D=o.d||.42,t=.07,g=new T.Group(),parts={boards:[],bays:[]};const ys=o.ys||[.75,1.42,2.09,2.76,3.43],off=[.03,-.02,.02,-.01,-.03];
+  const oak=M(o.color||'#a8683a',{map:gH,roughness:.6}),rod=M('#141414',{roughness:.45,metalness:.2});
+  ys.forEach((y,i)=>{const b=mk(g,RB(W,t,D,.01),oak,off[i]*W,y-t/2,D/2);parts.boards.push(b)});
+  const bays=o.bays||[[0,.78,.96],[1,.02,.11],[2,.57,.73],[3,.02,.33]];const geo=new T.BoxGeometry(.026,1,.026);
+  for(const[i,a,b]of bays){const y0=ys[i],y1=ys[i+1]-t,h=y1-y0,x0=-W/2+a*W,x1=-W/2+b*W,bay=new T.Group();g.add(bay);parts.bays.push(bay);const n=Math.max(2,Math.round((x1-x0)/.06));
+   for(let k=0;k<=n;k++)for(const z of[.035,D-.035]){const r=mk(bay,geo,rod,x0+(x1-x0)*k/n,y0+h/2,z);r.scale.y=h}
+   const m2=Math.round((D-.07)/.06);for(let k=1;k<m2;k++)for(const x of[x0,x1]){const r=mk(bay,geo,rod,x,y0+h/2,.035+(D-.07)*k/m2);r.scale.y=h}}
+  g.userData.parts=parts;g.userData.ys=ys;g.userData.bays=bays;g.userData.offsets=off;return g}
+
+ /* ---- lounge chair, ~1 tall (scale it): taupe leather shell, cream boucle back and seat, pleated arm roll, walnut cradle with brass knee; front +z ---- */
+ function loungeChair(o={}){const g=new T.Group(),parts={};const W=.98,D=.86,yb=.3,hf=.12,hb=.44;
+  const lea=new T.MeshStandardMaterial({color:o.shell||'#5e4a3c',roughness:.6,side:T.DoubleSide}),cr=F(o.fabric||'#d2c09e'),wal=M('#3e1d0c',{map:gV,roughness:.35}),br=M('#b88a45',{metalness:.85,roughness:.28});
+  const hr=f=>hf+(hb-hf)*Math.pow((1-Math.cos(f))/2,.38);
+  /* shell: a deep bowl whose rim sweeps from seat height at the front up to arm and back height */
+  const prof=[[0,0],[.5,.01],[.76,.05],[.9,.13],[.97,.26],[1,.45],[1,.72],[.985,1]].map(([r,y])=>new T.Vector2(r,y));
+  const sh=new T.LatheGeometry(prof,72),p=sh.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=Math.atan2(x,z);p.setXYZ(i,x*W/2,yb+y*hr(f),z*D/2)}sh.computeVertexNormals();
+  parts.shell=mk(g,sh,lea);
+  const rim=[];for(let k=0;k<96;k++){const f=k/96*Math.PI*2;rim.push(new T.Vector3(Math.sin(f)*W/2*.99,yb+hr(f),Math.cos(f)*D/2*.99))}
+  mk(g,new T.TubeGeometry(new T.CatmullRomCurve3(rim,true),160,.026,10,true),lea);
+  /* cream boucle: thick seat, tall rounded back, pleated roll forming arms and lower back */
+  parts.seat=mk(g,blob(.8,.2,.68,.42,.7),cr,0,yb+.22,.07);
+  parts.back=mk(g,blob(.82,.7,.2,.62,.62),cr,0,.84,-.29);parts.back.rotation.x=-.12;
+  const rp=[];for(let k=0;k<=30;k++){const a=-1+2*k/30,f=Math.PI+a*2.2;rp.push(new T.Vector3(Math.sin(f)*W/2*.7,yb+hr(f)-.02,Math.cos(f)*D/2*.7))}
+  const rc=new T.CatmullRomCurve3(rp),NS=120,RS=16,tg=new T.TubeGeometry(rc,NS,.105,RS,false),tp=tg.attributes.position,c=new T.Vector3();
+  for(let i=0;i<tp.count;i++){const ring=Math.floor(i/(RS+1)),u=ring/NS;rc.getPointAt(Math.min(1,u),c);const e=Math.abs(u-.5)*2,k=(1+.02*Math.sin(ring*1.3))*(1-.6*Math.pow(e,8));tp.setXYZ(i,c.x+(tp.getX(i)-c.x)*k,c.y+(tp.getY(i)-c.y)*k,c.z+(tp.getZ(i)-c.z)*k)}tg.computeVertexNormals();
+  parts.roll=mk(g,tg,cr);
+  /* walnut cradle: on each flank a bent member rises from the back of the base to a brass knee at the arm, then sweeps down the shell front and under the seat */
+  parts.cradle=new T.Group();g.add(parts.cradle);const tube=(pts,r)=>mk(parts.cradle,new T.TubeGeometry(new T.CatmullRomCurve3(pts),48,r,10,false),wal);
+  const fy=.28,fx=.34,fz=.28;
+  for(const s of[-1,1]){const X=W/2+.028,kn=new T.Vector3(s*(X-.01),yb+hr(Math.PI/2)-.06,.04);
+   tube([new T.Vector3(s*fx,fy+.02,-fz),new T.Vector3(s*(X-.06),.34,-.16),kn],.019);
+   const b=mk(parts.cradle,new T.SphereGeometry(.03,14,10),br,kn.x,kn.y+.006,kn.z);b.scale.set(1,1.1,1.4)}
+  /* the front sweep: one bent member from knee to knee, hugging the shell side and passing under the seat front */
+  const ex=(z,y)=>{const yn=Math.min(1,Math.max(0,(y-yb)/hr(Math.atan2(.5,z)))),r=yn<.13?.76+(.9-.76)*yn/.13:yn<.26?.9+.07*(yn-.13)/.13:1;return W/2*r*Math.sqrt(Math.max(0,1-(z/(D/2))**2))+.024};
+  const sw=[[.04,yb+hr(Math.PI/2)-.06],[.18,yb+.25],[.28,yb+.12],[.35,yb+.05],[.4,yb+.01]],pts=[];
+  for(const s of[-1,1]){const seq=s<0?sw:[...sw].reverse();for(const[z,y]of seq){const x=s<0?-ex(z,y):ex(z,y);if(s>0&&z===.4)pts.push(new T.Vector3(0,yb-.005,D/2+.01));pts.push(new T.Vector3(x,y,z))}}
+  tube(pts,.02);
+  for(const z of[-fz,fz])mk(parts.cradle,RB(2*fx+.04,.035,.04,.008),wal,0,fy,z);for(const x of[-fx,fx])mk(parts.cradle,RB(.04,.035,2*fz,.008),wal,x,fy,0);
+  parts.legs=[];for(const x of[-1,1])for(const z of[-1,1]){const a=new T.Vector3(x*fx,fy+.02,z*fz),b=new T.Vector3(x*(fx+.08),.02,z*(fz+.08)),l=mk(g,new T.CylinderGeometry(.026,.015,a.distanceTo(b),12),wal,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);
+   l.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),a.clone().sub(b).normalize());parts.legs.push(l);mk(g,new T.CylinderGeometry(.016,.016,.025,10),br,b.x,.0125,b.z)}
+  g.userData.parts=parts;return g}
+
+ /* ---- wardrobe wall: two glass-front oak towers either side of a vanity niche with a backlit oval mirror, floating desk and pouf; back z=0, front +z ---- */
+ function wardrobe(o={}){const H=o.h||4.6,TW=o.tw||1.6,NW=o.nw||1.5,D=o.d||1.15,g=new T.Group(),parts={towers:[]};
+  const oak=M('#7a6650',{map:gH,roughness:.6}),back=M('#94704e',{map:gV,roughness:.65}),frame=M('#4a4038',{roughness:.4,metalness:.4}),glass=new T.MeshStandardMaterial({color:'#c9d6d2',transparent:true,opacity:.16,roughness:.04,metalness:.3,depthWrite:false,side:T.DoubleSide}),
+   teal=M('#0f4034',{roughness:.35}),rail=M('#eeeeea',{metalness:.5,roughness:.3}),tray=M('#bdb3a6',{roughness:.7}),led=M('#fff1d6',{emissive:'#ffe2b4',emissiveIntensity:1.1});
+  const X=[-(NW/2+TW/2),NW/2+TW/2];
+  X.forEach((cx,ti)=>{const t=new T.Group();t.position.x=cx;g.add(t);parts.towers.push(t);const iw=TW-.12;
+   mk(t,new T.BoxGeometry(iw,H-.1,.04),back,0,H/2,.04);for(const s of[-1,1])mk(t,RB(.06,H,D,.01),oak,s*(TW/2-.03),H/2,D/2);
+   mk(t,RB(TW,.06,D,.01),oak,0,H-.03,D/2);mk(t,RB(TW,.12,D,.01),oak,0,.06,D/2);
+   for(const y of[H*.86,H*.72])mk(t,RB(iw,.045,D-.1,.006),oak,0,y,D/2-.02);mk(t,new T.BoxGeometry(iw-.1,.015,.02),led,0,H*.72-.03,D-.12).castShadow=false;
+   mk(t,new T.CylinderGeometry(.018,.018,iw,10),rail,0,H*.67,D/2).rotation.z=Math.PI/2;
+   const hang=(cols,y0,lens,wd)=>cols.forEach((col,k)=>{const x=-iw/2+.14+k*((iw-.28)/(cols.length-1||1)),h=lens[k%lens.length];
+    mk(t,new T.TorusGeometry(.045,.007,4,10,Math.PI),rail,x,y0+.02,D/2).rotation.y=Math.PI/2;const gmt=mk(t,RB(wd,h,.62,.03),F(col),x,y0-h/2,D/2);gmt.rotation.y=(k%2-.5)*.18});
+   if(ti===0){hang(['#0f3a30','#55554f','#6a2e16','#4a2c1c','#c4bcae','#5e3626','#6e4234'],H*.67,[1.15,1.45,1.6,1.3,.75,1.25,1.1],.13);
+    mk(t,RB(iw,.05,D-.12,.006),tray,0,H*.37,D/2);mk(t,RB(iw,.16,.04,.006),tray,0,H*.37-.07,D-.08);
+    mk(t,new T.CylinderGeometry(.015,.015,iw,10),rail,0,H*.34,D/2).rotation.z=Math.PI/2;hang(['#141712','#1c1c18','#121210','#33332f'],H*.34,[.9,.95,.85,1.0],.2)}
+   else{hang(['#2e2216','#55554c','#241e14','#3d2e20'],H*.67,[1.2,1.25,1.15,.8],.26);
+    for(const y of[H*.38,H*.24])mk(t,RB(iw,.045,D-.1,.006),M('#4a4238',{roughness:.5}),0,y,D/2);
+    [[-.35,H*.38,'#1a1e12'],[.32,H*.38,'#26251a'],[-.35,H*.24,'#c9c1b3'],[.1,H*.24,'#a8803a'],[.4,H*.24,'#c9c1b3']].forEach(([x,y,col],k)=>{for(let j=0;j<3;j++)mk(t,RB(.46,.08,.5,.02),F(col),x,y+.065+j*.085,D/2).rotation.y=(j-1)*.04});
+    mk(t,blob(.95,.42,.7,.5,.7),F('#c4baa8'),0,.33,D/2)}
+   /* glass doors: two leaves, thin bronze frames, long teal pulls */
+   for(const s of[-1,1]){const dx=s*TW/4,dw=TW/2-.01;mk(t,new T.PlaneGeometry(dw,H-.2),glass,dx,H/2,D+.012).castShadow=false;
+    for(const[fx,fy,fw,fh]of[[dx-s*(dw/2-.012),H/2,.024,H-.2],[dx+s*(dw/2-.012),H/2,.024,H-.2],[dx,.11,dw,.024],[dx,H-.11,dw,.024]])mk(t,new T.BoxGeometry(fw,fh,.03),frame,fx,fy,D+.012);
+    mk(t,RB(.035,.62,.04,.012),teal,dx-s*(dw/2-.07),H*.42,D+.05)}});
+  /* vanity niche */
+  const n=new T.Group();g.add(n);parts.niche=n;const nh=H*.94;mk(n,new T.BoxGeometry(NW,nh,.06),M('#9b8d7a',{roughness:.9}),0,nh/2,.08);
+  const stad=(w,h)=>{const s=new T.Shape(),r=w/2;s.absarc(0,h/2-r,r,0,Math.PI,false);s.absarc(0,-h/2+r,r,Math.PI,Math.PI*2,false);return s};
+  const mw=.82,mh=1.75,my=2.62;const glow=mk(n,new T.ShapeGeometry(stad(mw+.16,mh+.16),24),M('#ffe7c2',{emissive:'#ffdca8',emissiveIntensity:1.3}),0,my,.115);glow.castShadow=false;
+  const ring=stad(mw+.06,mh+.06);ring.holes.push(stad(mw,mh));mk(n,new T.ExtrudeGeometry(ring,{depth:.05,bevelEnabled:false,curveSegments:24}),M('#2b2622',{roughness:.4,metalness:.4}),0,my,.12);
+  parts.mirror=mk(n,new T.ShapeGeometry(stad(mw,mh),24),M('#c3ccd0',{metalness:.95,roughness:.06}),0,my,.14);
+  const dy=1.36;mk(n,RB(NW-.02,.14,.72,.015),M('#a89c8c',{roughness:.6}),0,dy,.44);mk(n,new T.BoxGeometry(.01,.1,.01),M('#8c8478'),0,dy-.01,.805);mk(n,new T.BoxGeometry(NW-.08,.01,.01),M('#8c8478'),0,dy-.075,.805);
+  mk(n,new T.CylinderGeometry(.13,.1,.26,20),M('#1d1c1b',{roughness:.35}),.38,dy+.2,.38);for(let k=0;k<5;k++){const l=mk(n,blob(.2,.03,.1,.6,1,12),M('#2c3f2c',{roughness:.7}),.38+Math.cos(k*1.3)*.08,dy+.38+k*.02,.38+Math.sin(k*1.3)*.06);l.rotation.set(.3,k*1.3,.4)}
+  mk(n,new T.CylinderGeometry(.05,.05,.12,14),M('#2a2a2a',{roughness:.4}),-.3,dy+.13,.45);mk(n,RB(.16,.06,.12,.01),M('#2a2a2a'),-.12,dy+.1,.5);
+  mk(n,new T.CylinderGeometry(.006,.006,.35,6),M('#c8b48a'),-.3,dy+.3,.45);mk(n,new T.SphereGeometry(.06,10,8),M('#e6d8b8',{roughness:1}),-.3,dy+.48,.45);
+  /* round pouf on a brass ring */
+  const pf=new T.Group();pf.position.set(0,0,1.15);n.add(pf);parts.pouf=pf;mk(pf,new T.CylinderGeometry(.42,.42,.08,32),M('#b08d55',{metalness:.7,roughness:.35}),0,.04,0);
+  mk(pf,blob(.98,.5,.98,.62,.62,36),F('#c9bfae'),0,.33,0);for(let k=0;k<6;k++){const a=k/6*Math.PI*2;const sm=mk(pf,new T.BoxGeometry(.005,.04,.42),M('#cfc7ba'),Math.sin(a)*.2,.575,Math.cos(a)*.2);sm.rotation.y=a}
+  g.userData.parts=parts;g.userData.width=2*TW+NW;return g}
+ /* ---- low four-door sideboard on slim black legs: flush body, inset doors in two pairs, vertical bar pulls; back z=0, front +z ---- */
+ function sideboard(o={}){const L=o.l||3.8,H=o.h||.78,D=o.d||.86,lg=o.legs||.2,g=new T.Group(),parts={doors:[]};
+  const body=M(o.color||'#1c1513',{map:gH,roughness:.55}),face=M(o.face||'#21191a',{map:gH,roughness:.5}),gap=M('#0b0908',{roughness:.7}),pull=M(o.pull||'#b88a45',{metalness:.8,roughness:.3}),leg=M('#151515',{roughness:.45,metalness:.3});
+  const y0=lg,t=.035;parts.body=mk(g,RB(L,H,D,.012),body,0,y0+H/2,D/2);mk(g,new T.BoxGeometry(L-2*t,H-2*t,.01),gap,0,y0+H/2,D+.001);
+  const dw=(L-2*t-.03)/4,dh=H-2*t-.012;for(let k=0;k<4;k++){const x=-L/2+t+.0075+dw*(k+.5)+(k>1?.015:0),d=new T.Group();d.position.set(x,y0+H/2,D+.004);g.add(d);parts.doors.push(d);
+   mk(d,RB(dw-.012,dh,.03,.006),face,0,0,0);const px=(k%2===0?1:-1)*(dw/2-.14);mk(d,new T.CylinderGeometry(.014,.014,.26,10),pull,px,.12,.045);for(const s of[-1,1])mk(d,new T.CylinderGeometry(.008,.008,.03,6),pull,px,.12+s*.1,.025).rotation.x=Math.PI/2}
+  parts.legs=[];for(const x of[-1,1])for(const z of[-1,1])parts.legs.push(mk(g,new T.CylinderGeometry(.028,.028,lg,12),leg,x*(L/2-.22),lg/2,D/2+z*(D/2-.14)));
+  g.userData.parts=parts;g.userData.top=y0+H;return g}
+ /* ---- rugs: a low-pile ombre rug (cream to navy) with a dark bound edge, and an abstract blob-outline rug in blue, mustard, orange and grey ---- */
+ const rugTx=(w,h,f)=>{const t=cvs(w,h,f);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t};
+ function gradientRug(o={}){const W=o.w||5.6,D=o.d||6.4,g=new T.Group();
+  const tx=rugTx(512,256,(x,w,h)=>{const gr=x.createLinearGradient(0,0,w,0);[[0,'#ddd3c4'],[.18,'#c9c6c2'],[.42,'#6f7f9a'],[.62,'#2f3e5c'],[.82,'#1a2338'],[1,'#141a2a']].forEach(([s,c])=>gr.addColorStop(s,c));x.fillStyle=gr;x.fillRect(0,0,w,h);
+   for(let k=0;k<9000;k++){const a=rnd()*.12;x.fillStyle=rnd()<.5?`rgba(255,255,255,${a})`:`rgba(0,0,10,${a})`;x.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1)}
+   for(let k=0;k<60;k++){x.strokeStyle=`rgba(${rnd()<.5?'255,255,255':'10,14,30'},.02)`;x.lineWidth=2+rnd()*6;const y=rnd()*h;x.beginPath();x.moveTo(0,y);x.lineTo(w,y+(rnd()-.5)*20);x.stroke()}});
+  mk(g,new T.BoxGeometry(W,.03,D),M('#121212',{roughness:.9}),0,.015,0).castShadow=false;
+  const top=mk(g,new T.PlaneGeometry(W-.06,D-.06),new T.MeshStandardMaterial({map:tx,roughness:1}),0,.031,0);top.rotation.x=-Math.PI/2;top.castShadow=false;
+  g.userData.parts={top};return g}
+ function blobRug(o={}){const W=o.w||4.6,D=o.d||3.4,g=new T.Group(),sh=new T.Shape();
+  for(let k=0;k<=120;k++){const a=k/120*Math.PI*2,r=1+.09*Math.sin(3*a+.6)+.06*Math.sin(5*a+1.9)+.04*Math.sin(2*a+2.4),x=W/2*sg(Math.cos(a),.55)*r/1.1,y=D/2*sg(Math.sin(a),.55)*r/1.1;k?sh.lineTo(x,y):sh.moveTo(x,y)}
+  const tx=rugTx(512,512*D/W|0,(x,w,h)=>{x.fillStyle='#ece5d6';x.fillRect(0,0,w,h);const E=(cx,cy,rx,ry,rot,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(cx*w,cy*h,rx*w*1.3,ry*h*1.3,rot,0,7);x.fill()};
+   E(.22,.12,.2,.16,.2,'#2d5279');E(.48,.1,.16,.12,-.2,'#e0ad42');E(.78,.12,.2,.14,.1,'#2d5279');E(.3,.2,.1,.08,0,'#1e3a62');E(.85,.42,.17,.11,-.3,'#b6b9bd');
+   E(.3,.48,.25,.13,-.05,'#d4542a');E(.12,.45,.12,.1,0,'#c9b39c');E(.55,.55,.17,.11,.35,'#e0ad42');E(.78,.78,.2,.13,-.1,'#d4542a');E(.2,.88,.23,.16,.2,'#2d5279');E(.2,.7,.17,.08,0,'#b6b9bd');
+   for(let y=0;y<h;y+=3){x.fillStyle=`rgba(0,0,0,${.03+rnd()*.04})`;x.fillRect(0,y,w,1)}for(let k=0;k<6000;k++){x.fillStyle=`rgba(255,255,255,${rnd()*.08})`;x.fillRect(rnd()*w,rnd()*h,2,1)}});
+  const ge=new T.ExtrudeGeometry(sh,{depth:.035,bevelEnabled:true,bevelThickness:.01,bevelSize:.02,bevelSegments:2,curveSegments:120}),p=ge.attributes.position,uv=ge.attributes.uv;
+  for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+W/2)/W,(p.getY(i)+D/2)/D);ge.rotateX(-Math.PI/2);
+  const r=mk(g,ge,new T.MeshStandardMaterial({map:tx,roughness:1}),0,.0,0);r.castShadow=false;g.userData.parts={rug:r};return g}
+ return{bed,nightstand,wallShelf,loungeChair,wardrobe,sideboard,gradientRug,blobRug,blob,drape}})(THREE);
 /* ===== Living room setups, rebuilt with img2threejs from two reference pictures (style references only; all art below is drawn in code).
    buildGamingDesk: white desk on two drawer pedestals, purple LEDs, hexagon wall lights, ultrawide monitor, mic arm, console, PC tower, racing chair, shelves, pegboard, plants.
    buildTVWall: four book-matched marble slabs with a warm halo, black slat band, floating walnut console, lit walnut shelving tower, stepped plinth, money tree and decor.
@@ -2036,28 +2207,31 @@ function plushBunny(g,x,y,z,s,col,ry=0){const b=new T.Group();b.position.set(x,y
 function plushDino(g,x,y,z,s,ry=0){const b=new T.Group();b.position.set(x,y,z);b.scale.setScalar(s);b.rotation.y=ry;g.add(b);const f=fab('#7f9a6a'),d=m('#1c1a19',{roughness:.3});
  add(b,new T.SphereGeometry(.34,20,14),f,0,.32,0).scale.set(1.3,.95,.9);add(b,new T.SphereGeometry(.22,18,12),f,.42,.7,0);add(b,new T.ConeGeometry(.16,.6,12),f,-.6,.25,0).rotation.z=Math.PI/2+.3;
  for(let k=0;k<5;k++)add(b,new T.ConeGeometry(.06,.14,4),fab('#d9b36a'),-.35+k*.17,.66-Math.abs(k-2)*.04,0);for(const sz of[-1,1]){add(b,new T.SphereGeometry(.03,8,6),d,.56,.76,sz*.12);add(b,new T.SphereGeometry(.1,10,8),f,.2,.06,sz*.2);add(b,new T.SphereGeometry(.1,10,8),f,-.25,.06,sz*.2)}return b}
-function bedroomDecor(g,c,hw,hd){rug(g,-2.8,0,5.6,6.4,3);
+function bedroomDecor(g,c,hw,hd){{const gr=BEDSET.gradientRug({w:5.6,d:6.4});gr.position.set(-2.8,0,0);g.add(gr)}/* ombre rug under the bed, from a reference picture */
  const b=new T.Group();b.position.set(-hw,0,0);g.add(b);solid.push(b);
- add(b,RB(4.4,.45,3.5),walnut,2.4,.3,0);add(b,RB(4.1,.45,3.3),m('#ebe6de',{map:TX.fabric}),2.45,.75,0);add(b,RB(.28,2.4,3.9),fab('#4a4540'),.2,1.2,0);
- for(let k=0;k<4;k++)add(b,RB(.06,2.1,.06),fab('#3e3a35'),.36,1.2,-1.35+k*.9).castShadow=false;
- add(b,RB(2.9,.14,3.42),fab('#4f5a66'),3.15,1.03,0);add(b,RB(.35,.2,3.44),fab('#4f5a66'),1.75,1.05,0);add(b,RB(.9,.15,3.5),fab('#a58f74'),3.9,1.13,0);
- for(const z of[-.8,.8]){const p=add(b,RB(.35,.62,1.25),m('#f1ece4',{map:TX.fabric}),.75,1.28,z);p.rotation.z=-.3}add(b,RB(.25,.45,.9),fab('#9a5b45'),1.05,1.18,-.35).rotation.z=-.35;add(b,RB(.25,.42,.85),fab('#6f7a68'),1.1,1.16,.45).rotation.z=-.3;
- plushBear(b,1.5,1.0,.95,.55,'#a07a5a',Math.PI/2+.4);hoodieOn(b,3.3,1.12,-.9,1.1);laptop(b,2.6,1.1,.7,Math.PI/2+.3);
- for(const z of[-2.4,2.4]){add(b,RB(.95,.95,.95),walnut,.55,.48,z);add(b,RB(.03,.04,.35),brass,1.04,.7,z).castShadow=false}
- {const ml=LIGHTS.mushroom();ml.scale.setScalar(.85);ml.position.set(.5,.95,-2.4);b.add(ml)}
- const lp=new T.PointLight(0xffc58a,.55,7,2);lp.position.set(.6,1.6,-2.4);b.add(lp);book(b,.6,1.0,2.25,.4,.06,.55,5,.3);add(b,new T.CylinderGeometry(.06,.05,.16,12),glassC,.35,1.03,2.6);add(b,RB(.08,.01,.16),blackM,.75,.96,2.6).castShadow=false;
- add(b,new T.SphereGeometry(.18,16,12),ceramic,.5,1.13,2.4).scale.set(1,.8,1);
+ /* bed rebuilt from a reference picture with img2threejs: charcoal channel headboard, charcoal duvet, cream pillows, olive accent */
+ {const bd=BEDSET.bed();bd.rotation.y=Math.PI/2;bd.position.set(2.47,0,0);b.add(bd)}
+ plushBear(b,1.75,.92,.95,.55,'#a07a5a',Math.PI/2+.4);hoodieOn(b,3.7,1.02,-.9,1.1);laptop(b,3.0,1.0,.7,Math.PI/2+.3);
+ /* dark two-drawer nightstands, rebuilt from a reference picture with img2threejs */
+ for(const z of[-2.45,2.45]){const ns=BEDSET.nightstand();ns.rotation.y=Math.PI/2;ns.position.set(.74,0,z);b.add(ns)}
+ {const ml=LIGHTS.mushroom();ml.scale.setScalar(.85);ml.position.set(.7,.82,-2.45);b.add(ml)}
+ const lp=new T.PointLight(0xffc58a,.55,7,2);lp.position.set(.8,1.5,-2.45);b.add(lp);book(b,.8,.87,2.3,.4,.06,.55,5,.3);add(b,new T.CylinderGeometry(.06,.05,.16,12),glassC,.55,.9,2.65);add(b,RB(.08,.01,.16),blackM,.95,.83,2.65).castShadow=false;
+ add(b,new T.SphereGeometry(.18,16,12),ceramic,.7,1.0,2.45).scale.set(1,.8,1);
  sneakers(g,-.9,1.9,1.4);const bk=new T.Group();bk.position.set(hw-1.1,0,hd-1.2);g.add(bk);add(bk,new T.CylinderGeometry(.42,.36,.8,20,1,true),m('#b59b77',{map:TX.fabric,side:T.DoubleSide}),0,.4,0);for(let k=0;k<3;k++)add(bk,RB(.5,.12,.4),fab(['#8d8f94','#3e3c3a','#c9b9a6'][k]),(k-1)*.12,.7+k*.06,(k%2)*.1).rotation.set(.3*k,k,.2);
  const mr=new T.Group();mr.position.set(hw-.3,0,5.4);mr.rotation.set(0,-Math.PI/2,0);g.add(mr);const fr=add(mr,RB(1.1,3.2,.08),blackM,0,1.6,0);fr.rotation.x=-.08;add(fr,new T.PlaneGeometry(.96,3.06),m('#9aa6ad',{metalness:1,roughness:.08}),0,0,.045);
  blob(g,-hw+.9,-hd+.9,0,.85);lamp(g,hw-1,-hd+1);
- /* the extra room: a window seat under the window, a reading chair, a bench at the foot of the bed */
- const ws=new T.Group();ws.position.set(.4,0,-hd+.55);g.add(ws);solid.push(ws);add(ws,RB(3.8,.7,.9),walnut,0,.35,0);add(ws,RB(3.7,.18,.86),fab('#ebe6de'),0,.79,0);
- [['#9a5b45',-1.4,.1],['#6f7a68',-.8,-.12],['#e49cc4',1.3,.15],['#d8cdbd',.7,-.08]].forEach(([col,x,r])=>{const p=add(ws,RB(.55,.5,.16),fab(col),x,1.12,-.3);p.rotation.set(-.25,r,r*.4)});
- throwBlanket(ws,.2,.9,.1,1.1,'#a58f74');book(ws,.1,.9,.15,.4,.06,.55,3,.3);for(const x of[-1.5,-.5,.5,1.5])add(ws,RB(.03,.04,.25),brass,x,.45,.46).castShadow=false;
- const ac=new T.Group();ac.position.set(2.5,0,-1.7);ac.rotation.y=-1.3;g.add(ac);solid.push(ac);const af=fab('#c9a882');add(ac,RB(1.2,.45,1.1),af,0,.32,0);add(ac,RB(1.2,.9,.25),af,0,.95,-.45).rotation.x=-.12;for(const x of[-.55,.55])add(ac,RB(.2,.7,1.1),af,x,.6,0);add(ac,RB(.9,.14,.8),fab('#ebe6de'),0,.6,.05);add(ac,RB(.5,.4,.14),fab('#4f5a66'),.1,.95,-.25).rotation.x=-.3;
- rug(g,2.3,-1.6,2.6,2.6,5);sideTable(g,2.2,-3.1,false);mug(g,2.2,1.03,-3.1,'#e49cc4');
- const bn=new T.Group();bn.position.set(-.85,0,0);g.add(bn);solid.push(bn);add(bn,RB(.6,.12,2.6),fab('#4f5a66'),0,.52,0);add(bn,RB(.62,.04,2.62),walnut,0,.44,0);for(const z of[-1.1,1.1])for(const x of[-.22,.22])add(bn,new T.CylinderGeometry(.025,.02,.44,6),walnut,x,.22,z);
- plushBunny(g,-.85,.58,.7,.45,'#d9b7b0',Math.PI/2);blob(g,hw-.9,-.4,0,.8)}
+ /* the extra room: a sideboard under the window, a reading corner, a bench at the foot of the bed */
+ /* low four-door sideboard under the window, rebuilt from a reference picture with img2threejs in the room's wenge and brass */
+ const ws=BEDSET.sideboard({l:3.8,h:.76,d:.8,legs:.2});ws.position.set(.4,0,-hd+.25);g.add(ws);solid.push(ws);
+ book(ws,-1.2,.96,.4,.4,.06,.55,3,.3);mini(ws,1.3,.96,.4,.9);add(ws,new T.SphereGeometry(.16,16,12),ceramic,.6,1.08,.4).scale.set(1,.8,1);
+ /* a reading corner: two cream shell lounge chairs (rebuilt from a reference picture with img2threejs) round a side table */
+ {const br=BEDSET.blobRug({w:4.6,d:3.4});br.position.set(2.3,0,4.0);g.add(br)}/* abstract blob rug in the reading corner, from a reference picture */
+ for(const[x,z,ry]of[[1.0,4.1,-2.75],[3.6,3.3,-2.2]]){const lc=BEDSET.loungeChair();lc.scale.setScalar(2);lc.position.set(x,0,z);lc.rotation.y=ry;g.add(lc);solid.push(lc)}
+ sideTable(g,2.35,4.85,false);mug(g,2.4,1.03,4.75,'#5e5d36');
+ /* quilted dark leather bench at the foot of the bed, after the mood pictures */
+ const bn=new T.Group();bn.position.set(-.15,0,0);g.add(bn);solid.push(bn);{const lth=m('#2a2320',{roughness:.5});for(let k=0;k<3;k++){add(bn,RB(.64,.16,.86),lth,0,.6,(k-1)*.88);add(bn,RB(.02,.012,.6),m('#1a1513'),.0,.685,(k-1)*.88).castShadow=false}
+  add(bn,RB(.6,.05,2.62),blackM,0,.5,0);for(const z of[-1.15,1.15])for(const x of[-.22,.22])add(bn,new T.CylinderGeometry(.02,.014,.48,8),steel,x,.24,z)}
+ plushBunny(g,-.15,.68,.7,.45,'#d9b7b0',Math.PI/2);blob(g,hw-.9,1.0,0,.8)}
 function volleyDecor(g,c,hw,hd){const lx=hw-1.5,lz=hd-1.4;add(g,RB(2*hw-1.6,.04,2*hd-1.6),new T.MeshStandardMaterial({color:'#c99a6b',map:TX.wood,roughness:.55}),0,.02,0).castShadow=false;
  const ln=new T.MeshBasicMaterial({color:'#efe6d6'});for(const[x,z,w,d]of[[0,-lz,2*lx,.08],[0,lz,2*lx,.08],[-lx,0,.08,2*lz],[lx,0,.08,2*lz],[0,-lz+2.45,2*lx,.08],[0,-.2,2*lx,.06]])add(g,new T.BoxGeometry(w,.02,d),ln,x,.05,z).castShadow=false;
  const rk=new T.Group();rk.position.set(-hw+1.1,0,hd-2.9);g.add(rk);solid.push(rk);add(rk,RB(1.3,.05,.7),blackM,0,.5,0);add(rk,RB(1.3,.05,.7),blackM,0,1.1,0);for(const[x,z]of[[-.62,-.32],[.62,-.32],[-.62,.32],[.62,.32]])add(rk,new T.CylinderGeometry(.025,.025,1.1,6),blackM,x,.55,z);
@@ -2130,12 +2304,8 @@ Object.assign(P,{gear:gearProp,
   for(const[x,y]of[[-.9,3.6],[.4,2.6],[1.1,3.5],[-.2,3.2]]){add(g,new T.CylinderGeometry(.01,.01,.12,6),steel,x,y,.14).rotation.x=Math.PI/2;add(g,new T.SphereGeometry(.07,12,8),m(c.color,{roughness:.3}),x,y,.2)}
   for(const[x,y,r,i]of[[-1.5,2.2,.15,1],[1.55,4.15,-.12,4]]){const p=add(g,RB(.5,.58,.02),paper,x,y,.12);p.rotation.z=r;add(p,new T.PlaneGeometry(.42,.42),new T.MeshStandardMaterial({map:PT[i]}),0,.05,.012)}
   const bag=add(g,RB(.5,.6,.32),m('#b59b77',{roughness:.9}),-.9,.3,.6);bag.rotation.y=.3;add(g,new T.CylinderGeometry(.07,.06,.24,14),paper,-.4,.12,.9);return[3.1,4.8]},
- closet(g,c){const w=walnut;add(g,RB(3.2,4.6,.06),w,0,2.3,.03);for(const x of[-1.6,1.6])add(g,RB(.06,4.6,1.2),w,x,2.3,.6);add(g,RB(3.2,.08,1.2),w,0,4.6,.6);add(g,RB(3.2,.12,1.2),w,0,.1,.6);add(g,RB(.05,4.5,1.15),w,.75,2.3,.6);
-  add(g,new T.CylinderGeometry(.025,.025,2.3,8),brass,-.42,3.9,.6).rotation.z=Math.PI/2;
-  const cl=['#3e3c3a','#8d8f94','#c9b9a6','#4f5a66','#9a5b45','#e9e4dc','#6f7a68','#2c2f3a','#a58f74',c.color];for(let k=0;k<10;k++){const h=1.2+((k*7)%5)*.12,x=-1.42+k*.21;add(g,new T.TorusGeometry(.05,.008,4,10,Math.PI),steel,x,3.95,.6).rotation.y=Math.PI/2;add(g,RB(.13,h,.72),fab(cl[k]),x,3.82-h/2,.6).rotation.y=(k%2-.5)*.06}
-  for(let j=0;j<4;j++)for(let k=0;k<3;k++)add(g,RB(.68,.12,.7),fab(cl[(j*3+k+2)%9]),1.18,.5+j*1.0+k*.13,.6).rotation.y=(k-1)*.05;for(let j=0;j<4;j++)add(g,RB(.75,.04,1.1),w,1.18,.4+j*1.0,.6);
-  for(let k=0;k<3;k++){const sh=new T.Group();sh.position.set(-1.15+k*.55,.18,.6);g.add(sh);for(const s of[-1,1])add(sh,RB(.14,.12,.4),m(['#f4f1ea','#3e3c3a','#9a5b45'][k],{roughness:.5}),s*.09,.06,0)}
-  const dr=new T.Group();dr.position.set(-1.6,0,1.2);dr.rotation.y=-1.1;g.add(dr);add(dr,RB(1.55,4.5,.06),w,.78,2.3,0);add(dr,RB(.03,.5,.04),brass,1.4,2.4,.05);return[2.4,5.6]},
+ closet(g,c){/* glass-front wardrobe towers round a vanity niche with a backlit oval mirror, rebuilt from a reference picture with img2threejs */
+  const wd=BEDSET.wardrobe();g.add(wd);const pl=new T.PointLight(0xffd9a8,.35,4,2);pl.position.set(0,2.6,1.0);g.add(pl);return[2.4,6.8]},
  plushies(g,c){add(g,RB(2.6,.7,.9),oak,0,.35,.5);add(g,RB(2.5,.08,.85),fab('#c9b9a6'),0,.74,.5);
   plushBear(g,-.75,.78,.55,.6,'#a07a5a');plushBunny(g,0,.78,.6,.6,'#e9e4dc');plushDino(g,.8,.78,.55,.55,-.3);plushBear(g,1.6,0,1.4,1.1,'#c9a882',-.4);plushBunny(g,-1.55,0,1.3,.5,'#d9b7b0',.3);return[1.1,4.2]},
  dreamboard(g,c){add(g,RB(2.9,1.7,.06),m('#b58a5c',{map:TX.grain,roughness:.9}),0,4.5,.04);add(g,RB(3.0,1.8,.04),walnut,0,4.5,.01);
@@ -2161,23 +2331,19 @@ function popBox(g,x,y,z,col,fig,hair){const b=new T.Group();b.position.set(x,y,z
  add(b,RB(.3,.42,.02),bm,0,.21,-.1);for(const s2 of[-1,1])add(b,RB(.02,.42,.22),bm,s2*.14,.21,0);add(b,RB(.3,.04,.22),bm,0,.02,0);add(b,RB(.3,.06,.22),bm,0,.39,0);add(b,RB(.3,.06,.02),m('#f3eee4'),0,.07,.11).castShadow=false;
  popFig(b,0,.04,-.02,.95,fig,hair);add(b,new T.PlaneGeometry(.26,.28),glassM,0,.22,.111).castShadow=false}
 Object.assign(P,{
- figshelf(g,c){const W=2.6,glow=m('#fff1dc',{emissive:'#ffe4c0',emissiveIntensity:1.2}),back=m('#3b2a33',{roughness:.9});
-  add(g,RB(W,.95,.55),walnut,0,.475,.3);for(const x of[-.65,.65])add(g,RB(.03,.04,.3),brass,x,.6,.58).castShadow=false;add(g,RB(W+.04,.05,.58),oak,0,.97,.3);
-  for(const x of[-W/2+.03,W/2-.03])add(g,RB(.06,2.1,.55),walnut,x,2.05,.3);add(g,RB(W,.06,.58),walnut,0,3.1,.3);add(g,RB(W-.1,2.1,.03),back,0,2.05,.04);
-  for(const y of[1.68,2.38])add(g,RB(W-.1,.025,.5),glassC,0,y,.3).castShadow=false;
-  for(const y of[1.64,2.34,3.05])add(g,RB(W-.2,.015,.02),glow,0,y,.52).castShadow=false;
-  {const pl=new T.PointLight(0xffe0bd,.5,3.2,2);pl.position.set(0,2.6,.9);g.add(pl)}
-  const gf=add(g,new T.PlaneGeometry(W-.1,2.1),glassM,0,2.05,.575);gf.castShadow=false;add(g,RB(.03,.3,.04),brass,.02,2.05,.6).castShadow=false;
-  /* bottom shelf: boxed Pop figures and one out of its box */
-  [['#2f5d8a','#c9483f','#2a2420'],['#c9483f','#efe6d6','#e2c25c'],['#2b2a28','#6f93b8','#8a5a3a']].forEach(([b,f,h],i)=>popBox(g,-.95+i*.38,1.0,.3,b,f,h));popFig(g,.3,1.0,.32,1.1,'#7f9a4a','#3a2c25',-.2);popFig(g,.62,1.0,.3,1,c.color,'#1c1a19',.15);
-  smiski(g,1.0,1.0,.3,1.1,-.3);
-  /* middle shelf: Smiskis glowing in a row, then Hironos */
-  [-1.05,-.85,-.65,-.45].forEach((x,i)=>smiski(g,x,1.7,.28+(i%2)*.05,1,(i-1.5)*.3));[['#8a9bb0',-.15],['#c9a882',.1],['#6f7a68',.35],['#b0565a',.6]].forEach(([col,x],i)=>hirono(g,x,1.7,.3,1.05,col,(i-1.5)*.15));
-  smiski(g,.95,1.7,.3,1.2,.4);
-  /* top shelf: Dimoos */
-  [['#f2d2dc',-.9],['#cfe0f2',-.55],['#f6e3b4',-.2],['#d8cdee',.15],['#f2d2dc',.5]].forEach(([col,x],i)=>dimoo(g,x,2.4,.3,1.05,col,(i-2)*.12));duck(g,.95,2.4,.32,.9,-.4);
-  /* rubber ducks on top of the cabinet and a big one on the floor */
-  [-1.05,-.78,-.5,-.2,.12,.45,.8,1.08].forEach((x,i)=>duck(g,x,3.13,.3+((i*7)%3)*.04,.75+((i*5)%4)*.12,(i%3-1)*.4));duck(g,.85,0,.95,2.4,-.5);
+ figshelf(g,c){/* floating oak shelf with black rod bays, rebuilt from a reference picture with img2threejs; the collection lives on its boards */
+  const sh=BEDSET.wallShelf({w:3});g.add(sh);const Y=sh.userData.ys,zc=.22;
+  /* bottom board: boxed Pop figures, two out of the box, a Smiski */
+  [['#2f5d8a','#c9483f','#2a2420'],['#c9483f','#efe6d6','#e2c25c'],['#2b2a28','#6f93b8','#8a5a3a']].forEach(([b,f,h],i)=>popBox(g,-1.15+i*.38,Y[0],zc+.08,b,f,h));popFig(g,.0,Y[0],zc,1.1,'#7f9a4a','#3a2c25',-.2);popFig(g,.32,Y[0],zc,1,c.color,'#1c1a19',.15);
+  smiski(g,.62,Y[0],zc,1.1,-.3);
+  /* second board: Smiskis glowing in a row */
+  [-.95,-.72,-.49,-.26,-.03,.2].forEach((x,i)=>smiski(g,x,Y[1],zc-.03+(i%2)*.06,1,(i-2.5)*.25));smiski(g,1.05,Y[1],zc,1.25,.4);
+  /* third board: Hironos either side of the rod bay */
+  [['#8a9bb0',-1.2],['#c9a882',-.9],['#6f7a68',-.6],['#b0565a',-.3]].forEach(([col,x],i)=>hirono(g,x,Y[2],zc,1.05,col,(i-1.5)*.15));hirono(g,1.0,Y[2],zc,1.05,'#4f5a66',-.2);duck(g,1.3,Y[2],zc,.8,-.4);
+  /* fourth board: Dimoos */
+  [['#f2d2dc',-.25],['#cfe0f2',.07],['#f6e3b4',.39],['#d8cdee',.71],['#f2d2dc',1.03]].forEach(([col,x],i)=>dimoo(g,x,Y[3],zc,1.05,col,(i-2)*.12));
+  /* rubber ducks across the top board and a big one on the floor */
+  [-1.2,-.88,-.55,-.2,.15,.5,.85,1.2].forEach((x,i)=>duck(g,x,Y[4],zc+((i*7)%3-1)*.05,.75+((i*5)%4)*.12,(i%3-1)*.4));duck(g,.85,0,.95,2.4,-.5);
   return[2,5.2]},
 });
 function artDecor(g,c,hw,hd){rug(g,.6,.2,5.6,5.6,2);
