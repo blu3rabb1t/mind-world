@@ -13,9 +13,9 @@ Everything lives in the `MIND` object near the top of the script in `index.html`
 - Each compartment has an `id`, `name`, neon `color`, `blurb` and a list of `widgets`.
 - Each widget becomes a clickable object in its room. `type` picks how the details render; `prop` picks the 3D object.
 
-Widget types: `stats`, `list`, `progress`, `timeline`, `tags`, `quote`, `now` (now playing), `note`, `places` (globe pins), `calendar`, `resume`.
+Widget types: `stats`, `list`, `progress`, `timeline`, `tags`, `quote`, `now` (now playing), `note`, `places` (globe pins), `calendar`, `resume` (pops out from the living-room workstation), `projects` (the mini-projects list that pops out from the sofas).
 
-Props: `desk`, `board`, `shelf`, `frame`, `records`, `guitar`, `drums`, `piano`, `poster`, `speaker`, `covers`, `locker`, `pennant`, `volleyball`, `scoreboard`, `teamwall`, `hoop`, `climbwall`, `globe`, `worldmap`, `suitcase`, `tv`, `neon`, `calendar`, `workstation`.
+Props: `desk`, `board`, `shelf`, `frame`, `records`, `guitar`, `drums`, `piano`, `poster`, `speaker`, `covers`, `locker`, `pennant`, `volleyball`, `scoreboard`, `teamwall`, `hoop`, `climbwall`, `globe`, `worldmap`, `suitcase`, `tv`, `neon`, `calendar`, `workstation`, `lounge` (an invisible click area over the living-room sofas).
 
 ## Look and feel
 

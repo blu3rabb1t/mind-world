@@ -481,6 +481,26 @@ span.wl-ck{cursor:default}.wl-ck svg{width:16px;height:16px;opacity:0;transform:
 .kp-card:hover{background:rgba(255,240,225,.08)}.kp-card:active{transform:scale(.98)}
 .kp-card strong{font:400 22px/1.1 var(--display)}.kp-card span{font-size:12.5px;color:#b5aca1}.kp-card em{font:400 11.5px var(--mono);font-style:normal;color:var(--muted)}
 .kp-card.on{box-shadow:inset 0 0 0 1.5px var(--c)}
+/* resume pop-out (living room workstation) */
+.rz-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.rz-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,240,225,.05);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s}.rz-links a:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
+.rz-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.rz h3{font:400 24px/1.1 var(--display);margin:0 0 12px}.rz section+section{margin-top:26px}
+.rz-job{padding:16px 0;border-top:1px solid var(--hair);animation:fadeUp .4s var(--out) both;animation-delay:calc(min(var(--i),8)*40ms)}.rz-job:first-of-type{border-top:0;padding-top:0}
+.rz-job header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.rz-job strong{font:400 19px/1.2 var(--display)}.rz-job time{flex:none;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.rz-org{margin:3px 0 0;color:var(--c);font-weight:600;font-size:14px}.rz-proj{margin:2px 0 0;font-size:13px;color:var(--muted);font-style:italic}
+.rz-job ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:#d9d1c7}.rz-job li::marker{color:var(--c)}
+.rz-side>section{padding:16px;border-radius:14px;background:rgba(255,240,225,.04)}.rz-side>section+section{margin-top:12px}.rz-side h3{font-size:20px;margin-bottom:8px}
+.rz-side p{margin:0;font-size:14px;line-height:1.45}.rz-side small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.rz-side h4{font:600 12px var(--ui);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.rz-tags{display:flex;flex-wrap:wrap;gap:6px}.rz-tags span{padding:3px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);font-size:12.5px}
+.rz-side ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.5;display:grid;gap:4px}.rz-side li::marker{color:var(--c)}
+/* mini projects pop-out (sofa) */
+.pj-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pj-card{cursor:pointer;min-height:168px}.pj-card span{font-size:13px;line-height:1.45;color:#cfc6bb}
+.pj-tech{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}.pj-tech i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(255,240,225,.06);color:var(--muted)}
+.pj-go{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--c)}
+@media(max-width:760px){.rz-grid{grid-template-columns:1fr;gap:22px}.rz-job header{flex-direction:column;gap:2px}}
+@media (prefers-reduced-motion:reduce){.rz-job{animation:none}}
 .kp-back{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 8px;margin:0 0 16px;border:0;border-radius:999px;background:rgba(255,240,225,.06);color:#cfc6bb;font:500 13px var(--ui);transition:background .2s,transform .16s var(--out)}.kp-back:hover{background:rgba(255,240,225,.1);color:var(--ink)}.kp-back:active{transform:scale(.97)}.kp-back svg{width:15px;height:15px}
 .kp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0;align-items:center}.kp-tags h4{font:600 12px var(--ui);color:var(--muted);margin:0 6px 0 0}.kp-tags span{padding:6px 12px;border-radius:999px;background:rgba(255,240,225,.05);font-size:13px;color:#cfc6bb}
 .kp-link{border:0;background:none;color:var(--c);font:500 13px var(--ui);padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -906,9 +926,41 @@ const MIND={
  home:{id:'living',name:'Living room',color:'#d9b38c',blurb:'The hub. Every door leads to a part of me.',widgets:[
   {type:'note',title:'Welcome in',prop:'tv',text:'Hi, I’m Shonn. This is my personal diorama: every room holds one part of me. Pick a room from the bar below, look around, and click anything with a glowing dot.'},
   {type:'todo',title:'On my mind',prop:'neon',items:['Study for finals week','Make a new playlist','Get to pickup games','Finish building this site']},
-  {type:'resume',title:'My resume',prop:'workstation',name:'Shonn',role:'Student and builder',summary:'A short summary about you goes here: what you study, what you build, and what you are looking for next.',
-   experience:[['Role title','Company or team','2025 – now'],['Role title','Company or team','2024']],education:[['Your school, your major','Expected 2027']],skills:['Skill one','Skill two','Skill three','Skill four','Skill five']},
-  {type:'calendar',title:'Calendar',prop:'calendar',events:[[5,'Study group'],[12,'Calculus final'],[18,'Design showcase'],[21,'Volleyball tournament'],[27,'Trip planning']]}]},
+  {type:'resume',title:'My resume',prop:'workstation',name:'Shonn Huang',role:'Computer science at UT Austin · class of 2028',
+   links:[['LinkedIn','https://www.linkedin.com/in/shonn-huang'],['GitHub','https://github.com/blu3rabb1t']],
+   education:{school:'University of Texas at Austin',degree:'B.S. Computer Science',when:'May 2028',honors:['National Merit Finalist','Eagle Scout','Scholastic Gold Key','Hogg Internship Program Scholarship'],coursework:['Distributed Systems','Machine Learning','Algorithms','Computer Architecture','Operating Systems']},
+   skills:[['Languages',['Java','Python','JavaScript (ES6+)','HTML5','CSS3','SQL','C','Assembly']],['Frameworks & tools',['React','REST APIs','Pandas','Git','GitHub','Linux','VS Code','Docker','Framer']],['Cloud',['Google Cloud Platform','BigQuery','Azure','Serverless','Event-driven systems']],['AI / ML',['LLM integration','OCR pipelines','Prompt engineering','Model evaluation','Anomaly detection']]],
+   experience:[
+    {role:'Forward Deployed Engineer / SWE',org:'McLane Company',when:'May – Jul 2026',project:'CADA, an automated vendor pricing audit pipeline',points:[
+     'Architected an event-driven, serverless pipeline on GCP (GCS → Pub/Sub → Cloud Run) that ingests vendor pricing PDFs at upload, with idempotency guards and distributed audit logging to stop duplicate processing and retrigger loops in production.',
+     'Designed a normalized BigQuery warehouse with nested STRUCT schemas keyed by GTIN/UIN, the single source of truth for pricing analytics and executive dashboards.',
+     'Built an LLM-powered bracket correction recommender grounded in real audit write-ups, with deterministic validation against pricing rules and past audits.',
+     'Built a hybrid extraction service pairing Google Document AI OCR with LLM interpretation, routing oversized files to batch processing and classifying documents to filter irrelevant inputs.',
+     'Implemented a rule-based anomaly detection engine that flagged $38K in pricing and bracket misalignments across 4 vendor formats in the pilot, cutting per-document audit time from weeks to minutes.']},
+    {role:'Web Development Intern',org:'University of Houston · Early Childhood Research Development Program',when:'May – Aug 2025',points:[
+     'Designed, built and deployed a production web app (uhece.com) with WordPress, HTML, CSS and JavaScript, improving accessibility, usability and mobile responsiveness.',
+     'Applied UI/UX principles, responsive design and cross-browser best practices for a site used by real stakeholders.']},
+    {role:'AI Model Trainer',org:'Outlier AI · Remote',when:'Jan – May 2025',points:[
+     'Wrote and ran test cases in Java and Python to validate AI system correctness and reliability.',
+     'Did debugging, edge-case analysis and failure-mode testing, and documented defects with actionable feedback.']}],
+   projects:[{name:'Personal Diorama, an interactive 3D portfolio',role:'Solo engineer',when:'Dec 2026 – now',points:[
+     'Built this explorable 3D portfolio in Three.js/WebGL; batched meshes and prewarmed shaders to cut draw calls.',
+     'Integrated Spotify (OAuth 2.0), Google Calendar and Maps APIs with secrets kept server-side; deployed on Cloudflare via Git-based CI/CD, with scheduled GitHub Actions refreshing data.',
+     'Orchestrated agentic AI workflows in Claude Code with custom agent skills (design, accessibility, motion review) and a pipeline that researches content and writes source-cited JSON.']}],
+   extra:[['Community','Led the Light and Salt Fundraiser in Houston, raising $5,000+ to fund and teach a computer class for students with disabilities.'],['Design','Adobe Photoshop and Lightroom'],['Languages','Chinese'],['Interests','Sports, art, photography, music']]},
+  {type:'calendar',title:'Calendar',prop:'calendar',events:[[5,'Study group'],[12,'Calculus final'],[18,'Design showcase'],[21,'Volleyball tournament'],[27,'Trip planning']]},
+  {type:'projects',title:'Mini projects',prop:'lounge',items:[
+   {name:'Recipe generator',room:'kitchen',open:'recipes',what:'Type a dish or what is in the fridge. Gemini searches Google and writes one clear recipe, with links to the pages it used.',tech:['Gemini API','Cloudflare Worker','GitHub Actions']},
+   {name:'Food spot locator',room:'kitchen',open:'spots',what:'Search for food near anywhere and get up to 8 places with ratings, price and a Google Maps link.',tech:['Google Places API','Cloudflare Worker']},
+   {name:'Beli top 3',room:'kitchen',open:'beli',what:'My highest-rated restaurants, drinks and desserts, each one a tap away on Google Maps.',tech:['Google Maps links']},
+   {name:'Spotify connection',room:'spotify',open:'now',what:'My top artists, top tracks, saved albums and playlists, refreshed daily, with a player right in the page.',tech:['Spotify Web API','OAuth 2.0','GitHub Actions']},
+   {name:'Google Calendar sync',room:'living',open:'calendar',what:'A month view filled from up to four of my calendars. Only event names and times are published, never places or guests.',tech:['iCal feeds','GitHub Actions']},
+   {name:'Travel atlas planner',room:'travel',open:'places',what:'A spinning globe and world map with places I have been, my bucket list and my trips.',tech:['Three.js','Canvas 2D']},
+   {name:'Photo displays',room:'art',open:'photography',what:'Albums for travel, photography, art and team photos. Photos are shrunk and stripped of location on my device, and I pick which ones hang on the walls.',tech:['WebP','Cloudflare Worker','GitHub Actions']},
+   {name:'Volleyball stats',room:'volleyball',open:'vstats',what:'A scoreboard for intramural wins, shirts collected and slunks that only I can update.',tech:['Cloudflare Worker']},
+   {name:'Closet wishlist',room:'bedroom',open:'wishlist',what:'Clothes I want, with shop links, that I tick off as I buy them.',tech:['Cloudflare Worker']},
+   {name:'Collection counter',room:'bedroom',open:'collect',what:'Counts of my Smiskis, Hironos, Dimoos, Pop figures and rubber ducks.',tech:['Cloudflare Worker']},
+   {name:'On my mind',room:'living',open:'todo',what:'A little to-do list on the neon sign, saved in the browser.',tech:['localStorage']}]}]},
  compartments:[
  {id:'school',name:'School',color:'#5cc8d4',side:'N',at:-6,w:12,depth:14,blurb:'What I am learning, how it is going, and what is next.',widgets:[
   {type:'stats',title:'At a glance',prop:'frame',items:[['Year','Junior'],['Focus','Comp sci'],['Clubs','2']]},
@@ -2177,7 +2229,9 @@ const P={
  calendar(g,c){add(g,new T.BoxGeometry(2.6,2.8,.08),cream,0,3.3,.04);add(g,new T.BoxGeometry(2.6,.5,.1),lit(c.color),0,4.5,.06);
   for(let r=0;r<5;r++)for(let k=0;k<7;k++){const on=[5,12,18,21,27].includes(r*7+k);add(g,new T.BoxGeometry(.28,.3,.03),on?lit('#ee9ba5'):m('#d9d0ea'),-1.05+k*.35,3.95-r*.4,.1)}
   add(g,new T.CylinderGeometry(.4,.4,1.1,16),wood2,0,.55,.6);mini(g,0,1.1,.6,1,'agl');return[3.3,4.6]},
- workstation(g,c){g.add(SETUPS.buildGamingDesk());return[2.8,7.5]}
+ workstation(g,c){g.add(SETUPS.buildGamingDesk());return[2.8,7.5]},
+ /* the lounge is built as decor; this is an invisible ring over its sofas so the whole sofa area can be clicked */
+ lounge(g,c){const hm=new T.MeshBasicMaterial({visible:false});for(const[a0,a1]of[[-72,30],[72,120]])for(let a=a0;a<a1;a+=12){const r=(a+6)*Math.PI/180,b=add(g,new T.BoxGeometry(1.5,1.3,2.2),hm,Math.sin(r)*4.1,.65,Math.cos(r)*4.1);b.rotation.y=r;b.castShadow=b.receiveShadow=false;b.userData.hit=true}return[1,8]}
 };
 
 /* ===== Build the house ===== */
@@ -2508,7 +2562,7 @@ Object.assign(P,{
   add(g,RB(.8,.5,.5),m('#2b2a28',{map:TX.fabric}),.9,.25,.6).rotation.y=-.3;add(g,new T.CylinderGeometry(.12,.12,.2,16),m('#1f1e1d'),.6,.6,.45).rotation.z=Math.PI/2;return[2.4,4.2]}});
 
 const defaultSlots=(w,d)=>{const sx=w/2-.25;return[{x:-sx,z:-d/4+.3,r:Math.PI/2},{x:sx,z:-d/4+.3,r:-Math.PI/2},{x:-sx,z:d/4,r:Math.PI/2},{x:sx,z:d/4,r:-Math.PI/2},{x:0,z:-d/2+1,r:0}]};
-const HOME_SLOTS=[{x:0,z:-11.75,r:0},{x:10,z:-11.75,r:0},{x:-11.75,z:0,r:Math.PI/2},{x:-10,z:-11.75,r:0}];/* TV, on my mind, desk, calendar: all on walls between doorways */
+const HOME_SLOTS=[{x:0,z:-11.75,r:0},{x:10,z:-11.75,r:0},{x:-11.75,z:0,r:Math.PI/2},{x:-10,z:-11.75,r:0},{x:.3,z:-1.2,r:0}];/* TV, on my mind, desk, calendar on walls between doorways; mini projects on the sofa ring */
 function placeProps(g,c,slots){c.widgets.forEach((w,i)=>{const s=slots[i%slots.length],pg=new T.Group();
  const [fy,d,ch]=(P[w.prop]||P.frame)(pg,c,w);const bb=new T.Box3().setFromObject(pg);pg.position.set(s.x,0,s.z);pg.rotation.y=s.r;g.add(pg);
  pg.userData=Object.assign(pg.userData,{c,wi:i,label:w.title||'',fy,d,ch:ch||1.6,front:bb.max.z});solid.push(pg);picks.push(pg);
@@ -2794,11 +2848,7 @@ const W={
  places:(w,sel)=>`${sel!=null&&w.places[sel]?`<div class="sel"><b>${esc(w.places[sel].name)}</b><p>${esc(w.places[sel].note)}</p></div>`:'<p class="mh">Drag the globe to spin it, then click a pin.</p>'}<div class="more">${w.places.map((p,i)=>`<button data-pl="${i}" class="${i===sel?'on':''}">${esc(p.name)}</button>`).join('')}</div>`,
  calendar:w=>{const d=new Date(),y=d.getFullYear(),mo=d.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),ev=new Map(w.events.map(([a,b])=>[+a,b])),mon=d.toLocaleString(undefined,{month:'short'});
   let cells='';for(let i=0;i<first;i++)cells+='<i></i>';for(let k=1;k<=n;k++)cells+=`<i class="${ev.has(k)?'ev':''}${k===d.getDate()?' td':''}">${k}</i>`;
-  return `<div class="calh">${esc(d.toLocaleString(undefined,{month:'long',year:'numeric'}))}</div><div class="cal">${['S','M','T','W','T','F','S'].map(s=>`<b>${s}</b>`).join('')}${cells}</div><ol class="tl">${w.events.map(([a,b])=>`<li><time>${esc(mon)} ${+a}</time><span>${esc(b)}</span></li>`).join('')}</ol>`},
- resume:w=>`<div class="rs"><h3>${esc(w.name)}</h3><p class="role">${esc(w.role)}</p><p>${esc(w.summary)}</p>
-  <h4>Experience</h4><ul class="list">${w.experience.map(([a,b,c])=>`<li><span><b>${esc(a)}</b><br><small>${esc(b)}</small></span><em>${esc(c)}</em></li>`).join('')}</ul>
-  <h4>Education</h4><ul class="list">${w.education.map(([a,b])=>`<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join('')}</ul>
-  <h4>Skills</h4><div class="tags">${w.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>`};
+  return `<div class="calh">${esc(d.toLocaleString(undefined,{month:'long',year:'numeric'}))}</div><div class="cal">${['S','M','T','W','T','F','S'].map(s=>`<b>${s}</b>`).join('')}${cells}</div><ol class="tl">${w.events.map(([a,b])=>`<li><time>${esc(mon)} ${+a}</time><span>${esc(b)}</span></li>`).join('')}</ol>`}};
 function openAtlas(o,c,w,pi){const pl=c.widgets.find(x=>x.type==='places'),bl=c.widgets.find(x=>x.prop==='worldmap'),q=new T.Vector3().setFromMatrixPosition(o.matrixWorld);q.y+=1.6;q.project(camera);
  prompt.classList.add('hide');tip.classList.add('hide');if(item)closeItem();
  Atlas.open({x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight,color:c.color,tab:w.prop==='worldmap'?'wish':w.prop==='suitcase'?'trips':'visited',place:pi!=null&&pl&&pl.places[pi]?pl.places[pi].name:null,seed:{places:pl?pl.places:[],wish:bl?bl.items:[]},onClose:()=>host.focus()})}
@@ -2981,6 +3031,22 @@ function sListHTML(key,o){const edit=sEdit(),L=shelf[key].slice().sort((a,b)=>a.
  return h}
 KV.wishlist={pop:true,title:'Closet <em>wishlist</em>',sub:'Clothes I want to buy',body:()=>sBar('Edit list')+sListHTML('wish',{left:'to buy',got:'bought',mark:'mark bought',undo:'mark not bought',link:'Shop',ph:'Item, like a cream knit cardigan',what:'Clothing item',empty:'Nothing on the list right now.'})+sFoot()};
 KV.collect={pop:true,title:'My <em>collection</em>',sub:'Smiskis, Hironos, Dimoos, Pop figures and rubber ducks',body:w=>sBar('Update counts')+sCounters(w.items,'counts',9999)+sFoot()};
+
+/* resume: opens from the living room workstation */
+{const R=MIND.home.widgets.find(x=>x.type==='resume'),ul=L=>`<ul>${L.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`,tg=L=>`<div class="rz-tags">${L.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`,
+ job=(j,i)=>`<article class="rz-job" style="--i:${i}"><header><strong>${esc(j.role||j.name)}</strong><time>${esc(j.when)}</time></header><p class="rz-org">${esc(j.org||j.role)}</p>${j.project?`<p class="rz-proj">${esc(j.project)}</p>`:''}${ul(j.points)}</article>`;
+ KV.resume={pop:true,title:R?esc(R.name).replace(/ (\S+)$/,' <em>$1</em>'):'My <em>resume</em>',sub:R?R.role:'',body:w=>{const e=w.education;
+  return`<div class="rz">${w.links&&w.links.length?`<nav class="rz-links" aria-label="Links">${w.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join('')}</nav>`:''}<div class="rz-grid"><div class="rz-main">
+   <section><h3>Experience</h3>${w.experience.map(job).join('')}</section>
+   ${w.projects&&w.projects.length?`<section><h3>Projects</h3>${w.projects.map((p,i)=>job(p,i+w.experience.length)).join('')}</section>`:''}</div>
+   <aside class="rz-side"><section><h3>Education</h3><p>${esc(e.school)}</p><small>${esc(e.degree)} · ${esc(e.when)}</small><h4>Honors</h4>${ul(e.honors)}<h4>Coursework</h4>${tg(e.coursework)}</section>
+   <section><h3>Skills</h3>${w.skills.map(([k,L])=>`<h4>${esc(k)}</h4>${tg(L)}`).join('')}</section>
+   ${w.extra&&w.extra.length?`<section><h3>Also</h3>${w.extra.map(([k,t])=>`<h4>${esc(k)}</h4><p>${esc(t)}</p>`).join('')}</section>`:''}</aside></div></div>`}}}
+/* mini projects: opens from the living room sofas; each card jumps to the room and opens the thing */
+const roomOf=id=>id==='living'?home:comps.find(c=>c.id===id);
+KV.projects={pop:true,title:'Mini <em>projects</em>',sub:'Small things I built into this house. Tap one to go there.',body:w=>`<div class="kp-cards pj-cards">${w.items.map((p,i)=>{const r=roomOf(p.room);return`<button class="kp-card pj-card" data-pgo="${i}" style="--i:${i}"><strong>${esc(p.name)}</strong><span>${esc(p.what)}</span><div class="pj-tech">${p.tech.map(t=>`<i>${esc(t)}</i>`).join('')}</div><em class="pj-go">${r?`${esc(r===home?'Living room':r.name)} →`:''}</em></button>`}).join('')}</div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pgo]');if(!b||!KPop.isOpen)return;const w=MIND.home.widgets.find(x=>x.type==='projects'),p=w&&w.items[+b.dataset.pgo];if(!p)return;const r=roomOf(p.room);if(!r)return;
+ KPop.close();const go=()=>{const o=picks.find(q=>q.userData.c===r&&r.widgets[q.userData.wi].type===p.open);if(o)openItem(o)};if(view===r)go();else{enter(r);setTimeout(go,750)}});
 document.addEventListener('click',e=>{if(!KPop.isOpen||!sEdit())return;let b=e.target.closest('[data-sc]');
  if(b){const g=b.dataset.sc,k=b.dataset.k,d=+b.dataset.d,max=+b.dataset.max;if(!(g==='counts'?SC:[]).includes(k))return;shelf[g][k]=Math.max(0,Math.min(max,shelf[g][k]+d));sSave();
   const card=b.closest('.vs-card'),n=card.querySelector('.vs-n'),lo=card.querySelector('[data-d="-1"]'),hi=card.querySelector('[data-d="1"]');n.textContent=shelf[g][k];lo.disabled=shelf[g][k]<=0;hi.disabled=shelf[g][k]>=max;
