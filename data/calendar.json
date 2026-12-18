@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:58:18.503Z",
+ "updated": "2026-12-18T00:27:19.181Z",
  "mode": "titles",
  "tz": "America/Chicago",
  "calendars": [
@@ -20,13 +20,5 @@
    "name": "IMs"
   }
  ],
- "events": [
-  {
-   "start": "2026-12-10T15:30",
-   "end": "2026-12-10T17:30",
-   "allDay": false,
-   "cal": 2,
-   "title": "CS 343 AI FINAL"
-  }
- ]
+ "events": []
 }
