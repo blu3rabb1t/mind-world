@@ -2,7 +2,7 @@ name: Deploy kitchen search helper
 
 # Puts the private kitchen search helper on Cloudflare Workers (free plan) and tells the site where it is.
 # Needs these repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, KITCHEN_PASSPHRASE,
-# and GEMINI_API_KEY and/or GOOGLE_MAPS_API_KEY. Run it again after changing any of them.
+# and GEMINI_API_KEY and/or GOOGLE_MAPS_API_KEY. Optional: JOBS_SYNC_TOKEN lets scripts update the private job tracker. Run it again after changing any of them.
 on:
   workflow_dispatch:
 
@@ -48,9 +48,10 @@ jobs:
           KITCHEN_PASSPHRASE: ${{ secrets.KITCHEN_PASSPHRASE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          JOBS_SYNC_TOKEN: ${{ secrets.JOBS_SYNC_TOKEN }}
         run: |
           f="$RUNNER_TEMP/secrets.json"
-          node -e 'const k=["KITCHEN_PASSPHRASE","GEMINI_API_KEY","GOOGLE_MAPS_API_KEY"];const o={};for(const n of k)if(process.env[n])o[n]=process.env[n];require("fs").writeFileSync(process.argv[1],JSON.stringify(o))' "$f"
+          node -e 'const k=["KITCHEN_PASSPHRASE","GEMINI_API_KEY","GOOGLE_MAPS_API_KEY","JOBS_SYNC_TOKEN"];const o={};for(const n of k)if(process.env[n])o[n]=process.env[n];require("fs").writeFileSync(process.argv[1],JSON.stringify(o))' "$f"
           npx --yes wrangler@4 secret bulk "$f"
           rm -f "$f"
       - name: Tell the site where the helper is
