@@ -13,7 +13,7 @@ Everything lives in the `MIND` object near the top of the script in `index.html`
 - Each compartment has an `id`, `name`, neon `color`, `blurb` and a list of `widgets`.
 - Each widget becomes a clickable object in its room. `type` picks how the details render; `prop` picks the 3D object.
 
-Widget types: `stats`, `list`, `progress`, `timeline`, `tags`, `quote`, `now` (now playing), `note`, `places` (globe pins), `calendar`, `resume` (pops out from the living-room workstation), `projects` (the mini-projects list that pops out from the sofas).
+Widget types: `stats`, `list`, `progress`, `timeline`, `tags`, `quote`, `now` (now playing), `note`, `places` (globe pins), `calendar`, `resume` (pops out from the living-room workstation, with a private **Job search** tab), `projects` (the mini-projects list that pops out from the sofas).
 
 Props: `desk`, `board`, `shelf`, `frame`, `records`, `guitar`, `drums`, `piano`, `poster`, `speaker`, `covers`, `locker`, `pennant`, `volleyball`, `scoreboard`, `teamwall`, `hoop`, `climbwall`, `globe`, `worldmap`, `suitcase`, `tv`, `neon`, `calendar`, `workstation`, `lounge` (an invisible click area over the living-room sofas).
 
@@ -127,3 +127,13 @@ The Bedroom has two trackers, unlocked with the same passphrase as the kitchen s
 - **Closet wishlist**, the closet: clothes you want to buy, each with an optional price and shop link. Check items off when you buy them, or remove them.
 
 Everything is kept by the helper so visitors see it too (they can't change it). Without the helper it is saved in your browser only. After pulling this change, run **Actions > Deploy kitchen search helper** once so the helper learns to keep them.
+
+## Job search (workstation tab)
+
+The resume on the living-room workstation has a second tab, **Job search**, that only opens after you unlock it with your kitchen passphrase. Nothing in it is published: the tracker, your phone and email live in that browser's local storage.
+
+- **Recruiter scan:** one click ranks the 20 internships, co-ops and research roles the master CV fits best, with the ATS keywords each one screens for (filled chips are already on the CV, outlined ones are gaps) and LinkedIn/Indeed searches for each title.
+- **Master CV:** an ATS-safe, single-column rewrite of the resume. Paste a job description and **Tailor instantly** reorders skills and bullets around the job's keywords, adds them to the summary, and shows the match score and missing keywords. Copy it, download it for Word, or print to PDF.
+- **Tracker:** import the job spreadsheet (CSV), update each job's progress, keep notes, tailor the CV to any saved job, and export back to CSV.
+
+To change the CV or the title library, edit `CV` and `JT` in `index.html`.
