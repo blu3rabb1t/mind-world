@@ -15,6 +15,8 @@
 //   POST /shelf {shelf}           replace the bedroom trackers
 //   GET  /atlas                   public: the travel atlas (places visited, wishlist, trips)
 //   POST /atlas {atlas}           replace the travel atlas
+//   POST /jobs {jobs?}            private job tracker: returns it; with jobs, replaces it
+//   POST /jobs-sync {jobs}        merge rows into the job tracker. Uses JOBS_SYNC_TOKEN (not the passphrase), for scripted updates
 // Passphrase goes in the Authorization header as "Bearer <passphrase>".
 import { DurableObject } from 'cloudflare:workers';
 import { findRecipe, findSpots, addRecipe, addSpots, str } from '../scripts/kitchen-core.mjs';
@@ -26,6 +28,27 @@ const SHELF_COUNTS = ['smiski', 'hirono', 'dimoo', 'pop', 'duck'];
 const shNum = (v, max) => { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(max, v)) : 0; };
 const shMoney = (v, max) => v == null || v === '' || !Number.isFinite(+v) ? null : Math.max(0, Math.min(max, Math.round(+v * 100) / 100));
 const shUrl = u => typeof u === 'string' && u.trim().length <= 500 && /^https:\/\/[^\s"'<>]+$/i.test(u.trim()) ? u.trim() : '';
+// Job tracker: private (never served by GET). Rows keyed by link, or company + role.
+const JOB_KEYS = ['co', 'role', 'type', 'loc', 'pay', 'posted', 'applied', 'status', 'src', 'url', 'match', 'kw', 'desc', 'notes'];
+const JOB_ST = ['Saved', 'Applied', 'Assessment', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
+const jobKey = j => (j.url || '').split('?')[0].replace(/\/+$/, '') || (j.co + '|' + j.role).toLowerCase();
+const cleanJob = j => { const o = { id: typeof j.id === 'string' && /^[a-z0-9]{4,20}$/.test(j.id) ? j.id : Math.random().toString(36).slice(2, 10) };
+  for (const k of JOB_KEYS) o[k] = (typeof j[k] === 'string' || typeof j[k] === 'number' ? String(j[k]) : '').trim().slice(0, k === 'desc' ? 6000 : 400);
+  o.url = shUrl(o.url); if (!JOB_ST.includes(o.status)) o.status = o.applied ? 'Applied' : 'Saved'; return o; };
+const cleanJobs = L => (Array.isArray(L) ? L : []).filter(j => j && typeof j === 'object').map(cleanJob).filter(j => j.co && j.role).slice(0, 1000);
+// A synced row never moves a job backwards (Interview stays Interview) and never wipes notes typed on the site.
+function mergeJobs(have, rows) {
+  const out = have.slice(), at = new Map(out.map((j, i) => [jobKey(j), i])); let added = 0, updated = 0;
+  for (const r of cleanJobs(rows)) {
+    const i = at.get(jobKey(r));
+    if (i == null) { if (out.length < 1000) { at.set(jobKey(r), out.length); out.push(r); added++ } continue; }
+    const o = { ...out[i] };
+    for (const k of JOB_KEYS) if (r[k] && k !== 'status' && !(k === 'notes' && o.notes)) o[k] = r[k];
+    if (JOB_ST.indexOf(r.status) > JOB_ST.indexOf(o.status)) o.status = r.status;
+    out[i] = o; updated++;
+  }
+  return { jobs: out, added, updated };
+}
 const shList = L => (Array.isArray(L) ? L : []).filter(i => i && typeof i.n === 'string' && i.n.trim()).slice(0, 100).map(i => ({
   id: typeof i.id === 'string' && /^[a-z0-9]{4,20}$/.test(i.id) ? i.id : Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
   n: i.n.trim().slice(0, 80), p: shMoney(i.p, 1e6), u: shUrl(i.u), d: !!i.d }));
@@ -52,8 +75,17 @@ export class KitchenStore extends DurableObject {
     const failKey = 'fail:' + today(), fails = (await st.get(failKey)) || 0;
     if (fails >= 20) return json({ error: 'Too many wrong passphrases today. Try again tomorrow.' }, 429);
     const given = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-    const enc = new TextEncoder(), a = enc.encode(given), b = enc.encode(env.KITCHEN_PASSPHRASE || '');
-    const ok = !!env.KITCHEN_PASSPHRASE && a.byteLength === b.byteLength && crypto.subtle.timingSafeEqual(a, b);
+    const same = (x, y) => { const enc = new TextEncoder(), a = enc.encode(x), b = enc.encode(y || ''); return !!y && a.byteLength === b.byteLength && crypto.subtle.timingSafeEqual(a, b); };
+    if (url.pathname === '/jobs-sync') {
+      if (!same(given, env.JOBS_SYNC_TOKEN)) { await st.put(failKey, fails + 1); return json({ error: 'Wrong sync token.' }, 401); }
+      const body = await req.json().catch(() => ({}));
+      if (!Array.isArray(body.jobs)) return json({ error: 'Nothing to sync.' }, 400);
+      const m = mergeJobs((await st.get('jobs')) || [], body.jobs);
+      if (JSON.stringify(m.jobs).length > 1_800_000) return json({ error: 'The tracker is too large to save.' }, 413);
+      await st.put('jobs', m.jobs); await st.put('jobs-updated', new Date().toISOString());
+      return json({ added: m.added, updated: m.updated, total: m.jobs.length });
+    }
+    const ok = same(given, env.KITCHEN_PASSPHRASE);
     if (!ok) { await st.put(failKey, fails + 1); return json({ error: "That passphrase didn't work." }, 401); }
     if (url.pathname === '/check') return json({ ok: true });
 
@@ -98,6 +130,14 @@ export class KitchenStore extends DurableObject {
       const n = v => { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(9999, v)) : 0; };
       const stats = { wins: n(s.wins), shirts: n(s.shirts), slunks: n(s.slunks), updated: new Date().toISOString() };
       await st.put('volley', stats); return json({ stats });
+    }
+    if (url.pathname === '/jobs') {
+      if (Array.isArray(body.jobs)) {
+        const jobs = cleanJobs(body.jobs);
+        if (JSON.stringify(jobs).length > 1_800_000) return json({ error: 'The tracker is too large to save.' }, 413);
+        await st.put('jobs', jobs); await st.put('jobs-updated', new Date().toISOString());
+      }
+      return json({ jobs: (await st.get('jobs')) || [], updated: (await st.get('jobs-updated')) || '' });
     }
     if (url.pathname === '/atlas') {
       const a = body.atlas;
@@ -149,7 +189,8 @@ export default {
     const path = new URL(req.url).pathname;
     let res;
     if (req.method === 'GET' && (path === '/kitchen' || path === '/photos' || path === '/atlas' || path === '/volley' || path === '/shelf' || path.startsWith('/photo/'))) res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
-    else if (req.method === 'POST' && ['/check', '/search', '/remove', '/photo', '/photo-remove', '/wall', '/atlas', '/volley', '/shelf'].includes(path)) {
+    else if (req.method === 'POST' && path === '/jobs-sync') res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
+    else if (req.method === 'POST' && ['/check', '/jobs', '/search', '/remove', '/photo', '/photo-remove', '/wall', '/atlas', '/volley', '/shelf'].includes(path)) {
       if (allowed.length && !allowed.includes(origin)) res = Response.json({ error: 'Not allowed from this site.' }, { status: 403 });
       else res = await env.STORE.get(env.STORE.idFromName('kitchen')).fetch(req);
     } else res = Response.json({ error: 'Not found.' }, { status: 404 });
