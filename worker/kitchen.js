@@ -16,7 +16,7 @@
 //   GET  /atlas                   public: the travel atlas (places visited, wishlist, trips)
 //   POST /atlas {atlas}           replace the travel atlas
 //   POST /jobs {jobs?}            private job tracker: returns it; with jobs, replaces it
-//   POST /jobs-sync {jobs}        merge rows into the job tracker. Uses JOBS_SYNC_TOKEN (not the passphrase), for scripted updates
+//   POST /jobs-sync {jobs}        merge rows into the job tracker and return each job's status. Uses JOBS_SYNC_TOKEN (not the passphrase), for scripted updates
 // Passphrase goes in the Authorization header as "Bearer <passphrase>".
 import { DurableObject } from 'cloudflare:workers';
 import { findRecipe, findSpots, addRecipe, addSpots, str } from '../scripts/kitchen-core.mjs';
@@ -83,7 +83,8 @@ export class KitchenStore extends DurableObject {
       const m = mergeJobs((await st.get('jobs')) || [], body.jobs);
       if (JSON.stringify(m.jobs).length > 1_800_000) return json({ error: 'The tracker is too large to save.' }, 413);
       await st.put('jobs', m.jobs); await st.put('jobs-updated', new Date().toISOString());
-      return json({ added: m.added, updated: m.updated, total: m.jobs.length });
+      // Send back where each job stands, so the script can bring marks made on the site into its spreadsheet.
+      return json({ added: m.added, updated: m.updated, total: m.jobs.length, jobs: m.jobs.map(j => ({ url: j.url, co: j.co, role: j.role, status: j.status, applied: j.applied })) });
     }
     const ok = same(given, env.KITCHEN_PASSPHRASE);
     if (!ok) { await st.put(failKey, fails + 1); return json({ error: "That passphrase didn't work." }, 401); }

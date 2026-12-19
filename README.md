@@ -134,7 +134,7 @@ The resume on the living-room workstation has a second tab, **Job search**, that
 
 - **Recruiter scan:** one click ranks the 20 internships, co-ops and research roles the master CV fits best, with the ATS keywords each one screens for (filled chips are already on the CV, outlined ones are gaps) and LinkedIn/Indeed searches for each title.
 - **Master CV:** an ATS-safe, single-column rewrite of the resume. Paste a job description and **Tailor instantly** reorders skills and bullets around the job's keywords, adds them to the summary, and shows the match score and missing keywords. Copy it, download it for Word, or print to PDF.
-- **Tracker:** update each job's progress, keep notes, tailor the CV to any saved job, and export to CSV. Once unlocked it syncs with the helper (`POST /jobs`), so it is the same on every device, and new applications appear on their own: `JOBS_SYNC_TOKEN=... node scripts/jobs-sync.mjs tracker.csv` merges rows in by link without moving a job backwards or overwriting your notes. Importing a CSV by hand still works.
+- **Tracker:** update each job's progress, keep notes, tailor the CV to any saved job, and export to CSV. Once unlocked it syncs with the helper (`POST /jobs`), so it is the same on every device, and new applications appear on their own: `JOBS_SYNC_TOKEN=... node scripts/jobs-sync.mjs tracker.csv` merges rows in by link without moving a job backwards or overwriting your notes, then writes any progress you set on the site back into the CSV. Importing a CSV by hand still works.
 
   To turn on scripted updates, add a long random `JOBS_SYNC_TOKEN` repository secret and run **Deploy kitchen search helper** again.
 
