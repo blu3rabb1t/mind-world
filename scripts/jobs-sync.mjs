@@ -19,7 +19,7 @@ function parseCSV(t) {
 }
 const [file] = process.argv.slice(2), token = process.env.JOBS_SYNC_TOKEN;
 if (!file || !token) { console.error('Usage: JOBS_SYNC_TOKEN=... node scripts/jobs-sync.mjs <tracker.csv>'); process.exit(1); }
-const raw = parseCSV(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')), [head, ...body] = raw, H = head.map(h => h.trim().toLowerCase());
+const text = readFileSync(file, 'utf8'), bom = text.startsWith('\uFEFF'), raw = parseCSV(text.replace(/^\uFEFF/, '')), [head, ...body] = raw, H = head.map(h => h.trim().toLowerCase());
 const jobs = body.map(r => Object.fromEntries(Object.entries(COLS).map(([k, n]) => [k, r[H.indexOf(n)] ?? ''])));
 const helper = JSON.parse(readFileSync(new URL('../data/kitchen-helper.json', import.meta.url), 'utf8')).url.replace(/\/+$/, '');
 const res = await fetch(helper + '/jobs-sync', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ jobs }) });
@@ -31,11 +31,15 @@ console.log(`Synced ${jobs.length} rows: ${out.added} new, ${out.updated} update
 const ST = ['Saved', 'Applied', 'Assessment', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
 const key = j => (j.url || '').split('?')[0].replace(/\/+$/, '') || (j.co + '|' + j.role).toLowerCase();
 const site = new Map((out.jobs || []).map(j => [key(j), j])), iS = H.indexOf('progress'), iA = H.indexOf('date applied'), moved = [];
+const rank = v => ST.findIndex(x => x.toLowerCase() === String(v ?? '').trim().toLowerCase());
+let dated = 0;
 body.forEach((r, n) => { const s = site.get(key(jobs[n])); if (!s || iS < 0) return;
-  if (ST.indexOf(s.status) > ST.indexOf(r[iS])) { r[iS] = s.status; moved.push(`${jobs[n].co}: ${s.status}`); }
-  if (iA >= 0 && !r[iA] && s.applied) r[iA] = s.applied; });
-if (moved.length) {
+  // Only move a known Progress forward; text the script doesn't recognise is left as the user wrote it.
+  const at = rank(r[iS]) < 0 && String(r[iS] ?? '').trim() ? null : Math.max(0, rank(r[iS]));
+  if (at != null && rank(s.status) > at) { r[iS] = s.status; moved.push(`${jobs[n].co}: ${s.status}`); }
+  if (iA >= 0 && !r[iA] && s.applied) { r[iA] = s.applied; dated++; } });
+if (moved.length || dated) {
   const cell = v => /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
-  writeFileSync(file, raw.map(r => r.map(v => cell(v ?? '')).join(',')).join('\n') + '\n');
-  console.log(`Updated from the Tracker: ${moved.join('; ')}`);
+  writeFileSync(file, (bom ? '\uFEFF' : '') + raw.map(r => r.map(v => cell(v ?? '')).join(',')).join('\n') + '\n');
+  console.log(`Updated from the Tracker: ${[...moved, dated ? `${dated} applied date(s) filled in` : ''].filter(Boolean).join('; ')}`);
 }
