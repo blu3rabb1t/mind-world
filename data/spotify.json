@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T16:47:18.447Z",
+  "updated": "2026-12-19T15:55:02.806Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -99,18 +99,18 @@
       "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     },
     {
-      "name": "后退",
-      "artist": "邹沛沛, 邢益豪",
-      "id": "1ZZYoqjO0SpsMMYhgW0LRT",
-      "url": "https://open.spotify.com/track/1ZZYoqjO0SpsMMYhgW0LRT",
-      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
-    },
-    {
       "name": "Roses (feat. ROZES)",
       "artist": "The Chainsmokers, ROZES",
       "id": "6O6M7pJLABmfBRoGZMu76Y",
       "url": "https://open.spotify.com/track/6O6M7pJLABmfBRoGZMu76Y",
       "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
+    },
+    {
+      "name": "后退",
+      "artist": "邹沛沛, 邢益豪",
+      "id": "1ZZYoqjO0SpsMMYhgW0LRT",
+      "url": "https://open.spotify.com/track/1ZZYoqjO0SpsMMYhgW0LRT",
+      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
       "name": "Careless Whisper - Remastered",
@@ -245,7 +245,7 @@
       "name": "dream",
       "id": "5oyiGOtTX3MBRalM3hMjZg",
       "url": "https://open.spotify.com/playlist/5oyiGOtTX3MBRalM3hMjZg",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
       "count": 23,
       "owner": "Shonn"
     },
@@ -269,7 +269,7 @@
       "name": "relax",
       "id": "3AGzNUY098M1CLRmngXxvA",
       "url": "https://open.spotify.com/playlist/3AGzNUY098M1CLRmngXxvA",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
       "count": 71,
       "owner": "Shonn"
     },
