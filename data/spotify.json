@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T15:55:02.806Z",
+  "updated": "2026-12-20T16:10:44.538Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -26,12 +26,6 @@
       "image": "https://i.scdn.co/image/ab676161000051748724b689605796e605b6b439"
     },
     {
-      "name": "Bruno Mars",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
-      "image": "https://i.scdn.co/image/ab67616100005174c7688aad1bf03986934d7e26"
-    },
-    {
       "name": "William Black",
       "genre": "",
       "url": "https://open.spotify.com/artist/7d5SfGXKpgS3JK8BFIq59h",
@@ -42,6 +36,12 @@
       "genre": "",
       "url": "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR",
       "image": "https://i.scdn.co/image/ab6761610000517468412f2d0177a9ebc265ff58"
+    },
+    {
+      "name": "Bruno Mars",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
+      "image": "https://i.scdn.co/image/ab67616100005174c7688aad1bf03986934d7e26"
     },
     {
       "name": "wave to earth",
@@ -99,20 +99,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     },
     {
-      "name": "Roses (feat. ROZES)",
-      "artist": "The Chainsmokers, ROZES",
-      "id": "6O6M7pJLABmfBRoGZMu76Y",
-      "url": "https://open.spotify.com/track/6O6M7pJLABmfBRoGZMu76Y",
-      "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
-    },
-    {
-      "name": "后退",
-      "artist": "邹沛沛, 邢益豪",
-      "id": "1ZZYoqjO0SpsMMYhgW0LRT",
-      "url": "https://open.spotify.com/track/1ZZYoqjO0SpsMMYhgW0LRT",
-      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
-    },
-    {
       "name": "Careless Whisper - Remastered",
       "artist": "George Michael",
       "id": "5ac3D4hNLW7NFhYFCThXgh",
@@ -120,11 +106,25 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02ad86452926a17a895062cf53"
     },
     {
+      "name": "Roses (feat. ROZES)",
+      "artist": "The Chainsmokers, ROZES",
+      "id": "6O6M7pJLABmfBRoGZMu76Y",
+      "url": "https://open.spotify.com/track/6O6M7pJLABmfBRoGZMu76Y",
+      "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
+    },
+    {
       "name": "TIPSY",
       "artist": "YIMMY",
       "id": "6FprdibT9ow6Kf4S3yeRX8",
       "url": "https://open.spotify.com/track/6FprdibT9ow6Kf4S3yeRX8",
       "image": "https://i.scdn.co/image/ab67616d00001e0212cd600b941320389e410a9a"
+    },
+    {
+      "name": "后退",
+      "artist": "邹沛沛, 邢益豪",
+      "id": "1ZZYoqjO0SpsMMYhgW0LRT",
+      "url": "https://open.spotify.com/track/1ZZYoqjO0SpsMMYhgW0LRT",
+      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
       "name": "The Fate of Ophelia",
@@ -164,18 +164,18 @@
       "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
     },
     {
-      "name": "The Chainsmokers- Japan Special Edition",
-      "artist": "The Chainsmokers",
-      "id": "3ShQFl9FladFKlonwPGZFc",
-      "url": "https://open.spotify.com/album/3ShQFl9FladFKlonwPGZFc",
-      "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
-    },
-    {
       "name": "Careless Whisper EP",
       "artist": "George Michael",
       "id": "1kpWzb7Wn81IhCagRN3InU",
       "url": "https://open.spotify.com/album/1kpWzb7Wn81IhCagRN3InU",
       "image": "https://i.scdn.co/image/ab67616d00001e02ad86452926a17a895062cf53"
+    },
+    {
+      "name": "The Chainsmokers- Japan Special Edition",
+      "artist": "The Chainsmokers",
+      "id": "3ShQFl9FladFKlonwPGZFc",
+      "url": "https://open.spotify.com/album/3ShQFl9FladFKlonwPGZFc",
+      "image": "https://i.scdn.co/image/ab67616d00001e025e8bcc7e341843c708bcf655"
     },
     {
       "name": "TIPSY",
@@ -205,7 +205,7 @@
       "name": "wave to earth - the pieces world tour 2026 setlist",
       "id": "231mhcJvlqHFs3JhJS51pO",
       "url": "https://open.spotify.com/playlist/231mhcJvlqHFs3JhJS51pO",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f862adb7f9d7c1b043ff41f6",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cf862adb7f9d7c1b043ff41f6",
       "count": 21,
       "owner": "aghi_nfs"
     },
@@ -245,7 +245,7 @@
       "name": "dream",
       "id": "5oyiGOtTX3MBRalM3hMjZg",
       "url": "https://open.spotify.com/playlist/5oyiGOtTX3MBRalM3hMjZg",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
       "count": 23,
       "owner": "Shonn"
     },
@@ -253,7 +253,7 @@
       "name": "aux 2",
       "id": "3fTgvoK1F6gDNSCJCRFhtX",
       "url": "https://open.spotify.com/playlist/3fTgvoK1F6gDNSCJCRFhtX",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
       "count": 8,
       "owner": "Shonn"
     },
@@ -269,7 +269,7 @@
       "name": "relax",
       "id": "3AGzNUY098M1CLRmngXxvA",
       "url": "https://open.spotify.com/playlist/3AGzNUY098M1CLRmngXxvA",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
       "count": 71,
       "owner": "Shonn"
     },
