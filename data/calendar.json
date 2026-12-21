@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T00:27:19.181Z",
+ "updated": "2026-12-21T22:32:26.374Z",
  "mode": "titles",
  "tz": "America/Chicago",
  "calendars": [
@@ -20,5 +20,13 @@
    "name": "IMs"
   }
  ],
- "events": []
+ "events": [
+  {
+   "start": "2026-12-23T09:30",
+   "end": "2026-12-23T10:00",
+   "allDay": false,
+   "cal": 0,
+   "title": "IT&D Intern I (Summer 2027) - Shonn Huang"
+  }
+ ]
 }
