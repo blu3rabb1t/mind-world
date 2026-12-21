@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T16:10:44.538Z",
+  "updated": "2026-12-21T20:16:02.910Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -85,13 +85,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
     },
     {
-      "name": "桐梓林的雨",
-      "artist": "邹沛沛",
-      "id": "7iNiU6Kl0B2RMbymzIaGAl",
-      "url": "https://open.spotify.com/track/7iNiU6Kl0B2RMbymzIaGAl",
-      "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
-    },
-    {
       "name": "Monster",
       "artist": "William Black, baby blue",
       "id": "4d6X5w7et41MCKgOsdQynR",
@@ -120,10 +113,10 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0212cd600b941320389e410a9a"
     },
     {
-      "name": "后退",
-      "artist": "邹沛沛, 邢益豪",
-      "id": "1ZZYoqjO0SpsMMYhgW0LRT",
-      "url": "https://open.spotify.com/track/1ZZYoqjO0SpsMMYhgW0LRT",
+      "name": "桐梓林的雨",
+      "artist": "邹沛沛",
+      "id": "7iNiU6Kl0B2RMbymzIaGAl",
+      "url": "https://open.spotify.com/track/7iNiU6Kl0B2RMbymzIaGAl",
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
@@ -132,6 +125,13 @@
       "id": "53iuhJlwXhSER5J2IYYv1W",
       "url": "https://open.spotify.com/track/53iuhJlwXhSER5J2IYYv1W",
       "image": "https://i.scdn.co/image/ab67616d00001e02d7812467811a7da6e6a44902"
+    },
+    {
+      "name": "《夢的燭衣》（《大夢歸離》影視劇情殤曲）",
+      "artist": "Zhang Bichen",
+      "id": "5YgtPHHhrgbdfx6OwwrX2b",
+      "url": "https://open.spotify.com/track/5YgtPHHhrgbdfx6OwwrX2b",
+      "image": "https://i.scdn.co/image/ab67616d00001e0242ab3244891d940077081595"
     }
   ],
   "albums": [
@@ -190,6 +190,13 @@
       "id": "4a6NzYL1YHRUgx9e3YZI6I",
       "url": "https://open.spotify.com/album/4a6NzYL1YHRUgx9e3YZI6I",
       "image": "https://i.scdn.co/image/ab67616d00001e02d7812467811a7da6e6a44902"
+    },
+    {
+      "name": "《夢的燭衣》（《大夢歸離》影視劇情殤曲）",
+      "artist": "Zhang Bichen",
+      "id": "7GPxIq8cxbbOOPCAVmiCmR",
+      "url": "https://open.spotify.com/album/7GPxIq8cxbbOOPCAVmiCmR",
+      "image": "https://i.scdn.co/image/ab67616d00001e0242ab3244891d940077081595"
     }
   ],
   "playlists": [
@@ -205,7 +212,7 @@
       "name": "wave to earth - the pieces world tour 2026 setlist",
       "id": "231mhcJvlqHFs3JhJS51pO",
       "url": "https://open.spotify.com/playlist/231mhcJvlqHFs3JhJS51pO",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cf862adb7f9d7c1b043ff41f6",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f862adb7f9d7c1b043ff41f6",
       "count": 21,
       "owner": "aghi_nfs"
     },
@@ -229,7 +236,7 @@
       "name": "vibe",
       "id": "74Tf0jcOfsRcDyg0IT4VM0",
       "url": "https://open.spotify.com/playlist/74Tf0jcOfsRcDyg0IT4VM0",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
       "count": 44,
       "owner": "Shonn"
     },
