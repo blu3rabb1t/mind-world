@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:54:55.826Z",
+  "updated": "2026-12-24T17:46:54.108Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -20,28 +20,10 @@
       "image": "https://i.scdn.co/image/ab676161000051748724b689605796e605b6b439"
     },
     {
-      "name": "William Black",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/7d5SfGXKpgS3JK8BFIq59h",
-      "image": "https://i.scdn.co/image/ab67616100005174f8ea4df82da2c0112ab6ef76"
-    },
-    {
       "name": "NIKI",
       "genre": "",
       "url": "https://open.spotify.com/artist/2kxP07DLgs4xlWz8YHlvfh",
       "image": "https://i.scdn.co/image/ab676161000051740654e511623cba4e0e9e2f0c"
-    },
-    {
-      "name": "wave to earth",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/5069JTmv5ZDyPeZaCCXiCg",
-      "image": "https://i.scdn.co/image/ab6761610000517411fa75d331351ecfc2e93faf"
-    },
-    {
-      "name": "Ariana Grande",
-      "genre": "",
-      "url": "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR",
-      "image": "https://i.scdn.co/image/ab6761610000517468412f2d0177a9ebc265ff58"
     },
     {
       "name": "Bruno Mars",
@@ -54,6 +36,24 @@
       "genre": "",
       "url": "https://open.spotify.com/artist/3HqSLMAZ3g3d5poNaI7GOU",
       "image": "https://i.scdn.co/image/ab67616100005174617ede1145fa0b7d1076129a"
+    },
+    {
+      "name": "wave to earth",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/5069JTmv5ZDyPeZaCCXiCg",
+      "image": "https://i.scdn.co/image/ab6761610000517411fa75d331351ecfc2e93faf"
+    },
+    {
+      "name": "BTS",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/3Nrfpe0tUJi4K4DXYWgMUX",
+      "image": "https://i.scdn.co/image/ab67616100005174f80ec63ea7a0ef0fba60957d"
+    },
+    {
+      "name": "William Black",
+      "genre": "",
+      "url": "https://open.spotify.com/artist/7d5SfGXKpgS3JK8BFIq59h",
+      "image": "https://i.scdn.co/image/ab67616100005174f8ea4df82da2c0112ab6ef76"
     },
     {
       "name": "The Weeknd",
@@ -78,6 +78,13 @@
       "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
     },
     {
+      "name": "The Less I Know The Better",
+      "artist": "Tame Impala",
+      "id": "6K4t31amVTZDgR3sKmwUJJ",
+      "url": "https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ",
+      "image": "https://i.scdn.co/image/ab67616d00001e029e1cfc756886ac782e363d79"
+    },
+    {
       "name": "Monster",
       "artist": "William Black, baby blue",
       "id": "4d6X5w7et41MCKgOsdQynR",
@@ -92,13 +99,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02bae9b584a12a1af06519f897"
     },
     {
-      "name": "Careless Whisper - Remastered",
-      "artist": "George Michael",
-      "id": "5ac3D4hNLW7NFhYFCThXgh",
-      "url": "https://open.spotify.com/track/5ac3D4hNLW7NFhYFCThXgh",
-      "image": "https://i.scdn.co/image/ab67616d00001e02ad86452926a17a895062cf53"
-    },
-    {
       "name": "TIPSY",
       "artist": "YIMMY",
       "id": "6FprdibT9ow6Kf4S3yeRX8",
@@ -106,11 +106,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0212cd600b941320389e410a9a"
     },
     {
-      "name": "The Less I Know The Better",
-      "artist": "Tame Impala",
-      "id": "6K4t31amVTZDgR3sKmwUJJ",
-      "url": "https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ",
-      "image": "https://i.scdn.co/image/ab67616d00001e029e1cfc756886ac782e363d79"
+      "name": "Careless Whisper - Remastered",
+      "artist": "George Michael",
+      "id": "5ac3D4hNLW7NFhYFCThXgh",
+      "url": "https://open.spotify.com/track/5ac3D4hNLW7NFhYFCThXgh",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ad86452926a17a895062cf53"
     },
     {
       "name": "The Fate of Ophelia",
@@ -150,6 +150,13 @@
       "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
     },
     {
+      "name": "Currents",
+      "artist": "Tame Impala",
+      "id": "79dL7FLiJFOO0EoehUHQBv",
+      "url": "https://open.spotify.com/album/79dL7FLiJFOO0EoehUHQBv",
+      "image": "https://i.scdn.co/image/ab67616d00001e029e1cfc756886ac782e363d79"
+    },
+    {
       "name": "The Shadow Realm",
       "artist": "William Black",
       "id": "6APpd11qDPfXsVAWoEL2Or",
@@ -164,13 +171,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02bae9b584a12a1af06519f897"
     },
     {
-      "name": "Careless Whisper EP",
-      "artist": "George Michael",
-      "id": "1kpWzb7Wn81IhCagRN3InU",
-      "url": "https://open.spotify.com/album/1kpWzb7Wn81IhCagRN3InU",
-      "image": "https://i.scdn.co/image/ab67616d00001e02ad86452926a17a895062cf53"
-    },
-    {
       "name": "TIPSY",
       "artist": "YIMMY",
       "id": "5YzzjslLns44kpvsfFvPzt",
@@ -178,11 +178,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0212cd600b941320389e410a9a"
     },
     {
-      "name": "Currents",
-      "artist": "Tame Impala",
-      "id": "79dL7FLiJFOO0EoehUHQBv",
-      "url": "https://open.spotify.com/album/79dL7FLiJFOO0EoehUHQBv",
-      "image": "https://i.scdn.co/image/ab67616d00001e029e1cfc756886ac782e363d79"
+      "name": "Careless Whisper EP",
+      "artist": "George Michael",
+      "id": "1kpWzb7Wn81IhCagRN3InU",
+      "url": "https://open.spotify.com/album/1kpWzb7Wn81IhCagRN3InU",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ad86452926a17a895062cf53"
     },
     {
       "name": "The Life of a Showgirl",
@@ -219,7 +219,7 @@
       "name": "wave to earth - the pieces world tour 2026 setlist",
       "id": "231mhcJvlqHFs3JhJS51pO",
       "url": "https://open.spotify.com/playlist/231mhcJvlqHFs3JhJS51pO",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f862adb7f9d7c1b043ff41f6",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f862adb7f9d7c1b043ff41f6",
       "count": 20,
       "owner": "aghi_nfs"
     },
@@ -243,7 +243,7 @@
       "name": "vibe",
       "id": "74Tf0jcOfsRcDyg0IT4VM0",
       "url": "https://open.spotify.com/playlist/74Tf0jcOfsRcDyg0IT4VM0",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
       "count": 44,
       "owner": "Shonn"
     },
@@ -259,7 +259,7 @@
       "name": "dream",
       "id": "5oyiGOtTX3MBRalM3hMjZg",
       "url": "https://open.spotify.com/playlist/5oyiGOtTX3MBRalM3hMjZg",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84bd264d2d227ea8f2bb403659",
       "count": 23,
       "owner": "Shonn"
     },
@@ -267,7 +267,7 @@
       "name": "aux 2",
       "id": "3fTgvoK1F6gDNSCJCRFhtX",
       "url": "https://open.spotify.com/playlist/3fTgvoK1F6gDNSCJCRFhtX",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843370a2a3b215ef874935b1d4",
       "count": 8,
       "owner": "Shonn"
     },
@@ -283,7 +283,7 @@
       "name": "relax",
       "id": "3AGzNUY098M1CLRmngXxvA",
       "url": "https://open.spotify.com/playlist/3AGzNUY098M1CLRmngXxvA",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843939b4f7a5619f310ca6b7e8",
       "count": 71,
       "owner": "Shonn"
     },
