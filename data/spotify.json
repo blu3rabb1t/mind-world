@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T17:46:54.108Z",
+  "updated": "2026-12-25T17:48:13.571Z",
   "topArtists": [
     {
       "name": "邹沛沛",
@@ -56,10 +56,10 @@
       "image": "https://i.scdn.co/image/ab67616100005174f8ea4df82da2c0112ab6ef76"
     },
     {
-      "name": "The Weeknd",
+      "name": "Taylor Swift",
       "genre": "",
-      "url": "https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ",
-      "image": "https://i.scdn.co/image/ab6761610000517489d3ba07127dd8c954bcb70f"
+      "url": "https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02",
+      "image": "https://i.scdn.co/image/ab6761610000517412184bdd29403de54cb9d9c7"
     }
   ],
   "topTracks": [
@@ -71,13 +71,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
-      "name": "Bags",
-      "artist": "Clairo",
-      "id": "1wicceeNVtcnym2YjiOmyj",
-      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
-      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
-    },
-    {
       "name": "The Less I Know The Better",
       "artist": "Tame Impala",
       "id": "6K4t31amVTZDgR3sKmwUJJ",
@@ -85,18 +78,18 @@
       "image": "https://i.scdn.co/image/ab67616d00001e029e1cfc756886ac782e363d79"
     },
     {
+      "name": "Bags",
+      "artist": "Clairo",
+      "id": "1wicceeNVtcnym2YjiOmyj",
+      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+    },
+    {
       "name": "Monster",
       "artist": "William Black, baby blue",
       "id": "4d6X5w7et41MCKgOsdQynR",
       "url": "https://open.spotify.com/track/4d6X5w7et41MCKgOsdQynR",
       "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
-    },
-    {
-      "name": "Are You Bored Yet? (feat. Clairo)",
-      "artist": "Wallows, Clairo",
-      "id": "57RA3JGafJm5zRtKJiKPIm",
-      "url": "https://open.spotify.com/track/57RA3JGafJm5zRtKJiKPIm",
-      "image": "https://i.scdn.co/image/ab67616d00001e02bae9b584a12a1af06519f897"
     },
     {
       "name": "TIPSY",
@@ -120,6 +113,13 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02d7812467811a7da6e6a44902"
     },
     {
+      "name": "Are You Bored Yet? (feat. Clairo)",
+      "artist": "Wallows, Clairo",
+      "id": "57RA3JGafJm5zRtKJiKPIm",
+      "url": "https://open.spotify.com/track/57RA3JGafJm5zRtKJiKPIm",
+      "image": "https://i.scdn.co/image/ab67616d00001e02bae9b584a12a1af06519f897"
+    },
+    {
       "name": "《夢的燭衣》（《大夢歸離》影視劇情殤曲）",
       "artist": "Zhang Bichen",
       "id": "5YgtPHHhrgbdfx6OwwrX2b",
@@ -127,11 +127,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0242ab3244891d940077081595"
     },
     {
-      "name": "Second Chance",
-      "artist": "SABAI, Hoang, Rosie Darling",
-      "id": "7dTScJkjAfRxymKi47skEl",
-      "url": "https://open.spotify.com/track/7dTScJkjAfRxymKi47skEl",
-      "image": "https://i.scdn.co/image/ab67616d00001e0292cca9def83eeb36c43f6c80"
+      "name": "I Keep Forgettin' (Every Time You're Near)",
+      "artist": "Michael McDonald",
+      "id": "5GvWrvLIqoHroq7YvO260M",
+      "url": "https://open.spotify.com/track/5GvWrvLIqoHroq7YvO260M",
+      "image": "https://i.scdn.co/image/ab67616d00001e026c17415a134732f752b36922"
     }
   ],
   "albums": [
@@ -143,13 +143,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02eadc8734422b76ec772eefc3"
     },
     {
-      "name": "Immunity",
-      "artist": "Clairo",
-      "id": "0TIiUHKaFu347OToFlHjW2",
-      "url": "https://open.spotify.com/album/0TIiUHKaFu347OToFlHjW2",
-      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
-    },
-    {
       "name": "Currents",
       "artist": "Tame Impala",
       "id": "79dL7FLiJFOO0EoehUHQBv",
@@ -157,18 +150,18 @@
       "image": "https://i.scdn.co/image/ab67616d00001e029e1cfc756886ac782e363d79"
     },
     {
+      "name": "Immunity",
+      "artist": "Clairo",
+      "id": "0TIiUHKaFu347OToFlHjW2",
+      "url": "https://open.spotify.com/album/0TIiUHKaFu347OToFlHjW2",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f"
+    },
+    {
       "name": "The Shadow Realm",
       "artist": "William Black",
       "id": "6APpd11qDPfXsVAWoEL2Or",
       "url": "https://open.spotify.com/album/6APpd11qDPfXsVAWoEL2Or",
       "image": "https://i.scdn.co/image/ab67616d00001e021458d9b7cdcc789dc68da11b"
-    },
-    {
-      "name": "Nothing Happens",
-      "artist": "Wallows",
-      "id": "7eed9MBclFPjjjvotfR2e9",
-      "url": "https://open.spotify.com/album/7eed9MBclFPjjjvotfR2e9",
-      "image": "https://i.scdn.co/image/ab67616d00001e02bae9b584a12a1af06519f897"
     },
     {
       "name": "TIPSY",
@@ -192,6 +185,13 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02d7812467811a7da6e6a44902"
     },
     {
+      "name": "Nothing Happens",
+      "artist": "Wallows",
+      "id": "7eed9MBclFPjjjvotfR2e9",
+      "url": "https://open.spotify.com/album/7eed9MBclFPjjjvotfR2e9",
+      "image": "https://i.scdn.co/image/ab67616d00001e02bae9b584a12a1af06519f897"
+    },
+    {
       "name": "《夢的燭衣》（《大夢歸離》影視劇情殤曲）",
       "artist": "Zhang Bichen",
       "id": "7GPxIq8cxbbOOPCAVmiCmR",
@@ -199,11 +199,11 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0242ab3244891d940077081595"
     },
     {
-      "name": "Second Chance",
-      "artist": "SABAI, Hoang, Rosie Darling",
-      "id": "1aMBWaKHw8QjhGeiZ8Cmqt",
-      "url": "https://open.spotify.com/album/1aMBWaKHw8QjhGeiZ8Cmqt",
-      "image": "https://i.scdn.co/image/ab67616d00001e0292cca9def83eeb36c43f6c80"
+      "name": "If That's What It Takes",
+      "artist": "Michael McDonald",
+      "id": "43P5lpZxSh8r0uNz7x6Sx1",
+      "url": "https://open.spotify.com/album/43P5lpZxSh8r0uNz7x6Sx1",
+      "image": "https://i.scdn.co/image/ab67616d00001e026c17415a134732f752b36922"
     }
   ],
   "playlists": [
@@ -219,7 +219,7 @@
       "name": "wave to earth - the pieces world tour 2026 setlist",
       "id": "231mhcJvlqHFs3JhJS51pO",
       "url": "https://open.spotify.com/playlist/231mhcJvlqHFs3JhJS51pO",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f862adb7f9d7c1b043ff41f6",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cf862adb7f9d7c1b043ff41f6",
       "count": 20,
       "owner": "aghi_nfs"
     },
@@ -243,7 +243,7 @@
       "name": "vibe",
       "id": "74Tf0jcOfsRcDyg0IT4VM0",
       "url": "https://open.spotify.com/playlist/74Tf0jcOfsRcDyg0IT4VM0",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840276d08e33ca7bef25515c26",
       "count": 44,
       "owner": "Shonn"
     },
@@ -251,7 +251,7 @@
       "name": "autumn",
       "id": "622nrsnYjpGzLM8qQe8zwi",
       "url": "https://open.spotify.com/playlist/622nrsnYjpGzLM8qQe8zwi",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84baab71c8c268f50d82e9a1d9",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84baab71c8c268f50d82e9a1d9",
       "count": 20,
       "owner": "Shonn"
     },
@@ -291,7 +291,7 @@
       "name": "aux",
       "id": "01qGOasKf4X1RHteMtvYvF",
       "url": "https://open.spotify.com/playlist/01qGOasKf4X1RHteMtvYvF",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da846fd8766c095ceb7abbffbd2a",
       "count": 154,
       "owner": "Shonn"
     },
